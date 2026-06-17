@@ -1,0 +1,954 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/authentication.openapi.json (in 0.13s)              
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       18 selected / 26 total                                   
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ 🚫  Examples (in 13.60s)                                                       
+                                                                                
+     ❌ 17 failed  🚫  1 error                                                  
+
+ ❌  Coverage (in 29.55s)                                                       
+                                                                                
+     ❌ 18 failed                                                               
+
+ ❌  Fuzzing (in 13.54s)                                                        
+                                                                                
+     ❌ 18 failed                                                               
+
+==================================== ERRORS ====================================
+_______________________________ POST /auth/login _______________________________
+Network Error
+
+Read timed out after 10.0 seconds
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_agency": "65f1f77bc0a11e5b86f8d001", "username": "0@a.com", "password": "", "remember": false, "meta": {}, "referral": {}}' https://e2-api.botpenguin.com/auth/login
+
+Need more help?
+    Join our Discord server: https://discord.gg/R9ASRAmHnA
+=================================== FAILURES ===================================
+___________________________ POST /auth/agency-login ____________________________
+1. Test Case ID: Zc9hS6
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "You are not registered as BotPenguin Agency",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"You are not registered as BotPenguin Agency","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_agency": "65f1f77bc0a11e5b86f8d001", "username": "0@a.com", "password": "", "remember": false, "meta": {}, "referral": {}}' https://e2-api.botpenguin.com/auth/agency-login
+
+_____________________________ POST /auth/app-login _____________________________
+1. Test Case ID: qRPOn1
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 403,
+            "message": "Forbidden",
+            "meta": "",
+            "success": false
+        }
+
+[403] Forbidden:
+
+    `{"success":false,"message":"Forbidden","code":403,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"tok": "<MOBILE_TOKEN>", "username": "user@example.com", "password": "Password@123", "type": "CUSTOMER"}' https://e2-api.botpenguin.com/auth/app-login
+
+___________________________ POST /auth/app-login/v2 ____________________________
+1. Test Case ID: ijDwjx
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Agency ID is required",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Agency ID is required","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"tok": "<MOBILE_TOKEN>", "social": true, "type": "google", "token": "<GOOGLE_TOKEN>", "user": {"email": "user@example.com"}}' https://e2-api.botpenguin.com/auth/app-login/v2
+
+_______________________________ POST /auth/login _______________________________
+1. Test Case ID: HmwVY4
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You are logging in to the incorrect agency account, Kindly change the login URL and login again.","data":{"_id":"6a2910a6c57dd32d83e37b40","whitelabel":false,"name":"","contact":{"phone":{"prefix":"+1","number":"5551234567"},"_id":"6a2910a6c57dd3d715e37b41","email":"user@example.com"},"picture":"","verified":true,"liveAvailability":"OFFLINE","status":"ACTIVE","description":"","leadsVisibility":"ALL","chatTransferPermission":"ASSIGNED","unreadMessages":0,"maskedAttributes":[],"_pa // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"username": "user@example.com", "password": "Password@123"}' https://e2-api.botpenguin.com/auth/login
+
+2. Test Case ID: 12dZC2
+
+- Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token � in JSON at position 0<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/app/node_modules/body-parser/lib/types/json.js:158:10)<br> &nbsp; &nbsp;at parse (/app/node_modules/body-parser/lib/types/json.js:83:15)<br> &nbsp; &nbsp;at /app/node_modules/body-parser/lib/read.js:121:18<br> &nbsp; &nbsp;at invokeCallback (/app/node_modul // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '��' https://e2-api.botpenguin.com/auth/login
+
+_________________________ POST /auth/login/super-admin _________________________
+1. Test Case ID: J8wuOA
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "This email is not registered with us",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"This email is not registered with us","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"username": "admin@example.com", "password": "Password@123"}' https://e2-api.botpenguin.com/auth/login/super-admin
+
+_____________________________ POST /auth/login/v2 ______________________________
+1. Test Case ID: DyDX5h
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"No agency found","code":404,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_agency": "65f1f77bc0a11e5b86f8d001", "username": "0@a.com", "password": "", "social": false, "type": "apple", "token": "", "user": {}}' https://e2-api.botpenguin.com/auth/login/v2
+
+_________________________ POST /auth/login/via-agency __________________________
+1. Test Case ID: bvbNJM
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Invalid email address",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Invalid email address","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"token": "<AGENCY_ACCESS_TOKEN>"}' https://e2-api.botpenguin.com/auth/login/via-agency
+
+__________________________ POST /auth/reset-password ___________________________
+1. Test Case ID: d7QnnY
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "The provided email is not registered with us",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"The provided email is not registered with us","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_agency": "65f1f77bc0a11e5b86f8d001", "email": "0@a.com", "platform": ""}' https://e2-api.botpenguin.com/auth/reset-password
+
+________________ POST /auth/send-change-email-otp/{_id}/{type} _________________
+1. Test Case ID: pyGVwG
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400, 429
+
+[404] Not Found:
+
+    `{"success":false,"message":"no customer found","code":404,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "new@example.com"}' https://e2-api.botpenguin.com/auth/send-change-email-otp/65f1f77bc0a11e5b86f8d001/CUSTOMER
+
+2. Test Case ID: xnEmFz
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400, 429
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"","code":401,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"email": "new@example.com"}' https://e2-api.botpenguin.com/auth/send-change-email-otp/65f1f77bc0a11e5b86f8d001/CUSTOMER
+
+________________ POST /auth/send-email-verification-code/{_id} _________________
+1. Test Case ID: J1YAuN
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"This provided email is not registered with us","code":404,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"source": "web"}' https://e2-api.botpenguin.com/auth/send-email-verification-code/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: qA09OC
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Cast to ObjectId failed for value \"\\x84\" at path \"_id\" f...
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Cast to ObjectId failed for value \"\\x84\" at path \"_id\" for model \"Customer\"","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"source": "web"}' https://e2-api.botpenguin.com/auth/send-email-verification-code/%C2%84
+
+___________________________ POST /auth/social-login ____________________________
+1. Test Case ID: N28cZt
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Invalid token format",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Invalid token format","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_agency": "65f1f77bc0a11e5b86f8d001", "type": "apple", "token": "", "username": "0@a.com"}' https://e2-api.botpenguin.com/auth/social-login
+
+2. Test Case ID: 5XCSHE
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"invalid token","code":401,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"type": "google", "_agency": "65f1f77bc0a11e5b86f8d001"}' https://e2-api.botpenguin.com/auth/social-login
+
+______________________ POST /auth/verify-otp/super-admin _______________________
+1. Test Case ID: RDLfXV
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "This email is not registered with us",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"This email is not registered with us","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"username": "admin@example.com", "password": "Password@123", "otp": "1234"}' https://e2-api.botpenguin.com/auth/verify-otp/super-admin
+
+____________________ POST /auth/verify-reset-password-code _____________________
+1. Test Case ID: Hz6vpJ
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Link is not valid or has been expired",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Link is not valid or has been expired","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"code": "<RESET_CODE>"}' https://e2-api.botpenguin.com/auth/verify-reset-password-code
+
+_______________________ PUT /auth/account-verify/{code} ________________________
+1. Test Case ID: NY3B9M
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"Invalid link or link has been already used","code":404,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"mixPanelDefaultDistinctId": "mp-123", "signupSource": "website"}' https://e2-api.botpenguin.com/auth/account-verify/%3CCODE%3E
+
+__________________________ PUT /auth/change-password ___________________________
+1. Test Case ID: 7mSnh7
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "old password is invalid",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"old password is invalid","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"oldPassword": "Password@123", "newPassword": "NewPassword@123", "confirmPassword": "NewPassword@123"}' https://e2-api.botpenguin.com/auth/change-password
+
+_______________________ PUT /auth/reset-password/{code} ________________________
+1. Test Case ID: PRDARr
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"Link is not valid or has been expired","code":404,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"password": "NewPassword@123"}' https://e2-api.botpenguin.com/auth/reset-password/%3CRESET_CODE%3E
+
+2. Test Case ID: zOVz6g
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Password is required",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Password is required","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' https://e2-api.botpenguin.com/auth/reset-password/%3CRESET_CODE%3E
+
+__________________________ PUT /auth/set-new-password __________________________
+1. Test Case ID: 8IgBAh
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 200,
+            "message": "",
+            "meta": "",
+            "success": true
+        }
+
+[200] OK:
+
+    `{"success":true,"message":"","code":200,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"password": "NewPassword@123", "confirmPassword": "NewPassword@123"}' https://e2-api.botpenguin.com/auth/set-new-password
+
+2. Test Case ID: fbm9jN
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "",
+            "meta": "",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"","code":401,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"password": "NewPassword@123", "confirmPassword": "NewPassword@123"}' https://e2-api.botpenguin.com/auth/set-new-password
+
+______________________ PUT /auth/verify-otp/{_id}/{type} _______________________
+1. Test Case ID: uBsts2
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "OTP expired or invalid",
+            "meta": {
+                "localization": {
+                    "defaultMessage": "OTP expired or invalid",
+                    "key": "authentication.resOtpExpiredOrInvalid",
+                    "module": "authentication"
+                }
+            },
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"OTP expired or invalid","code":400,"meta":{"localization":{"key":"authentication.resOtpExpiredOrInvalid","defaultMessage":"OTP expired or invalid","module":"authentication"}}}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"otp": "1234", "oldEmail": "old@example.com"}' https://e2-api.botpenguin.com/auth/verify-otp/65f1f77bc0a11e5b86f8d001/CUSTOMER
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned authentication errors
+
+403 Forbidden (1 operation):
+  - POST /auth/app-login
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 18/26
+  Tested: 18
+
+Test Phases:
+  🚫 Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 15
+  ❌ Undocumented Content-Type: 1
+  ❌ Undocumented HTTP status code: 8
+
+Errors:
+  🚫 Network Error: 1
+
+Warnings:
+  ⚠️ Missing authentication: 1 operation returned only 401/403 responses
+
+Test cases:
+  160 generated, 24 found 24 unique failures, 2 skipped
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/user-service/authentication.openapi.xml
+
+Seed: 63790247830871220490099022891550126309
+
+================== 24 failures, 1 error, 1 warning in 56.83s ===================

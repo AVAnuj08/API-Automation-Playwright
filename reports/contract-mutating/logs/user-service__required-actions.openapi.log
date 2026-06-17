@@ -1,0 +1,117 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/required-actions.openapi.json (in 0.07s)            
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 1 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 0.39s)                                                        
+                                                                                
+     ✅ 1 passed                                                                
+
+ ❌  Coverage (in 0.44s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.35s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+____________________________ POST /required-actions ____________________________
+1. Test Case ID: xKEOmp
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_agency": "65f1f77bc0a11e5b86f8d001", "type": "CUSTOMER", "_customer": "65f1f77bc0a11e5b86f8d010"}' https://e2-api.botpenguin.com/required-actions
+
+2. Test Case ID: HrNn98
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200, 401, 500
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"_agency\" is not allowed to be empty","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_agency": "", "_customer": true, "type": "\ud91e\udcb0"}' https://e2-api.botpenguin.com/required-actions
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/1
+  Tested: 1
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 1
+  ❌ Undocumented HTTP status code: 1
+
+Test cases:
+  5 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/user-service/required-actions.openapi.xml
+
+Seed: 322413153358260395882996330085652502040
+
+============================= 2 failures in 1.35s ==============================

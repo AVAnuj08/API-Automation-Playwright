@@ -1,0 +1,113 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/tools-mapping.openapi.json (in       
+ 0.07s)                                                                         
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       2 selected / 5 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.31s)                                                        
+                                                                                
+     ✅ 1 passed  ❌ 1 failed                                                   
+
+ ❌  Coverage (in 4.57s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Fuzzing (in 1.38s)                                                         
+                                                                                
+     ✅ 1 passed  ❌ 1 failed                                                   
+
+=================================== FAILURES ===================================
+______________________________ GET /tools-mapping ______________________________
+1. Test Case ID: UntKEn
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET 'https://e2-api.botpenguin.com/ai-agents-automation/tools-mapping?agentId=%3CAGENT_ID%3E&page=1&limit=50&search='
+
+___________________________ GET /tools-mapping/{id} ____________________________
+1. Test Case ID: CmFd7M
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/tools-mapping/suraj%40relinns.com
+
+2. Test Case ID: ZAH6mo
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/tools-mapping/%3CMAPPING_ID%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - GET /tools-mapping
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 2/5
+  Tested: 2
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 3
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  30 generated, 3 found 3 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/ai-agent-automation-service/tools-mapping.openapi.xml
+
+Seed: 220310550951331476304890713418249352140
+
+======================== 3 failures, 1 warning in 6.51s ========================

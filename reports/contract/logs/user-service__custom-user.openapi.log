@@ -1,0 +1,245 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/custom-user.openapi.json (in 0.09s)                 
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       3 selected / 10 total                                    
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.55s)                                                        
+                                                                                
+     ✅ 1 passed  ❌ 2 failed                                                   
+
+ ❌  Coverage (in 5.86s)                                                        
+                                                                                
+     ❌ 3 failed                                                                
+
+ ❌  Fuzzing (in 1.70s)                                                         
+                                                                                
+     ✅ 1 passed  ❌ 2 failed                                                   
+
+ ❌  Stateful (in 13.30s)                                                       
+
+     Scenarios:    13                                                           
+     API Links:    1 covered / 1 selected / 1 total (1 inferred)                
+
+     ✅ 10 passed  ❌ 3 failed                                                  
+
+=================================== FAILURES ===================================
+_______________________________ GET /custom-user _______________________________
+1. Test Case ID: yZulNJ
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET 'https://e2-api.botpenguin.com/custom-user?page=1&limit=25&ispagination=true&searchText=john'
+
+____________________________ GET /custom-user/list _____________________________
+1. Test Case ID: letjt9
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "BSON field 'FindCommandRequest.limit' is the wrong type 'stri...
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"BSON field 'FindCommandRequest.limit' is the wrong type 'string', expected types '[long, int, decimal, double']","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/custom-user/list?page=1&limit=25&ispagination=True&searchText=john'
+
+____________________________ GET /custom-user/{id} _____________________________
+1. Test Case ID: 4rOULA
+
+- Response violates schema
+
+    null is not of type "object"
+
+    Schema at /components/schemas/CustomUser:
+
+        {
+            "type": "object",
+            "properties": {
+                "_id": {
+                    "$ref": "#/components/schemas/MongoId"
+                },
+                "_parent": {
+                    "$ref": "#/components/schemas/MongoId"
+                },
+                "_role": {
+                    "$ref": "#/components/schemas/MongoId"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "CUSTOMER",
+                        "AGENCY",
+                        "ADMIN"
+                    ],
+            // Output truncated...
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"success":false,"message":"Custom User Details","data":null,"code":200,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/custom-user/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: l4RSMk
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/custom-user/65f1f77bc0a11e5b86f8d001
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 3/10
+  Tested: 3
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ Response violates schema: 4
+
+Test cases:
+  101 generated, 4 found 4 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/custom-user.openapi.xml
+
+Seed: 262738880716511316110546414773265355977
+
+============================= 4 failures in 21.62s =============================

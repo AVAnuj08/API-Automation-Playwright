@@ -1,0 +1,82 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/inbox-service/direct.openapi.json (in 0.07s)                     
+
+     Base URL:         https://e2-api.botpenguin.com/inbox                      
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 2 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.19s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Coverage (in 3.53s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.25s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+______________________________ GET /direct/chats _______________________________
+1. Test Case ID: 3eEImK
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `Unauthorized`
+
+Reproduce with:
+
+    curl -X GET -H 'x-bp-token: [Filtered]' -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/inbox/direct/chats?page=1&botId=%3CbotId%3E&customerId=%3CcustomerId%3E&type=%3Ctype%3E'
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned authentication errors
+
+401 Unauthorized (1 operation):
+  - GET /direct/chats
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/2
+  Tested: 1
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 1
+
+Warnings:
+  ⚠️ Missing authentication: 1 operation returned only 401/403 responses
+
+Test cases:
+  20 generated, 1 found 1 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/inbox-service/direct.openapi.xml
+
+Seed: 12087230747874685023256420992980867997
+
+======================== 1 failure, 1 warning in 4.12s =========================

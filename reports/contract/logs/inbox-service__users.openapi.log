@@ -1,0 +1,212 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/inbox-service/users.openapi.json (in 0.07s)                      
+
+     Base URL:         https://e2-api.botpenguin.com/inbox                      
+     Specification:    Open API 3.0.3                                           
+     Operations:       4 selected / 18 total                                    
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.47s)                                                        
+                                                                                
+     ✅ 1 passed  ❌ 2 failed  ⏭  1 skipped                                     
+
+ ❌  Coverage (in 0.90s)                                                        
+                                                                                
+     ❌ 4 failed                                                                
+
+ ❌  Fuzzing (in 0.98s)                                                         
+                                                                                
+     ❌ 4 failed                                                                
+
+=================================== FAILURES ===================================
+____________________________ GET /users/bitrix-user ____________________________
+1. Test Case ID: y0wfY1
+
+- Response violates schema
+
+    null is not of type "array"
+
+    Schema at /properties/data:
+
+        {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": true
+            }
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"success":true,"message":"","data":null,"code":200}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/inbox/users/bitrix-user?bitrixContactId=%3CbitrixContactId%3E&phoneNumber=1'
+
+_________________________ GET /users/retention-status __________________________
+1. Test Case ID: 9Il4fA
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/inbox/users/retention-status
+
+2. Test Case ID: Q5OL9k
+
+- Response violates schema
+
+    false is not of type "array"
+
+    Schema at /properties/data:
+
+        {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": true
+            }
+        }
+
+    Value:
+
+        false
+
+[200] OK:
+
+    `{"success":true,"message":"","data":false,"code":200}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/inbox/users/retention-status
+
+___________________________ GET /users/whatsapp-user ___________________________
+1. Test Case ID: P98gGQ
+
+- Response violates schema
+
+    null is not of type "array"
+
+    Schema at /properties/data:
+
+        {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": true
+            }
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"success":true,"message":"","data":null,"code":200}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/inbox/users/whatsapp-user?whatsAppNumber=0&x-schemathesis-unknown-property=42'
+
+______________________________ GET /users/{uuid} _______________________________
+1. Test Case ID: ujrO4e
+
+- Response violates schema
+
+    null is not of type "array"
+
+    Schema at /properties/data:
+
+        {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": true
+            }
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"success":true,"message":"","data":null,"code":200}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/inbox/users/%3Cuuid%3E
+
+2. Test Case ID: gdlslI
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/inbox/users/%3Cuuid%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - GET /users/whatsapp-user
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 4/18
+  Tested: 4
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 4
+  ❌ Undocumented HTTP status code: 2
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  12 generated, 6 found 6 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/inbox-service/users.openapi.xml
+
+Seed: 120768252610662172624275917270419809837
+
+======================== 6 failures, 1 warning in 2.48s ========================

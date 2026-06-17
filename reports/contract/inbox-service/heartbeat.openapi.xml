@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="0" tests="1" time="2.9796312511898577">
+	<testsuite disabled="0" errors="0" failures="0" name="schemathesis" skipped="0" tests="1" time="2.9796312511898577" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /heartbeat" time="2.979631"/>
+	</testsuite>
+</testsuites>

@@ -1,0 +1,82 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/training-file.openapi.json (in       
+ 0.09s)                                                                         
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 4 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 0.24s)                                                        
+                                                                                
+     ✅ 1 passed                                                                
+
+ ❌  Coverage (in 0.33s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ✅  Fuzzing (in 1.08s)                                                         
+                                                                                
+     ✅ 1 passed                                                                
+
+=================================== FAILURES ===================================
+________________________ POST /training/file/{agentId} _________________________
+1. Test Case ID: e2WqNG
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: multipart/form-data; boundary=b106504a457a25992a676ec1e291824f' -d $'--c72bb0119bde0432b7bc019a5d6e4b3e\r\nContent-Disposition: form-data; name="file"; filename="file"\r\n\r\n\r\n--c72bb0119bde0432b7bc019a5d6e4b3e\r\nContent-Disposition: form-data; name="_category"\r\n\r\n\r\n--c72bb0119bde0432b7bc019a5d6e4b3e--\r\n' https://e2-api.botpenguin.com/ai-agents-automation/training/file/%3CAGENT_ID%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - POST /training/file/{agentId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/4
+  Tested: 1
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ✅ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 1
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  7 generated, 1 found 1 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/training-file.openapi.xml
+
+Seed: 68815847239587624981970147749332947026
+
+======================== 1 failure, 1 warning in 1.88s =========================

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="2" tests="2" time="2.243661498185247">
+	<testsuite disabled="0" errors="0" failures="2" name="schemathesis" skipped="0" tests="2" time="2.243661498185247" hostname="Relinnss-Mac-mini.local">
+		<testcase name="POST /lambda/certificates" time="1.875878">
+			<failure type="failure" message="1. Test Case ID: anQF2z&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400, 403&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{&quot;secretKey&quot;: &quot;&lt;LAMBDA_SECRET_KEY&gt;&quot;, &quot;search&quot;: {&quot;_agency&quot;: &quot;65f1f77bc0a11e5b86f8d001&quot;}, &quot;projection&quot;: {&quot;domain&quot;: 1}}' https://e2-api.botpenguin.com/lambda/certificates"/>
+		</testcase>
+		<testcase name="PUT /lambda/certificates" time="0.367783">
+			<failure type="failure" message="1. Test Case ID: 7H2sbR&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400, 403&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{&quot;secretKey&quot;: &quot;&lt;LAMBDA_SECRET_KEY&gt;&quot;, &quot;search&quot;: {&quot;_id&quot;: &quot;65f1f77bc0a11e5b86f8d001&quot;}, &quot;update&quot;: {&quot;isVerificationInitiated&quot;: true}}' https://e2-api.botpenguin.com/lambda/certificates"/>
+		</testcase>
+	</testsuite>
+</testsuites>

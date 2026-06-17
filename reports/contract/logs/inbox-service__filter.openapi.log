@@ -1,0 +1,119 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/inbox-service/filter.openapi.json (in 0.08s)                     
+
+     Base URL:         https://e2-api.botpenguin.com/inbox                      
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 2 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.10s)                                                        
+                                                                                
+     ⏭  1 skipped                                                               
+
+ ❌  Coverage (in 0.35s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.28s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+_________________________________ GET /filter __________________________________
+1. Test Case ID: kN86gR
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/inbox/filter
+
+2. Test Case ID: thdWpK
+
+- Response violates schema
+
+    {"_agentAssigned":[],"_aiAgents":[],"_botAutomation":[],"_botFacebook":[],"_botTelegram":[],"_botWebsite":[],"_botWhatsapp":["68b0648e49129ce635244fbc"],"applicableFilters":["bots"],"createdAt":{"endsAt":"","startAt":""},"ctwaNewUsers":false,"ctwaOldUsers":false,"hasOrdered":{"lastAt":"","status":false},"isLiveChatActive":false,"isOnline":false,"isSubscriber":true,"lastMessageBy":[],"lastSeenAt":{"endsAt":"","startAt":""},"searchText":"","segments":[],"status":[],"tags":[],"tagsV2":[],"unreadMessage":true,"userInteracted":false} is not of type "array"
+
+    Schema at /properties/data:
+
+        {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": true
+            }
+        }
+
+    Value:
+
+        {
+            "_agentAssigned": [],
+            "_aiAgents": [],
+            "_botAutomation": [],
+            "_botFacebook": [],
+            "_botTelegram": [],
+            "_botWebsite": [],
+            "_botWhatsapp": [
+                "68b0648e49129ce635244fbc"
+            ],
+            "applicableFilters": [
+                "bots"
+            ],
+            "createdAt": {
+                "endsAt": "",
+                "startAt": ""
+            },
+            "ctwaNewUsers": false,
+            "ctwaOldUsers": false,
+            // Output truncated...
+        }
+
+[200] OK:
+
+    `{"success":true,"message":"","data":{"_agentAssigned":[],"_botAutomation":[],"_botFacebook":[],"_botTelegram":[],"_botWebsite":[],"_botWhatsapp":["68b0648e49129ce635244fbc"],"applicableFilters":["bots"],"createdAt":{"startAt":"","endsAt":""},"ctwaNewUsers":false,"ctwaOldUsers":false,"hasOrdered":{"status":false,"lastAt":""},"isLiveChatActive":false,"isOnline":false,"isSubscriber":true,"lastMessageBy":[],"lastSeenAt":{"startAt":"","endsAt":""},"searchText":"","segments":[],"status":[],"tags":[],"userInteract // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/inbox/filter
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/2
+  Tested: 1
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 1
+  ❌ Undocumented HTTP status code: 1
+
+Test cases:
+  2 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/inbox-service/filter.openapi.xml
+
+Seed: 286092227113832995049544440746830007431
+
+============================= 2 failures in 0.87s ==============================

@@ -1,0 +1,201 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/templates.openapi.json (in 0.09s)    
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       5 selected / 8 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.50s)                                                        
+                                                                                
+     ✅ 2 passed  ❌ 3 failed                                                   
+
+ ❌  Coverage (in 0.99s)                                                        
+                                                                                
+     ❌ 5 failed                                                                
+
+ ❌  Fuzzing (in 3.28s)                                                         
+                                                                                
+     ✅ 2 passed  ❌ 3 failed                                                   
+
+=================================== FAILURES ===================================
+_______________________________ POST /templates ________________________________
+1. Test Case ID: BcJhUh
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_agent": "<AGENT_ID>", "name": "E-Commerce Bot", "category": "retail", "tags": ["sales", "support"], "description": "A bot for e-commerce support", "featuredOnHome": false}' https://e2-api.botpenguin.com/ai-agents-automation/templates
+
+2. Test Case ID: MtTrBj
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_agent": "<AGENT_ID>", "name": "E-Commerce Bot", "category": "retail", "tags": ["sales", "support"], "description": "A bot for e-commerce support", "featuredOnHome": false}' https://e2-api.botpenguin.com/ai-agents-automation/templates
+
+_______________________ PUT /templates/like/{templateId} _______________________
+1. Test Case ID: jMq2hV
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT https://e2-api.botpenguin.com/ai-agents-automation/templates/like/%3CTEMPLATE_ID%3E
+
+_______________________ PUT /templates/use/{templateId} ________________________
+1. Test Case ID: TZgN4V
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400, 404
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT https://e2-api.botpenguin.com/ai-agents-automation/templates/use/%3CTEMPLATE_ID%3E
+
+____________________ PUT /templates/visibility/{templateId} ____________________
+1. Test Case ID: azwsQn
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"status": "ACTIVE"}' https://e2-api.botpenguin.com/ai-agents-automation/templates/visibility/%3CTEMPLATE_ID%3E
+
+2. Test Case ID: maw5OA
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"status": "ACTIVE"}' https://e2-api.botpenguin.com/ai-agents-automation/templates/visibility/%3CTEMPLATE_ID%3E
+
+_________________________ PUT /templates/{templateId} __________________________
+1. Test Case ID: iUKknH
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "Updated Template", "category": "finance", "description": "Updated description"}' https://e2-api.botpenguin.com/ai-agents-automation/templates/%3CTEMPLATE_ID%3E
+
+2. Test Case ID: MAT7WZ
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"name": "Updated Template", "category": "finance", "description": "Updated description"}' https://e2-api.botpenguin.com/ai-agents-automation/templates/%3CTEMPLATE_ID%3E
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 3 operations returned authentication errors
+
+403 Forbidden (3 operations):
+  - POST /templates
+  - PUT /templates/visibility/{templateId}
+  - PUT /templates/{templateId}
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+Schema validation mismatch: 2 operations mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - PUT /templates/like/{templateId}
+  - PUT /templates/use/{templateId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 5/8
+  Tested: 5
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 8
+
+Warnings:
+  ⚠️ Missing authentication: 3 operations returned only 401/403 responses
+  ⚠️ Schema validation mismatch: 2 operations mostly rejected generated data
+
+Test cases:
+  23 generated, 8 found 8 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/templates.openapi.xml
+
+Seed: 212308394694138425063600668774897248879
+
+======================= 8 failures, 2 warnings in 4.93s ========================

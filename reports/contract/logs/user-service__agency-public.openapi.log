@@ -1,0 +1,65 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/agency-public.openapi.json (in 0.08s)               
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 1 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ 🚫  Examples (in 10.17s)                                                       
+                                                                                
+     🚫 1 error                                                                 
+
+ 🚫  Coverage (in 11.36s)                                                       
+                                                                                
+     🚫 1 error                                                                 
+
+ 🚫  Fuzzing (in 222.05s)                                                       
+                                                                                
+     🚫 1 error                                                                 
+
+==================================== ERRORS ====================================
+_______________________ GET /agency-public/details/{_id} _______________________
+Network Error
+
+Read timed out after 10.0 seconds
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agency-public/details/65f1f77bc0a11e5b86f8d001
+
+Need more help?
+    Join our Discord server: https://discord.gg/R9ASRAmHnA
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/1
+  Tested: 1
+
+Test Phases:
+  🚫 Examples
+  🚫 Coverage
+  🚫 Fuzzing
+  ⏭  Stateful (not applicable)
+
+Errors:
+  🚫 Network Error: 1
+
+Test cases:
+  31 generated, 31 passed, 24 skipped
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/agency-public.openapi.xml
+
+Seed: 287213223540477373724388157752249102017
+
+============================== 1 error in 243.80s ==============================

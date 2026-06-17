@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="2" tests="2" time="5.921830374747515">
+	<testsuite disabled="0" errors="0" failures="2" name="schemathesis" skipped="0" tests="2" time="5.921830374747515" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /tools-mapping" time="5.626681">
+			<failure type="failure" message="1. Test Case ID: UntKEn&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET 'https://e2-api.botpenguin.com/ai-agents-automation/tools-mapping?agentId=%3CAGENT_ID%3E&amp;page=1&amp;limit=50&amp;search='"/>
+		</testcase>
+		<testcase name="GET /tools-mapping/{id}" time="0.295150">
+			<failure type="failure" message="1. Test Case ID: CmFd7M&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/tools-mapping/suraj%40relinns.com"/>
+			<failure type="failure" message="1. Test Case ID: ZAH6mo&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/tools-mapping/%3CMAPPING_ID%3E"/>
+		</testcase>
+	</testsuite>
+</testsuites>

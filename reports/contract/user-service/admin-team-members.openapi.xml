@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="2" tests="2" time="1.1015334585681558">
+	<testsuite disabled="0" errors="0" failures="2" name="schemathesis" skipped="0" tests="2" time="1.1015334585681558" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /admin/team-members" time="0.709390">
+			<failure type="failure" message="1. Test Case ID: CWeNWT&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 403&#10;    Documented: 200, 400, 401&#10;&#10;[403] Forbidden:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;You don't have permission to access this resource&quot;,&quot;code&quot;:403}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/admin/team-members?page=1&amp;limit=50&amp;searchText=john'"/>
+		</testcase>
+		<testcase name="GET /admin/team-members/by-permission" time="0.392144">
+			<failure type="failure" message="1. Test Case ID: PGjx6t&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 403&#10;    Documented: 200, 400, 401&#10;&#10;[403] Forbidden:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;You don't have permission to access this resource&quot;,&quot;code&quot;:403}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/admin/team-members/by-permission?page=1&amp;limit=50&amp;searchText=john&amp;permission=partner'"/>
+		</testcase>
+	</testsuite>
+</testsuites>

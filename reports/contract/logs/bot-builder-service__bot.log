@@ -1,0 +1,254 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/bot-builder-service/bot.json (in 0.11s)                          
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       8 selected / 22 total                                    
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.11s)                                                        
+                                                                                
+     ⏭  8 skipped                                                               
+
+ ❌  Coverage (in 1.45s)                                                        
+                                                                                
+     ❌ 8 failed                                                                
+
+ ❌  Fuzzing (in 4.19s)                                                         
+                                                                                
+     ✅ 4 passed  ❌ 4 failed                                                   
+
+=================================== FAILURES ===================================
+__________________________________ GET /bots ___________________________________
+1. Test Case ID: MNLfiI
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET 'https://e2-api.botpenguin.com/bots?page=1'
+
+2. Test Case ID: w4V9em
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"success":false,"message":"BSON field 'skip' value must be >= 0, actual value '-116000'","code":400}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/bots?page=-231'
+
+______________________ GET /bots/conversational-bot/{_id} ______________________
+1. Test Case ID: wphuHs
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 201, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/bots/conversational-bot/0
+
+_____________________________ GET /bots/flow/{_id} _____________________________
+1. Test Case ID: XGGiAq
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/bots/flow/0
+
+2. Test Case ID: ZX4tjb
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Cast to ObjectId failed for value \"0\" (type string) at path \"_id\" for model \"Bot\"","code":400}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/bots/flow/0
+
+________________________________ GET /bots/list ________________________________
+1. Test Case ID: ZWuTaM
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/bots/list
+
+____________________________ GET /bots/old/{oldId} _____________________________
+1. Test Case ID: 8Bs5Yq
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/bots/old/0
+
+2. Test Case ID: ze8vm9
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"success":false,"message":"no bot found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/bots/old/0
+
+_____________________________ GET /bots/templates ______________________________
+1. Test Case ID: 7WMK3N
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/bots/templates
+
+_____________________ GET /bots/verify/installation/{_id} ______________________
+1. Test Case ID: 7CYWRa
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/bots/verify/installation/0
+
+2. Test Case ID: QD6ORx
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Cast to ObjectId failed for value \"0\" (type string) at path \"_id\" for model \"Bot\"","code":400}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/bots/verify/installation/0
+
+_______________________________ GET /bots/{_id} ________________________________
+1. Test Case ID: XKqdBZ
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/bots/0
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 2 operations mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - GET /bots/conversational-bot/{_id}
+  - GET /bots/{_id}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 8/22
+  Tested: 8
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 12
+
+Warnings:
+  ⚠️ Schema validation mismatch: 2 operations mostly rejected generated data
+
+Test cases:
+  26 generated, 12 found 12 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/bot-builder-service/bot.xml
+
+Seed: 267159336695818236342862289441188601645
+
+======================= 12 failures, 1 warning in 5.89s ========================

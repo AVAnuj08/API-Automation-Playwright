@@ -1,0 +1,184 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/agent-settings.openapi.json (in      
+ 0.07s)                                                                         
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       7 selected / 8 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 1.49s)                                                        
+                                                                                
+     ✅ 7 passed                                                                
+
+ ❌  Coverage (in 1.40s)                                                        
+                                                                                
+     ❌ 7 failed                                                                
+
+ ✅  Fuzzing (in 7.50s)                                                         
+                                                                                
+     ✅ 7 passed                                                                
+
+=================================== FAILURES ===================================
+__________________________ PUT /settings/ai/{agentId} __________________________
+1. Test Case ID: UL7QfY
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"model": "gpt-4o", "temperature": 0.7, "maxTokens": 1024, "embeddingModel": "text-embedding-3-large", "enableResponseStreaming": true}' https://e2-api.botpenguin.com/ai-agents-automation/settings/ai/%3CAGENT_ID%3E
+
+_______________________ PUT /settings/facebook/{agentId} _______________________
+1. Test Case ID: EBH17E
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"humanHandover": {"enabled": false}}' https://e2-api.botpenguin.com/ai-agents-automation/settings/facebook/%3CAGENT_ID%3E
+
+______________________ PUT /settings/instagram/{agentId} _______________________
+1. Test Case ID: RqSxaH
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"humanHandover": {"enabled": true}}' https://e2-api.botpenguin.com/ai-agents-automation/settings/instagram/%3CAGENT_ID%3E
+
+_______________________ PUT /settings/telegram/{agentId} _______________________
+1. Test Case ID: 1AVvy6
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"humanHandover": {"enabled": true}}' https://e2-api.botpenguin.com/ai-agents-automation/settings/telegram/%3CAGENT_ID%3E
+
+_______________________ PUT /settings/website/{agentId} ________________________
+1. Test Case ID: qiQVW6
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"humanHandover": {"enabled": true, "message": "Connecting to agent..."}, "alerts": {"sendEmailAlert": true, "email": {"emails": ["admin@example.com"]}}}' https://e2-api.botpenguin.com/ai-agents-automation/settings/website/%3CAGENT_ID%3E
+
+___________________ PUT /settings/whatsapp-profile/{agentId} ___________________
+1. Test Case ID: o9dAhR
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"about": "We help customers 24/7", "address": "123 Main St, New York", "description": "AI-powered customer support", "email": "support@example.com", "vertical": "RETAIL", "websites": ["https://example.com"]}' https://e2-api.botpenguin.com/ai-agents-automation/settings/whatsapp-profile/%3CAGENT_ID%3E
+
+_______________________ PUT /settings/whatsapp/{agentId} _______________________
+1. Test Case ID: HiI1GH
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"humanHandover": {"enabled": false}, "alerts": {"sendEmailAlert": false}}' https://e2-api.botpenguin.com/ai-agents-automation/settings/whatsapp/%3CAGENT_ID%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 7 operations mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - PUT /settings/ai/{agentId}
+  - PUT /settings/facebook/{agentId}
+  - PUT /settings/instagram/{agentId}
+  - PUT /settings/telegram/{agentId}
+  - PUT /settings/website/{agentId}
+  - PUT /settings/whatsapp-profile/{agentId}
+  - PUT /settings/whatsapp/{agentId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 7/8
+  Tested: 7
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ✅ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 7
+
+Warnings:
+  ⚠️ Schema validation mismatch: 7 operations mostly rejected generated data
+
+Test cases:
+  50 generated, 7 found 7 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/agent-settings.openapi.xml
+
+Seed: 320492097573579077792324471158589189450
+
+======================= 7 failures, 1 warning in 10.54s ========================

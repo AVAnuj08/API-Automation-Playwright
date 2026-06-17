@@ -1,0 +1,86 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/inbox-service/attributes.openapi.json (in 0.08s)                 
+
+     Base URL:         https://e2-api.botpenguin.com/inbox                      
+     Specification:    Open API 3.0.3                                           
+     Operations:       2 selected / 7 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.10s)                                                        
+                                                                                
+     ⏭  2 skipped                                                               
+
+ ❌  Coverage (in 0.34s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ✅  Fuzzing (in 0.47s)                                                         
+                                                                                
+     ✅ 2 passed                                                                
+
+=================================== FAILURES ===================================
+_______________________________ GET /attributes ________________________________
+1. Test Case ID: 05cpUV
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/inbox/attributes
+
+______________________ GET /attributes/default-attributes ______________________
+1. Test Case ID: zObuKQ
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/inbox/attributes/default-attributes
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 2/7
+  Tested: 2
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ✅ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 2
+
+Test cases:
+  4 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/inbox-service/attributes.openapi.xml
+
+Seed: 223606667326363040213740976169685619134
+
+============================= 2 failures in 1.05s ==============================

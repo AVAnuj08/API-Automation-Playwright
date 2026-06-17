@@ -1,0 +1,358 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/inbox-service/users.openapi.json (in 0.08s)                      
+
+     Base URL:         https://e2-api.botpenguin.com/inbox                      
+     Specification:    Open API 3.0.3                                           
+     Operations:       14 selected / 18 total                                   
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 4.53s)                                                        
+                                                                                
+     ✅ 10 passed  ❌  4 failed                                                 
+
+ ❌  Coverage (in 3.02s)                                                        
+                                                                                
+     ❌ 14 failed                                                               
+
+ ❌  Fuzzing (in 11.56s)                                                        
+                                                                                
+     ✅ 10 passed  ❌  4 failed                                                 
+
+=================================== FAILURES ===================================
+_________________________________ POST /users __________________________________
+1. Test Case ID: wC0MOm
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"payload": {}}' https://e2-api.botpenguin.com/inbox/users
+
+___________________________ POST /users/atlas-search ___________________________
+1. Test Case ID: XWTP9L
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"applicableFilters\" is required","code":400}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"page": 1, "limit": 1, "isExport": true, "query": "<query>"}' https://e2-api.botpenguin.com/inbox/users/atlas-search
+
+2. Test Case ID: dOIZ3m
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"page": 1, "limit": 1, "isExport": true, "query": "<query>"}' https://e2-api.botpenguin.com/inbox/users/atlas-search
+
+________________________________ POST /users/v2 ________________________________
+1. Test Case ID: DswsKy
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"payload": {}}' https://e2-api.botpenguin.com/inbox/users/v2
+
+___________________________ PUT /users/assign/agent ____________________________
+1. Test Case ID: 0zCejD
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"ids": ["value-1"], "agentId": "<agentId>"}' https://e2-api.botpenguin.com/inbox/users/assign/agent
+
+__________________________ PUT /users/assign/segments __________________________
+1. Test Case ID: InEDpJ
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"segments": ["value-1"], "type": "<type>", "ids": ["value-1"]}' https://e2-api.botpenguin.com/inbox/users/assign/segments
+
+____________________________ PUT /users/assign/tags ____________________________
+1. Test Case ID: KKT2yv
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"tags": ["value-1"], "ids": ["value-1"]}' https://e2-api.botpenguin.com/inbox/users/assign/tags
+
+__________________________ PUT /users/bitrix-details ___________________________
+1. Test Case ID: oRqxhX
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"_id": "<_id>", "leadInterestId": "<leadInterestId>", "responsiblePersonId": "<responsiblePersonId>", "stageId": "<stageId>", "mappedStatus": "<mappedStatus>", "mappedUser": "<mappedUser>", "mappedTag": "<mappedTag>"}' https://e2-api.botpenguin.com/inbox/users/bitrix-details
+
+________________________ PUT /users/initiate-live-chat _________________________
+1. Test Case ID: YEv3G8
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"uuid": "<uuid>", "platform": "<platform>", "_bot": "<_bot>", "_userFacebook": "<_userFacebook>", "_userTelegram": "<_userTelegram>", "_aiAgent": "<_aiAgent>", "chatBotType": "<chatBotType>", "name": "<name>"}' https://e2-api.botpenguin.com/inbox/users/initiate-live-chat
+
+___________________________ PUT /users/read-messages ___________________________
+1. Test Case ID: OBTiIc
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"payload": {}}' https://e2-api.botpenguin.com/inbox/users/read-messages
+
+___________________________ PUT /users/status-update ___________________________
+1. Test Case ID: CkPXMl
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"ids": ["value-1"], "whatsappSubscriberIds": ["value-1"], "facebookSubscriberIds": ["value-1"], "telegramSubscriberIds": ["value-1"], "websiteSubscriberIds": ["value-1"], "messagingSubscriberIds": ["value-1"], "status": "<status>", "aiAgentsIds": ["value-1"]}' https://e2-api.botpenguin.com/inbox/users/status-update
+
+__________________________ PUT /users/un-assign/agent __________________________
+1. Test Case ID: oZpiHt
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"uuid": "<uuid>", "_customer": "<_customer>"}' https://e2-api.botpenguin.com/inbox/users/un-assign/agent
+
+_________________________ PUT /users/update-notes/{id} _________________________
+1. Test Case ID: 1S7Kgp
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"payload": {}}' https://e2-api.botpenguin.com/inbox/users/update-notes/qa-auto-fuzz-1781075856%40relinns.com
+
+2. Test Case ID: WtrdoD
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"payload": {}}' https://e2-api.botpenguin.com/inbox/users/update-notes/%3Cid%3E
+
+______________________________ PUT /users/v2/{id} ______________________________
+1. Test Case ID: YneizP
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"payload": {}}' https://e2-api.botpenguin.com/inbox/users/v2/qa-auto-fuzz-1781075856%40relinns.com
+
+2. Test Case ID: 8UDEEM
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"payload": {}}' https://e2-api.botpenguin.com/inbox/users/v2/%3Cid%3E
+
+_______________________________ PUT /users/{id} ________________________________
+1. Test Case ID: qHputb
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"payload": {}}' https://e2-api.botpenguin.com/inbox/users/qa-auto-fuzz-1781075856%40relinns.com
+
+2. Test Case ID: VQcNAs
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"payload": {}}' https://e2-api.botpenguin.com/inbox/users/%3Cid%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 10 operations mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - POST /users
+  - POST /users/v2
+  - PUT /users/assign/agent
+  - PUT /users/assign/segments
+  - PUT /users/assign/tags
+  - PUT /users/bitrix-details
+  - PUT /users/initiate-live-chat
+  - PUT /users/read-messages
+  - PUT /users/status-update
+  - PUT /users/un-assign/agent
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 14/18
+  Tested: 14
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 18
+
+Warnings:
+  ⚠️ Schema validation mismatch: 10 operations mostly rejected generated data
+
+Test cases:
+  91 generated, 18 found 18 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/inbox-service/users.openapi.xml
+
+Seed: 133365468749062786438465055683328970164
+
+======================= 18 failures, 1 warning in 19.34s =======================

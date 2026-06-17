@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="1" tests="1" time="2.2886886657215655">
+	<testsuite disabled="0" errors="0" failures="1" name="schemathesis" skipped="0" tests="1" time="2.2886886657215655" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /bots/heartbeat" time="2.288689">
+			<failure type="failure" message="1. Test Case ID: 225J3i&#10;&#10;- Server error&#10;&#10;[500] Internal Server Error:&#10;&#10;    `&lt;!DOCTYPE html&gt;&#10;    &lt;html lang=&quot;en&quot;&gt;&#10;    &lt;head&gt;&#10;    &lt;meta charset=&quot;utf-8&quot;&gt;&#10;    &lt;title&gt;Error&lt;/title&gt;&#10;    &lt;/head&gt;&#10;    &lt;body&gt;&#10;    &lt;pre&gt;Error: Argument passed in must be a single String of 12 bytes or a string of 24 hex characters&lt;br&gt; &amp;nbsp; &amp;nbsp;at new ObjectID (/app/node_modules/bson/lib/bson/objectid.js:59:11)&lt;br&gt; &amp;nbsp; &amp;nbsp;at Object.ObjectID [as ObjectId] (/app/node_modules/bson/lib/bson/objectid.js:40:43)&lt;br&gt; &amp;nbsp; &amp;nbsp;at /app/dist/src/controllers/bot/index.js:305:78&lt;br&gt; &amp;nbsp; &amp;nbsp;at Layer.handle [as handle_request] (/app/n // Output truncated...`&#10;&#10;Reproduce with:&#10;&#10;    curl -X DELETE -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/bots/heartbeat?token=%5BFiltered%5D'"/>
+		</testcase>
+	</testsuite>
+</testsuites>

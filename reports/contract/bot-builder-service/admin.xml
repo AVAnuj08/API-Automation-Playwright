@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="3" tests="3" time="1.275210292544216">
+	<testsuite disabled="0" errors="0" failures="3" name="schemathesis" skipped="0" tests="3" time="1.275210292544216" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /admin/count" time="0.356046">
+			<failure type="failure" message="1. Test Case ID: q7JEpz&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/admin/count"/>
+			<failure type="failure" message="1. Test Case ID: P8VrME&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 403&#10;    Documented: 200, 400&#10;&#10;[403] Forbidden:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;You don't have permission to access this resource&quot;,&quot;code&quot;:403}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/admin/count"/>
+		</testcase>
+		<testcase name="GET /admin/graphical-bots" time="0.213140">
+			<failure type="failure" message="1. Test Case ID: 0bqV14&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/admin/graphical-bots"/>
+		</testcase>
+		<testcase name="GET /admin/get-bots-super-copy/{_user}" time="0.706025">
+			<failure type="failure" message="1. Test Case ID: jhPHbM&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/admin/get-bots-super-copy/0"/>
+			<failure type="failure" message="1. Test Case ID: bxEeee&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/admin/get-bots-super-copy/0"/>
+		</testcase>
+	</testsuite>
+</testsuites>

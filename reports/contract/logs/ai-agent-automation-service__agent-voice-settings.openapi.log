@@ -1,0 +1,82 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/agent-voice-settings.openapi.json    
+ (in 0.07s)                                                                     
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 3 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 0.24s)                                                        
+                                                                                
+     ✅ 1 passed                                                                
+
+ ❌  Coverage (in 0.32s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ✅  Fuzzing (in 1.09s)                                                         
+                                                                                
+     ✅ 1 passed                                                                
+
+=================================== FAILURES ===================================
+________________________ GET /voice-settings/{agentId} _________________________
+1. Test Case ID: nk8LR8
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/voice-settings/%3CAGENT_ID%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - GET /voice-settings/{agentId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/3
+  Tested: 1
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ✅ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 1
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  7 generated, 1 found 1 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/ai-agent-automation-service/agent-voice-settings.openapi.xml
+
+Seed: 168031304354545637835861653140730445947
+
+======================== 1 failure, 1 warning in 1.88s =========================

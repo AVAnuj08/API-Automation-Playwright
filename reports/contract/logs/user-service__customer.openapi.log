@@ -1,0 +1,533 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/customer.openapi.json (in 0.16s)                    
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       10 selected / 34 total                                   
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 1.40s)                                                        
+                                                                                
+     ✅  1 passed  ❌  6 failed  ⏭   3 skipped                                  
+
+ ❌  Coverage (in 2.44s)                                                        
+                                                                                
+     ❌ 10 failed                                                               
+
+ ❌  Fuzzing (in 6.92s)                                                         
+                                                                                
+     ✅  3 passed  ❌  7 failed                                                 
+
+=================================== FAILURES ===================================
+________________________________ GET /customer _________________________________
+1. Test Case ID: cONwpc
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/customer
+
+___________________________ GET /customer/analytics ____________________________
+1. Test Case ID: 8BjjRv
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/customer/analytics
+
+2. Test Case ID: o68yAn
+
+- Response violates schema (2 violations)
+
+    "ENOTFOUND" is not of type "integer"
+
+    Schema at /components/schemas/ApiEnvelope/properties/code:
+
+        {
+            "type": "integer",
+            "example": 200
+        }
+
+    Value:
+
+        "ENOTFOUND"
+
+    "success" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": "ENOTFOUND",
+            "errno": -3007,
+            "hostname": "analytics",
+            "syscall": "getaddrinfo"
+        }
+
+[200] OK:
+
+    `{"errno":-3007,"code":"ENOTFOUND","syscall":"getaddrinfo","hostname":"analytics"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/customer/analytics
+
+_________________________ GET /customer/check-version __________________________
+1. Test Case ID: tkn16v
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/customer/check-version
+
+__________________________ GET /customer/contact-info __________________________
+1. Test Case ID: XM58AA
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET 'https://e2-api.botpenguin.com/customer/contact-info?search=john'
+
+_______________________ GET /customer/impersonate/{_id} ________________________
+1. Test Case ID: tVq2bx
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400, 401
+
+[404] Not Found:
+
+    `{"success":false,"message":"no customer found","code":404,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/customer/impersonate/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: Yhrksc
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/customer/impersonate/65f1f77bc0a11e5b86f8d001
+
+______________________________ GET /customer/list ______________________________
+1. Test Case ID: Wq9sGz
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/customer/list?page=1&sort=name&sortDirection=asc&plan=king&email=user%40example.com&filter=add-on'
+
+__________________________ GET /customer/list/freezed __________________________
+1. Test Case ID: WCIg3B
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/customer/list/freezed?page=1&limit=25'
+
+____________________________ GET /customer/list/v2 _____________________________
+1. Test Case ID: IEq9ZR
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/customer/list/v2?page=1&sort=name&sortDirection=asc&plan=king&email=user%40example.com&filter=add-on&status=ACTIVE'
+
+________________________ GET /customer/templates/{type} ________________________
+1. Test Case ID: GCUdS6
+
+- Response violates schema
+
+    [] is not of type "object"
+
+    Schema at /allOf/1/properties/data:
+
+        {
+            "type": "object",
+            "properties": {
+                "docs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/components/schemas/Template"
+                    }
+                },
+                "totalDocs": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "limit": {
+                    "type": "integer",
+                    "example": 25
+                },
+                "page": {
+                    "type": "integer",
+            // Output truncated...
+        }
+
+    Value:
+
+        []
+
+[200] OK:
+
+    `{"success":true,"message":"","data":[],"code":200,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/customer/templates/flow?page=1&limit=25&search=lead&category=Sales&platform=WEBSITE'
+
+_____________________________ GET /customer/{_id} ______________________________
+1. Test Case ID: fZTth7
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/customer/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: Z6MptG
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/customer/65f1f77bc0a11e5b86f8d001
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 4 operations returned authentication errors
+
+403 Forbidden (4 operations):
+  - GET /customer/list
+  - GET /customer/list/freezed
+  - GET /customer/list/v2
+  - GET /customer/{_id}
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 10/34
+  Tested: 10
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 9
+  ❌ Undocumented HTTP status code: 5
+
+Warnings:
+  ⚠️ Missing authentication: 4 operations returned only 401/403 responses
+
+Test cases:
+  32 generated, 13 found 14 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/customer.openapi.xml
+
+Seed: 327493300066088273943593772787137293388
+
+======================= 14 failures, 1 warning in 11.01s =======================

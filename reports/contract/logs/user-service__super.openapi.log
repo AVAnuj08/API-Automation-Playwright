@@ -1,0 +1,209 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/super.openapi.json (in 0.09s)                       
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       3 selected / 5 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.24s)                                                        
+                                                                                
+     ❌ 1 failed  ⏭  2 skipped                                                  
+
+ ❌  Coverage (in 0.42s)                                                        
+                                                                                
+     ❌ 3 failed                                                                
+
+ ❌  Fuzzing (in 0.98s)                                                         
+                                                                                
+     ❌ 3 failed                                                                
+
+=================================== FAILURES ===================================
+_____________________________ GET /admin/agencies ______________________________
+1. Test Case ID: IaelDm
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/admin/agencies
+
+2. Test Case ID: d231Kz
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/admin/agencies
+
+_______________________________ GET /admin/count _______________________________
+1. Test Case ID: ksCCYx
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/admin/count
+
+2. Test Case ID: beM9o9
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/admin/count
+
+___________________ GET /admin/graphical-user-registrations ____________________
+1. Test Case ID: TVNfPt
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/admin/graphical-user-registrations?frequency=weekly'
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 3 operations returned authentication errors
+
+403 Forbidden (3 operations):
+  - GET /admin/agencies
+  - GET /admin/count
+  - GET /admin/graphical-user-registrations
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 3/5
+  Tested: 3
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 2
+  ❌ Undocumented HTTP status code: 3
+
+Warnings:
+  ⚠️ Missing authentication: 3 operations returned only 401/403 responses
+
+Test cases:
+  7 generated, 5 found 5 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/super.openapi.xml
+
+Seed: 96014476462955607846833535453315466105
+
+======================== 5 failures, 1 warning in 1.89s ========================

@@ -1,0 +1,99 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/admin-team-members.openapi.json (in 0.09s)          
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       2 selected / 5 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.41s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Coverage (in 0.65s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Fuzzing (in 0.37s)                                                         
+                                                                                
+     ❌ 2 failed                                                                
+
+=================================== FAILURES ===================================
+___________________________ GET /admin/team-members ____________________________
+1. Test Case ID: CWeNWT
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/admin/team-members?page=1&limit=50&searchText=john'
+
+____________________ GET /admin/team-members/by-permission _____________________
+1. Test Case ID: PGjx6t
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/admin/team-members/by-permission?page=1&limit=50&searchText=john&permission=partner'
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 2 operations returned authentication errors
+
+403 Forbidden (2 operations):
+  - GET /admin/team-members
+  - GET /admin/team-members/by-permission
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 2/5
+  Tested: 2
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 2
+
+Warnings:
+  ⚠️ Missing authentication: 2 operations returned only 401/403 responses
+
+Test cases:
+  6 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/admin-team-members.openapi.xml
+
+Seed: 43219780659988562953882207063265140225
+
+======================== 2 failures, 1 warning in 1.59s ========================

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="1" failures="0" tests="1" time="243.25047425040975">
+	<testsuite disabled="0" errors="1" failures="0" name="schemathesis" skipped="0" tests="1" time="243.25047425040975" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /agency-public/details/{_id}" time="243.250474">
+			<error type="error">Network Error
+
+Read timed out after 10.0 seconds
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agency-public/details/65f1f77bc0a11e5b86f8d001</error>
+			<error type="error">Network Error
+
+Read timed out after 10.0 seconds
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agency-public/details/%C2%84</error>
+			<error type="error">Network Error
+
+Read timed out after 10.0 seconds
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agency-public/details/0</error>
+		</testcase>
+	</testsuite>
+</testsuites>

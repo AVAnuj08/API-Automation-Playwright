@@ -1,0 +1,50 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/sqs.openapi.json (in 0.07s)          
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 1 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 0.19s)                                                        
+                                                                                
+     ✅ 1 passed                                                                
+
+ ✅  Coverage (in 19.89s)                                                       
+                                                                                
+     ✅ 1 passed                                                                
+
+ ✅  Fuzzing (in 1.10s)                                                         
+                                                                                
+     ✅ 1 passed                                                                
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/1
+  Tested: 1
+
+Test Phases:
+  ✅ Examples
+  ✅ Coverage
+  ✅ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Test cases:
+  75 generated, 75 passed
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/sqs.openapi.xml
+
+Seed: 303123144281362787597089944987985290244
+
+========================== No issues found in 21.38s ===========================

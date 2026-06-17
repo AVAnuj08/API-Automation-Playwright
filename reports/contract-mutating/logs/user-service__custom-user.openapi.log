@@ -1,0 +1,422 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/custom-user.openapi.json (in 0.10s)                 
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       6 selected / 10 total                                    
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 1.28s)                                                        
+                                                                                
+     ✅ 1 passed  ❌ 5 failed                                                   
+
+ ❌  Coverage (in 1.40s)                                                        
+                                                                                
+     ❌ 6 failed                                                                
+
+ ❌  Fuzzing (in 1.50s)                                                         
+                                                                                
+     ❌ 6 failed                                                                
+
+ ❌  Stateful (in 24.37s)                                                       
+
+     Scenarios:    42                                                           
+     API Links:    0 covered / 2 selected / 2 total (2 inferred)                
+
+     ✅ 36 passed  ❌ 6 failed                                                  
+
+=================================== FAILURES ===================================
+______________________________ POST /custom-user _______________________________
+1. Test Case ID: bYqefU
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Password is required.",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Password is required.","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_id": "65f1f77bc0a11e5b86f8d001", "_parent": "65f1f77bc0a11e5b86f8d001", "_role": "65f1f77bc0a11e5b86f8d001", "type": "CUSTOMER", "name": "Team Member", "contact": {"email": "user@example.com", "phone": {"prefix": "+1", "number": "5551234567"}}, "status": "ACTIVE", "picture": "https://cdn.example.com/avatar.png", "permanentToken": {"key": "tok_abc123_65f1f77bc0a11e5b86f8d001_c", "active": true}, "assignedBots": [], "assignedAiAgents": []}' https://e2-api.botpenguin.com/custom-user
+
+___________________________ POST /custom-user/users ____________________________
+1. Test Case ID: v43a6I
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"ids": ["65f1f77bc0a11e5b86f8d001"], "projection": {"name": 1, "contact": 1}}' https://e2-api.botpenguin.com/custom-user/users
+
+_____________________ PUT /custom-user/migrate-agent/{id} ______________________
+1. Test Case ID: SKyPJb
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "No Agent exists with the given Id",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"No Agent exists with the given Id","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_role": "65f1f77bc0a11e5b86f8d001"}' https://e2-api.botpenguin.com/custom-user/migrate-agent/65f1f77bc0a11e5b86f8d001
+
+________________________ PUT /custom-user/password/{id} ________________________
+1. Test Case ID: 36osyD
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "\"isAgent\" is not allowed",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"isAgent\" is not allowed","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"password": "NewPassword@123", "isAgent": false}' https://e2-api.botpenguin.com/custom-user/password/65f1f77bc0a11e5b86f8d001
+
+_____________________ PUT /custom-user/status-update/{id} ______________________
+1. Test Case ID: K5fIBB
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "\"_id\" is not allowed",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"_id\" is not allowed","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_id": "65f1f77bc0a11e5b86f8d001", "_parent": "65f1f77bc0a11e5b86f8d001", "_role": "65f1f77bc0a11e5b86f8d001", "type": "CUSTOMER", "name": "Team Member", "contact": {"email": "user@example.com", "phone": {"prefix": "+1", "number": "5551234567"}}, "status": "ACTIVE", "picture": "https://cdn.example.com/avatar.png", "permanentToken": {"key": "tok_abc123_65f1f77bc0a11e5b86f8d001_c", "active": true}, "assignedBots": [], "assignedAiAgents": []}' https://e2-api.botpenguin.com/custom-user/status-update/65f1f77bc0a11e5b86f8d001
+
+____________________________ PUT /custom-user/{id} _____________________________
+1. Test Case ID: 8dqgBr
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "\"_id\" is not allowed",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"_id\" is not allowed","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_id": "65f1f77bc0a11e5b86f8d001", "_parent": "65f1f77bc0a11e5b86f8d001", "_role": "65f1f77bc0a11e5b86f8d001", "type": "CUSTOMER", "name": "Team Member", "contact": {"email": "user@example.com", "phone": {"prefix": "+1", "number": "5551234567"}}, "status": "ACTIVE", "picture": "https://cdn.example.com/avatar.png", "permanentToken": {"key": "tok_abc123_65f1f77bc0a11e5b86f8d001_c", "active": true}, "assignedBots": [], "assignedAiAgents": []}' https://e2-api.botpenguin.com/custom-user/65f1f77bc0a11e5b86f8d001
+
+________________________________ Stateful tests ________________________________
+1. Test Case ID: Fe6I3Y
+
+- Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token   in JSON at position 0<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/app/node_modules/body-parser/lib/types/json.js:158:10)<br> &nbsp; &nbsp;at parse (/app/node_modules/body-parser/lib/types/json.js:83:15)<br> &nbsp; &nbsp;at /app/node_modules/body-parser/lib/read.js:121:18<br> &nbsp; &nbsp;at invokeCallback (/app/node_modul // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' https://e2-api.botpenguin.com/custom-user
+
+2. Test Case ID: lYFwl8
+
+- Response violates schema
+
+    {"limitOver":true,"message":"oops! only 1 User(s) allowed in current plan"} is not of type "string"
+
+    Schema at /components/schemas/ApiEnvelope/properties/message:
+
+        {
+            "type": "string",
+            "example": ""
+        }
+
+    Value:
+
+        {
+            "limitOver": true,
+            "message": "oops! only 1 User(s) allowed in current plan"
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":{"limitOver":true,"message":"oops! only 1 User(s) allowed in current plan"},"code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "Team Member", "contact": {"email": "member@example.com"}, "password": "Password@123", "_role": "65f1f77bc0a11e5b86f8d002", "roleName": "manager", "picture": "https://cdn.example.com/avatar.png"}' https://e2-api.botpenguin.com/custom-user
+
+3. Test Case ID: aSqi5E
+
+- Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token   in JSON at position 0<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/app/node_modules/body-parser/lib/types/json.js:158:10)<br> &nbsp; &nbsp;at parse (/app/node_modules/body-parser/lib/types/json.js:83:15)<br> &nbsp; &nbsp;at /app/node_modules/body-parser/lib/read.js:121:18<br> &nbsp; &nbsp;at invokeCallback (/app/node_modul // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' https://e2-api.botpenguin.com/custom-user/users
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 6/10
+  Tested: 6
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ Response violates schema: 7
+  ❌ Undocumented Content-Type: 2
+
+Test cases:
+  136 generated, 9 found 9 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/user-service/custom-user.openapi.xml
+
+Seed: 311341639399410647847429144948003525810
+
+============================= 9 failures in 28.76s =============================

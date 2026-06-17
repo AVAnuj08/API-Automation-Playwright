@@ -1,0 +1,116 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/bot-builder-service/flow.json (in 0.07s)                         
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       2 selected / 9 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.11s)                                                        
+                                                                                
+     ⏭  2 skipped                                                               
+
+ ❌  Coverage (in 0.46s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Fuzzing (in 0.29s)                                                         
+                                                                                
+     ❌ 2 failed                                                                
+
+=================================== FAILURES ===================================
+_____________________________ GET /flows/bot/{id} ______________________________
+1. Test Case ID: awqV5k
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/flows/bot/suraj%40relinns.com
+
+2. Test Case ID: D6dy4m
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/flows/bot/suraj%40relinns.com
+
+_____________________________ GET /flows/flow/{id} _____________________________
+1. Test Case ID: lHukZj
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/flows/flow/suraj%40relinns.com
+
+2. Test Case ID: 5HdaGn
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/flows/flow/suraj%40relinns.com
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 2/9
+  Tested: 2
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 4
+
+Test cases:
+  4 generated, 4 found 4 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/bot-builder-service/flow.xml
+
+Seed: 283702626656962700383740996225011064770
+
+============================= 4 failures in 1.02s ==============================

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="5" tests="5" time="4.369574332144111">
+	<testsuite disabled="0" errors="0" failures="5" name="schemathesis" skipped="0" tests="5" time="4.369574332144111" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /whatsapp-flows/{agentId}" time="1.673824">
+			<failure type="failure" message="1. Test Case ID: nFbcsa&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/%3CAGENT_ID%3E"/>
+		</testcase>
+		<testcase name="GET /whatsapp-flows/json/{agentId}/{id}" time="0.828846">
+			<failure type="failure" message="1. Test Case ID: dvSOED&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/json/%3CAGENT_ID%3E/suraj%40relinns.com"/>
+			<failure type="failure" message="1. Test Case ID: Sh9kJX&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/json/%3CAGENT_ID%3E/%3CFLOW_ID%3E"/>
+		</testcase>
+		<testcase name="GET /whatsapp-flows/flow-assets/{agentId}/{id}" time="0.526217">
+			<failure type="failure" message="1. Test Case ID: 6ed2Tz&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/flow-assets/%3CAGENT_ID%3E/suraj%40relinns.com"/>
+			<failure type="failure" message="1. Test Case ID: hf41sI&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/flow-assets/%3CAGENT_ID%3E/%3CFLOW_ID%3E"/>
+		</testcase>
+		<testcase name="GET /whatsapp-flows/details/{agentId}/{id}" time="0.187489">
+			<failure type="failure" message="1. Test Case ID: aVa8Or&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/details/%3CAGENT_ID%3E/suraj%40relinns.com"/>
+			<failure type="failure" message="1. Test Case ID: oUYZoG&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/details/%3CAGENT_ID%3E/%3CFLOW_ID%3E"/>
+		</testcase>
+		<testcase name="GET /whatsapp-flows/mappings/{agentId}" time="1.153198">
+			<failure type="failure" message="1. Test Case ID: HlMMFf&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/mappings/%3CAGENT_ID%3E"/>
+		</testcase>
+	</testsuite>
+</testsuites>

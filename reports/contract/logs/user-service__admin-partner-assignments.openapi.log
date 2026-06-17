@@ -1,0 +1,50 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/admin-partner-assignments.openapi.json (in 0.09s)   
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       0 selected / 2 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ 🕛  Examples (in 0.11s)                                                        
+                                                                                
+     No tests were run                                                          
+
+ 🕛  Coverage (in 0.11s)                                                        
+                                                                                
+     No tests were run                                                          
+
+ 🕛  Fuzzing (in 0.11s)                                                         
+                                                                                
+     No tests were run                                                          
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 0/2
+  Tested: 0
+
+Test Phases:
+  ⏭  Examples (nothing to test)
+  ⏭  Coverage (nothing to test)
+  ⏭  Fuzzing (nothing to test)
+  ⏭  Stateful (not applicable)
+
+Test cases:
+  No test cases were generated
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/admin-partner-assignments.openapi.xml
+
+Seed: 229266067978476841084321834607688902955
+
+=============================== Empty test suite ===============================

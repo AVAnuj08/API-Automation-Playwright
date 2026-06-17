@@ -1,0 +1,191 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/agent.openapi.json (in 0.10s)                       
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       2 selected / 5 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.47s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Coverage (in 0.41s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Fuzzing (in 0.52s)                                                         
+                                                                                
+     ❌ 2 failed                                                                
+
+=================================== FAILURES ===================================
+_________________________________ POST /agent __________________________________
+1. Test Case ID: x79RQr
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 402,
+            "message": "\n      oops!! only 1 agent(s) allowed in current plan",
+            "meta": "",
+            "success": false
+        }
+
+[402] Payment Required:
+
+    `{"success":false,"message":"\n      oops!! only 1 agent(s) allowed in current plan","code":402,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "Support Agent", "contact": {"email": "agent@example.com"}, "password": "Password@123", "picture": "https://cdn.example.com/avatar.png"}' https://e2-api.botpenguin.com/agent
+
+__________________________________ PUT /agent __________________________________
+1. Test Case ID: 1aX9LV
+
+- Response violates schema
+
+    null is not of type "object"
+
+    Schema at /components/schemas/Agent:
+
+        {
+            "type": "object",
+            "properties": {
+                "_id": {
+                    "$ref": "#/components/schemas/MongoId"
+                },
+                "_parent": {
+                    "$ref": "#/components/schemas/MongoId"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Support Agent"
+                },
+                "contact": {
+                    "$ref": "#/components/schemas/Contact"
+                },
+                "status": {
+                    "type": "string",
+                    "example": "ACTIVE"
+            // Output truncated...
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"success":true,"message":"","data":null,"code":200,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"agentId": "65f1f77bc0a11e5b86f8d001", "name": "Updated Agent"}' https://e2-api.botpenguin.com/agent
+
+2. Test Case ID: TleExk
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"agentId": "65f1f77bc0a11e5b86f8d001", "name": "Updated Agent"}' https://e2-api.botpenguin.com/agent
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 2/5
+  Tested: 2
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 3
+
+Test cases:
+  7 generated, 3 found 3 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/user-service/agent.openapi.xml
+
+Seed: 123967000739196076889032936250132605147
+
+============================= 3 failures in 1.65s ==============================

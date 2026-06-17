@@ -1,0 +1,102 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/table-configurations.openapi.json (in 0.08s)        
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 2 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.26s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Coverage (in 0.35s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.26s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+__________________________ PUT /table-configurations ___________________________
+1. Test Case ID: BpSRDu
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "\"_id\" is not allowed",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"_id\" is not allowed","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_id": "65f1f77bc0a11e5b86f8d001", "_user": "65f1f77bc0a11e5b86f8d001", "configType": "INBOX-CHAT", "configuration": []}' https://e2-api.botpenguin.com/table-configurations
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/2
+  Tested: 1
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 1
+
+Test cases:
+  3 generated, 1 found 1 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/user-service/table-configurations.openapi.xml
+
+Seed: 264712903596600781585222620118755584437
+
+============================== 1 failure in 1.02s ==============================

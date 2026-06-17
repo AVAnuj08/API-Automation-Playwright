@@ -1,0 +1,83 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/tracing.openapi.json (in 0.07s)      
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 1 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.30s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Coverage (in 1.38s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.24s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+___________________________ POST /tracing/voice-logs ___________________________
+1. Test Case ID: 4nAZBy
+
+- Server error
+
+[500] Internal Server Error:
+
+    `{"success":false,"message":"Failed to fetch voice logs","meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_voiceSession": "<VOICE_SESSION_ID>"}' https://e2-api.botpenguin.com/ai-agents-automation/tracing/voice-logs
+
+2. Test Case ID: a1U6rL
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200, 500
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"_voiceSession\" must be a string","meta":{"errorKey":"tracing.genericValidation"}}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_voiceSession": {}}' https://e2-api.botpenguin.com/ai-agents-automation/tracing/voice-logs
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/1
+  Tested: 1
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Server error: 1
+  ❌ Undocumented HTTP status code: 1
+
+Test cases:
+  10 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/tracing.openapi.xml
+
+Seed: 317078763725008619872416057598100420347
+
+============================= 2 failures in 2.09s ==============================

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="4" tests="5" time="10.726998001337051">
+	<testsuite disabled="0" errors="0" failures="4" name="schemathesis" skipped="0" tests="5" time="10.726998001337051" hostname="Relinnss-Mac-mini.local">
+		<testcase name="POST /training/google-sheets/sync/{agentId}" time="0.669624">
+			<failure type="failure" message="1. Test Case ID: TwMDLy&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Cast to ObjectId failed for value \&quot;&lt;AGENT_ID&gt;\&quot; (type string) at path \&quot;_agent\&quot; for model \&quot;agent-settings\&quot;&quot;,&quot;meta&quot;:&quot;&quot;}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X POST -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/training/google-sheets/sync/%3CAGENT_ID%3E"/>
+			<failure type="failure" message="1. Test Case ID: wOA5fh&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X POST https://e2-api.botpenguin.com/ai-agents-automation/training/google-sheets/sync/%3CAGENT_ID%3E"/>
+		</testcase>
+		<testcase name="POST /training/google-sheets/{agentId}" time="1.285738">
+			<failure type="failure" message="1. Test Case ID: PaiuAj&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X POST -H 'Content-Type: application/json' -d '{&quot;sheetId&quot;: &quot;1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms&quot;, &quot;sheetName&quot;: &quot;FAQ Sheet&quot;, &quot;_category&quot;: &quot;&lt;CATEGORY_ID&gt;&quot;}' https://e2-api.botpenguin.com/ai-agents-automation/training/google-sheets/%3CAGENT_ID%3E"/>
+		</testcase>
+		<testcase name="PUT /training/google-sheets/status/{agentId}/{trainingId}" time="1.214754">
+			<failure type="failure" message="1. Test Case ID: uTG6rU&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X PUT -H 'Content-Type: application/json' -d '{&quot;status&quot;: true}' https://e2-api.botpenguin.com/ai-agents-automation/training/google-sheets/status/%3CAGENT_ID%3E/%3CTRAINING_ID%3E"/>
+		</testcase>
+		<testcase name="PUT /training/google-sheets/{agentId}/{trainingId}" time="1.087395">
+			<failure type="failure" message="1. Test Case ID: KZ2jvV&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X PUT -H 'Content-Type: application/json' -d '{&quot;sheetName&quot;: &quot;Updated Sheet&quot;}' https://e2-api.botpenguin.com/ai-agents-automation/training/google-sheets/%3CAGENT_ID%3E/%3CTRAINING_ID%3E"/>
+		</testcase>
+		<testcase name="Stateful tests" time="6.469487"/>
+	</testsuite>
+</testsuites>

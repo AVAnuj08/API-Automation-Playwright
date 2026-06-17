@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="2" tests="2" time="0.5294324988499284">
+	<testsuite disabled="0" errors="0" failures="2" name="schemathesis" skipped="0" tests="2" time="0.5294324988499284" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /flows/bot/{id}" time="0.466422">
+			<failure type="failure" message="1. Test Case ID: awqV5k&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/flows/bot/suraj%40relinns.com"/>
+			<failure type="failure" message="1. Test Case ID: D6dy4m&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/flows/bot/suraj%40relinns.com"/>
+		</testcase>
+		<testcase name="GET /flows/flow/{id}" time="0.063011">
+			<failure type="failure" message="1. Test Case ID: lHukZj&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/flows/flow/suraj%40relinns.com"/>
+			<failure type="failure" message="1. Test Case ID: 5HdaGn&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/flows/flow/suraj%40relinns.com"/>
+		</testcase>
+	</testsuite>
+</testsuites>

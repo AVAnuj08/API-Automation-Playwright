@@ -1,0 +1,240 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/bot-builder-service/flow.json (in 0.09s)                         
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       6 selected / 9 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.11s)                                                        
+                                                                                
+     ⏭  6 skipped                                                               
+
+ ❌  Coverage (in 1.40s)                                                        
+                                                                                
+     ❌ 6 failed                                                                
+
+ ❌  Fuzzing (in 1.26s)                                                         
+                                                                                
+     ❌ 6 failed                                                                
+
+=================================== FAILURES ===================================
+_______________________________ POST /flows/flow _______________________________
+1. Test Case ID: JZF3AN
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"name": "", "_bot": "", "useCase": "", "botType": "", "isTemplate": false, "default": false, "status": "ACTIVE", "description": "", "questions": []}' https://e2-api.botpenguin.com/flows/flow
+
+2. Test Case ID: pSsdDy
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_bot": "", "name": ""}' https://e2-api.botpenguin.com/flows/flow
+
+________________________ POST /flows/flow-question-name ________________________
+1. Test Case ID: WFM0C9
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"flowIds": []}' https://e2-api.botpenguin.com/flows/flow-question-name
+
+2. Test Case ID: 0FvtJY
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' https://e2-api.botpenguin.com/flows/flow-question-name
+
+________________________ PUT /flows/flow-question/{id} _________________________
+1. Test Case ID: m5wg22
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"questionData": null, "action": "add", "index": 0, "dragIndex": 0, "dropIndex": 0, "questions": []}' https://e2-api.botpenguin.com/flows/flow-question/qa-auto-fuzz-1781075856%40relinns.com
+
+2. Test Case ID: g26DV5
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' https://e2-api.botpenguin.com/flows/flow-question/qa-auto-fuzz-1781075856%40relinns.com
+
+_____________________________ PUT /flows/flow/{id} _____________________________
+1. Test Case ID: Y02ybF
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"name": "", "default": false, "status": "", "questions": []}' https://e2-api.botpenguin.com/flows/flow/qa-auto-fuzz-1781075856%40relinns.com
+
+2. Test Case ID: qW2Y8R
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' https://e2-api.botpenguin.com/flows/flow/qa-auto-fuzz-1781075856%40relinns.com
+
+____________________________ PUT /flows/set-default ____________________________
+1. Test Case ID: hmqOnm
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"_bot": "", "defaultFlow": "", "otherFlows": []}' https://e2-api.botpenguin.com/flows/set-default
+
+2. Test Case ID: o0CbZT
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_bot": "", "defaultFlow": ""}' https://e2-api.botpenguin.com/flows/set-default
+
+__________________________ PUT /flows/update-flowname __________________________
+1. Test Case ID: fZJKC2
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"_id": "", "name": ""}' https://e2-api.botpenguin.com/flows/update-flowname
+
+2. Test Case ID: xHWyVw
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_id": "", "name": ""}' https://e2-api.botpenguin.com/flows/update-flowname
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 6/9
+  Tested: 6
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 12
+
+Test cases:
+  12 generated, 12 found 12 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/bot-builder-service/flow.xml
+
+Seed: 202464179071057919386306139873897360592
+
+============================= 12 failures in 3.01s =============================

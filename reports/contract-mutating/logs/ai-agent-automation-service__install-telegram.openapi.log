@@ -1,0 +1,97 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/install-telegram.openapi.json (in    
+ 0.07s)                                                                         
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 2 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 0.28s)                                                        
+                                                                                
+     ✅ 1 passed                                                                
+
+ ❌  Coverage (in 0.36s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.70s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+_______________________ POST /install/telegram/{agentId} _______________________
+1. Test Case ID: f3824a
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"token": "1234567890:ABCdef-GHIjklMNOpqrSTUvwxYZ", "userName": "MySupportBot"}' https://e2-api.botpenguin.com/ai-agents-automation/install/telegram/%3CAGENT_ID%3E
+
+2. Test Case ID: KDq8CT
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"token": " \u00c7\u00bfj\u0003\u008d", "userName": "", "\u00f2\u00cc\u001a\u00c7m\ud841\udebd\ud99c\udeebf\u0003\u000b8\u00c6\u00a2e": [false, "\u00b4\u0087!\u001d\u00ad\u00f6", {"": false, "\u008cc\u00fc": {"V\ud965\ude49": -6.097724422163872e-163}, "\u0627\u0644\u0643\u0644 \u0641\u064a \u0627\u0644\u0645\u062c\u0645\u0648 \u0639\u0629": 3.1372918269487456e+16}], "\u00a7\u00a7": {}, "": ["\u00c5\u00dd7\uda26\udc46}\u00a5Dl", {}], "(\ud831\udf97": {"\uda2c\ude75l\u00d02\u00cd\u00df8\u00b98\u0013\u00d0XU": {"\u008e{\udb61\udf29\u0086\udb2f\udd97\uda79\udfbb\u0012\u0011!": 2159}, "\u00e9\u00b5\u00a9": [], "\u001a\u00e1V\u001b\u00a8]\u00a3\ud99c\udf20O\ud8bb\ude86\u001c\udaed\uded8\u00a8P\u00db\uc12aJB\u0094)\u007f\n\u00ef\u0011\u00ab": [{}, {"3\udb4f\udfdc\u00f5\"\r\ud92c\udc6b\ud8fc\udcf2\u0096RV\u008f\udac2\udfe2": true, "Ct\u0096": -501, ",s\ud960\udfe8+PBpi": null}]}, ">\u00a4\uda09\udc5e": {"\u00ac\u00c6": {}}, "\u001cf\u00e8J\u009f\ud9f1\udf98\u2067\u00ec\uda69\udd63": {}, "\u00d2\uda68\udd6ez": {"\u0083\u00ee\u00af": {"\u00b1\uda33\udee6\udbe2\udcca\u0004\u00a3": "\ud8ed\udeca\u007f\ud923\udff2\u0011w"}, "\u00ad": {"\u009bZ": {".exe": "\u00e8h\u00c9\u009d~J\u0001\ud9af\udec7\ud98e\udfbf\ud959\udf69\u00d0\u0092", ",\u00f1\ud8ce\uddb5J": null, "#\u00fb\u0006\ud941\udc6d\u0086\u0011": -4294967296}, "K\u00e9\u4803\uda0b\udcfb\u0099I~/\n\udb12\udea4": [false, false], "": []}}, "\u00b8\u00d5\u00f5\u00f0\u0091'"'"'\u00d3\u00b2": [[[-2163353, "", null], {}, [6.103515625e-05, null, null]], []], "\ud889\udf32\ud969\ude3d\u0004\u0001\u0096\u0091-\u00b9": true, "\u00e3\udaae\udc4c\u00bd\u0095\u00ff\u00f3": [{"\u00dc@x": {"\u009b\u008b5\u00d0\u00da\ud889\udc08]\u00a2\u00c0\u0081-\ud8db\ude07": {}, "\u001d\u00da\udb43\udd9b\u9a68": 41505839, "\u00fb\u00baK\\": []}}, {",./;'"'"'[]\\-=<>?:\"{}|_+!@#$%^&*()`~": [null, [4729087529380747851588233763624058880, false, false], {}]}, {"\u00cd": [null], "\bx\nD\u0083_": {"\u00bd\u00d5\u00bc\u00f1": null, "0": 2.2250738585072014e-308}, "g\u0006\ud827\udf9b": {"N\u00dc\u00e3": ["<\ud902\uddb7\u007f\ud9dd\udce1\ud993\udc05\u0096.\uda03\ude1d\udafd\udd95\u00aa\u00e4\u0013\u00da8\u00d5\ud82c\udf0ap\ud971\udc42\u00f5w\udad9\udfa15\u00d6"]}}], ":\u0083": [], "\u0012r\u00f3{\udaa8\udc50\ud91d\udd11\u00a4": [{"": 18741, ".exe": 4.026877587974667e+16, "@\u00b2\u00c3\ud9cf\udc016T": 6.717766687824746e-255}, null], "\u00a5\udb5e\udd8c\u00a3\u00be\u0083\u00ce\u0002\udb4f\udeb1\u00fb6?": [2878195864926115.0, false], "\ud9f4\udf42\u009f": null, "=c7$\ud8bb\udc1fMm\u00ba\udb4a\uddd1\u00c8\uda08\udea9#\u00b7a\u00b1\u00a4J": {"\u0019K\u00d4": -196, "": [-1528, true, "\u0014\u00b7\u00f5\u00b6\u008c\u008a"], "\u00b5\u00aa\u0004\u00c7": [{}, null]}, "\udbde\udd7c\u00dcFE\u00b5S": true, "y\u00f3\"\u000b-`\u00d2\u00ac\n\u0088\udb82\udff2<": {"\u0093\u0094": [null, false, true], "2\u00dc": {"": "\u00d4\u00ab\u00f5\ud86f\udf54,\ud837\udc8de\u7a75\u00e8`~"}}, "\u00fc\u00ae\u8085\u00eb": {}, "\u0013F\udb4e\udfcc\ud91e\udf80}": {"\fn*,\ud8cb\udd8d": false, "": [null], "$\u009a": {"/\u00efa,\u00c1\u00e0": {"\u00f8": false}}}, "\u00cf\ud9e5\udfe1\u5e11\ud81a\udc54\u0096": {"T": {"\u00dd\u00a7y2": {}, "}\u00c3\u00ad\u0014\ud82c\udd33": {"\ubf9d\udac5\udd7f\u00b8\u00da\u00cd": false}, "\ud9f6\udd6f\ud95a\ude7f": [null]}}, ".exe": {"\u008fG\u0099": "\u001eGmM"}, "\u00eb\u00ca\udab4\udf99i\ud916\ude8c\u00bf\u0080,|\u0096\u00c9\uda83\udea9a\u00a4\u0019N": false, "\u00bf&l1`o\u0087ul\u00c8": [1.1309791178995e-272, true], "\u0018<\udbed\ude73\u0005a\ud962\udf09\ud89d\udf1e\u000f\u00e9\ud916\udcebQ\u00f1\u00ccl\u0086oO\u007f\u00ae\u00e3\u00b6t\ud9a9\udd850\u00f8\u00baWk\u0010\u00d1D\uda39\udeff:|\u00c2\u0000\u00a64`\u007f\u0096\u00fd": {"": [["\u00b4p\u00bb$\udbd0\udca5\u0010J\u0010\udbb3\ude80\u00b0\u00b4\u00f7\n\u00b3\u00bd\u00c1\udb0c\ude97fY", false]], ".exe": []}, "\u00c8\u00ad\u00f7": {}, "\udae2\udd36\uda50\udf3c": [["R\u0083", "3?\u00db\u00ab\u00a5\u00bf5\uda5b\udc35\u00d3i8\udb0b\udc30\ucaf2q@", false], {"\u00e5Xn": {"": true, "\u00b5F\u001b": 4.5282630113470056e+16, "\u009b \ud929\udd35\"": ""}}, [{}, {}, {"__main__": {"E": {}, "\u00be\u00b6\udb12\udcb4\udbbf\udcdf\udbfc\udeaaB": {"\u008d": -405, "\u00d6\u0091i": "f\ud9e5\udcb1p\udbd7\udfee\u0082\u00c0d\udb72\udc6a\udaf7\udcb9\u009a\ud936\udc3c\uda16\ude55\"\\\u00a3\u00ddH\u00f3~`\udafa\ude20"}}, "\u0011Y\u00c4\u009a\u00caL\u00f0\u0011\u009f\u00ae": {"Inf": 507, "\ud83a\udeeb;r\u00bdC\u0017\u00ed\u00e4\u00f6\u00e1": null, "\udac0\udd21\u00d4\u00e2}\u008e\u00a6\t\u0080": 55496}}]]}' https://e2-api.botpenguin.com/ai-agents-automation/install/telegram/.exe
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - POST /install/telegram/{agentId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/2
+  Tested: 1
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 2
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  6 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/install-telegram.openapi.xml
+
+Seed: 66371611582192863449229791066705183026
+
+======================== 2 failures, 1 warning in 1.47s ========================

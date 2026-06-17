@@ -1,0 +1,128 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/templates.openapi.json (in 0.06s)    
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       2 selected / 8 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.11s)                                                        
+                                                                                
+     ⏭  2 skipped                                                               
+
+ ❌  Coverage (in 0.50s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Fuzzing (in 0.38s)                                                         
+                                                                                
+     ❌ 2 failed                                                                
+
+=================================== FAILURES ===================================
+________________________________ GET /templates ________________________________
+1. Test Case ID: syxN2d
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/ai-agents-automation/templates?page=1&limit=50&category='
+
+_____________________________ GET /templates/list ______________________________
+1. Test Case ID: fCCbkn
+
+- Response violates schema
+
+    [{"__v":0,"_agency":"614c81464774d71b1fad621f","_agent":"68848269d6bb1afc36a55421","_customer":"64b6b799ffb824ac92fb5af9","_id":"69579f6d8cf07d0341d826d5","category":"Event Management","createdAt":"2026-01-01T06:51:01.810Z","description":"test test","featuredOnHome":true,"features":["test test test test"],"icon":"https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1767250259746_6mb.jpg","likeCount":1000,"name":"Test","status":"ACTIVE","tags":["Fast","Instagram"],"type":"agent","updatedAt":"2026-04-06T11:19:11.814Z","useCount":1001},{"__v":0,"_agency":"614c81464774d71b1fad621f","_agent":"68848269d6bb1afc36a55421","_customer":"64b6b799ffb824ac92fb5af9","_id":"69579f718cf07d0341d826d7","category":"Event Management","createdAt":"2026-01-01T06:51:01.810Z","description":"test test","featuredOnHome":true,"features":["test test test test"],"icon":"https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1767250259746_6mb.jpg","likeCount":1000,"name":"Test","status":"ACTIVE","tags":["Fast","Instagram"],"type":"agent","updatedAt":"2026-01-21T13:15:18.734Z","useCount":1000},{"__v":0,"_agency":"614c81464774d71b1fad621f","_agent":"6854e4b4ca0cdee4c54b35d7","_customer":"64b6b799ffb824ac92fb5af9","_id":"6970d11ff6cb923b975ce74b","category":"Education","createdAt":"2026-01-21T13:14:07.994Z","description":"dsadad","featuredOnHome":true,"features":["dsadsadadasd","njdasjdnjas"],"icon":"https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1769001243880_image_12_.png","likeCount":1000,"name":"Dsad","status":"ACTIVE","tags":["Instagram"],"type":"agent","updatedAt":"2026-05-06T08:15:18.507Z","useCount":1004}] is not of type "object"
+
+    Schema at /properties/data:
+
+        {
+            "type": "object"
+        }
+
+    Value:
+
+        [
+            {
+                "__v": 0,
+                "_agency": "614c81464774d71b1fad621f",
+                "_agent": "68848269d6bb1afc36a55421",
+                "_customer": "64b6b799ffb824ac92fb5af9",
+                "_id": "69579f6d8cf07d0341d826d5",
+                "category": "Event Management",
+                "createdAt": "2026-01-01T06:51:01.810Z",
+                "description": "test test",
+                "featuredOnHome": true,
+                "features": [
+                    "test test test test"
+                ],
+                "icon": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/...
+                "likeCount": 1000,
+                "name": "Test",
+                "status": "ACTIVE",
+                "tags": [
+            // Output truncated...
+        ]
+
+[200] OK:
+
+    `{"success":true,"message":"","data":[{"_id":"69579f6d8cf07d0341d826d5","name":"Test","description":"test test","_customer":"64b6b799ffb824ac92fb5af9","_agency":"614c81464774d71b1fad621f","_agent":"68848269d6bb1afc36a55421","status":"ACTIVE","tags":["Fast","Instagram"],"features":["test test test test"],"type":"agent","category":"Event Management","useCount":1001,"likeCount":1000,"featuredOnHome":true,"icon":"https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1767250259746_6mb.jpg","createdAt":"2026 // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/ai-agents-automation/templates/list?page=1&limit=50&search=&category=&featuredOnHome=true'
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned authentication errors
+
+403 Forbidden (1 operation):
+  - GET /templates
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 2/8
+  Tested: 2
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 1
+  ❌ Undocumented HTTP status code: 1
+
+Warnings:
+  ⚠️ Missing authentication: 1 operation returned only 401/403 responses
+
+Test cases:
+  4 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/ai-agent-automation-service/templates.openapi.xml
+
+Seed: 214165601622980632272349654826077167501
+
+======================== 2 failures, 1 warning in 1.13s ========================

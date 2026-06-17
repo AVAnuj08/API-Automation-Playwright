@@ -1,0 +1,102 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/cron.openapi.json (in 0.09s)                        
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       3 selected / 3 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.11s)                                                        
+                                                                                
+     ⏭  3 skipped                                                               
+
+ ❌  Coverage (in 4.74s)                                                        
+                                                                                
+     ❌ 3 failed                                                                
+
+ ❌  Fuzzing (in 0.90s)                                                         
+                                                                                
+     ❌ 3 failed                                                                
+
+=================================== FAILURES ===================================
+__________________________ GET /cron/account-activity __________________________
+1. Test Case ID: EguVeW
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/cron/account-activity
+
+_______________________ GET /cron/send-dns-status-email ________________________
+1. Test Case ID: cAB3OE
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 202
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/cron/send-dns-status-email
+
+_________________________ GET /cron/send-weekly-email __________________________
+1. Test Case ID: C4FNWK
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 202
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/cron/send-weekly-email
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 3/3
+  Tested: 3
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 3
+
+Test cases:
+  27 generated, 3 found 3 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/cron.openapi.xml
+
+Seed: 204225346786815713383432278527257969480
+
+============================= 3 failures in 5.90s ==============================

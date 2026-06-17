@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="1" tests="1" time="1.5986942094750702">
+	<testsuite disabled="0" errors="0" failures="1" name="schemathesis" skipped="0" tests="1" time="1.5986942094750702" hostname="Relinnss-Mac-mini.local">
+		<testcase name="POST /tracing/voice-logs" time="1.598694">
+			<failure type="failure" message="1. Test Case ID: 4nAZBy&#10;&#10;- Server error&#10;&#10;[500] Internal Server Error:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Failed to fetch voice logs&quot;,&quot;meta&quot;:&quot;&quot;}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{&quot;_voiceSession&quot;: &quot;&lt;VOICE_SESSION_ID&gt;&quot;}' https://e2-api.botpenguin.com/ai-agents-automation/tracing/voice-logs"/>
+			<failure type="failure" message="1. Test Case ID: a1U6rL&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 400&#10;    Documented: 200, 500&#10;&#10;[400] Bad Request:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;\&quot;_voiceSession\&quot; must be a string&quot;,&quot;meta&quot;:{&quot;errorKey&quot;:&quot;tracing.genericValidation&quot;}}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{&quot;_voiceSession&quot;: {}}' https://e2-api.botpenguin.com/ai-agents-automation/tracing/voice-logs"/>
+		</testcase>
+	</testsuite>
+</testsuites>

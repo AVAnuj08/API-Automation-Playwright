@@ -1,0 +1,123 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/voice.openapi.json (in 0.09s)        
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       3 selected / 3 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.41s)                                                        
+                                                                                
+     ✅ 1 passed  ❌ 2 failed                                                   
+
+ ❌  Coverage (in 3.59s)                                                        
+                                                                                
+     ❌ 3 failed                                                                
+
+ ❌  Fuzzing (in 1.57s)                                                         
+                                                                                
+     ✅ 1 passed  ❌ 2 failed                                                   
+
+=================================== FAILURES ===================================
+___________________________ POST /voice/accept-call ____________________________
+1. Test Case ID: iQR4rT
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_voiceSession": "<VOICE_SESSION_ID>", "_inboxUser": "<INBOX_USER_ID>"}' https://e2-api.botpenguin.com/ai-agents-automation/voice/accept-call
+
+_____________________________ POST /voice/end-call _____________________________
+1. Test Case ID: XyMIy8
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"roomName": "<VOICE_SESSION_ID>", "_agency": "<AGENCY_ID>"}' https://e2-api.botpenguin.com/ai-agents-automation/voice/end-call
+
+________________________ POST /voice/participant-token _________________________
+1. Test Case ID: mfzuDT
+
+- Server error
+
+- Undocumented HTTP status code
+
+    Received: 500
+    Documented: 200, 400
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot read properties of undefined (reading &#39;salt&#39;)<br> &nbsp; &nbsp;at Object.decrypt (/app/node_modules/crypto-js/cipher-core.js:876:102)<br> &nbsp; &nbsp;at Object.decrypt (/app/node_modules/crypto-js/cipher-core.js:205:59)<br> &nbsp; &nbsp;at decryptPayload (/app/dist/src/services/index.js:93:10)<br> &nbsp; &nbsp;at /app/dist/src/controllers/index.js:544:48<br> &nbsp; &nbsp;at Laye // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"platform": "website", "_agent": "", "_customer": "", "_agency": "", "uuid": "", "userType": "user", "_session": "", "_voiceSession": "", "_inboxUser": "", "ipDetails": {}}' https://e2-api.botpenguin.com/ai-agents-automation/voice/participant-token
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - POST /voice/accept-call
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 3/3
+  Tested: 3
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Server error: 1
+  ❌ Undocumented HTTP status code: 3
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  27 generated, 3 found 4 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/voice.openapi.xml
+
+Seed: 214824636104655458112539319494360498410
+
+======================== 4 failures, 1 warning in 5.71s ========================

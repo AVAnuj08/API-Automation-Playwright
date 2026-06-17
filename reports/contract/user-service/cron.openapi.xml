@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="3" tests="3" time="5.407625874970108">
+	<testsuite disabled="0" errors="0" failures="3" name="schemathesis" skipped="0" tests="3" time="5.407625874970108" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /cron/send-weekly-email" time="1.692710">
+			<failure type="failure" message="1. Test Case ID: C4FNWK&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 202&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/cron/send-weekly-email"/>
+		</testcase>
+		<testcase name="GET /cron/account-activity" time="2.356455">
+			<failure type="failure" message="1. Test Case ID: EguVeW&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/cron/account-activity"/>
+		</testcase>
+		<testcase name="GET /cron/send-dns-status-email" time="1.358460">
+			<failure type="failure" message="1. Test Case ID: cAB3OE&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 202&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/cron/send-dns-status-email"/>
+		</testcase>
+	</testsuite>
+</testsuites>

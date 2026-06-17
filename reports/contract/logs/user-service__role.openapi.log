@@ -1,0 +1,164 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/role.openapi.json (in 0.07s)                        
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 4 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.26s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Coverage (in 0.44s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.34s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+__________________________________ GET /role ___________________________________
+1. Test Case ID: 9ZnNDX
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "BSON field 'FindCommandRequest.limit' is the wrong type 'stri...
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"BSON field 'FindCommandRequest.limit' is the wrong type 'string', expected types '[long, int, decimal, double']","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/role?page=1&limit=50&ispagination=True'
+
+2. Test Case ID: 6EZOFq
+
+- Response violates schema
+
+    [{"_customer":"64b6b799ffb824ac92fb5af9","_id":"67655cb9e19bb0df04058a67","createdAt":"2024-12-20T12:02:01.169Z","description":"The Bot Manager oversees the creation, customization, and maintenance of chatbots.","isDefault":true,"name":"bot manager","permissions":["authenticate","authenticate.read","authenticate.write","authenticate.remove","bot","bot.remove","bot.read","bot.write","chat","chat.remove","chat.read","chat.write","contact","contact.remove","contact.read","contact.write","customer","customer.read","customer.write","customer.remove","agencie","agencie.read","agencie.write","agencie.remove","agent","agent.read","agent.write","agent.remove","analytics","analytics.read","analytics.write","analytics.remove","segment","segment.read","segment.write","segment.remove","integration","integration.read","integration.write","integration.remove","notification","notification.read","notification.write","notification.remove","broadcast","broadcast.read","broadcast.write","broadcast.remove","drip","drip.read","drip.write","drip.remove","tool","tool.read","tool.write","tool.remove","flow","flow.read","flow.write","flow.remove","template","template.read","template.write","template.remove","whatsapp-profile","whatsapp-profile.read","whatsapp-profile.write","whatsapp-profile.remove","access-token","access-token.read","access-token.write","access-token.remove","live-chat","live-chat.read","live-chat.write","live-chat.remove","feedback","feedback.read","feedback.write","feedback.remove","order","order.read","order.write","order.remove","catalog","catalog.read","catalog.write","catalog.remove","custom-script-integration.read","custom-script-integration","api","api.read","api.write","api.remove","ai","ai.read","ai.write","ai.remove","call","call.read","call.write","call.remove","sms","sms.read","sms.write","sms.remove","user-export","user-export.read","user-export.write","user-export.remove","alert","alert.read","alert.write","alert.remove","website-bot","website-bot.read","website-bot.write","website-bot.remove","whatsapp-bot","whatsapp-bot.read","whatsapp-bot.write","whatsapp-bot.remove","facebook-bot","facebook-bot.read","facebook-bot.write","facebook-bot.remove","telegram-bot","telegram-bot.read","telegram-bot.write","telegram-bot.remove","ms-teams-bot","ms-teams-bot.read","ms-teams-bot.write","ms-teams-bot.remove","instagram-bot","instagram-bot.read","instagram-bot.write","instagram-bot.remove","custom-attribute","custom-attribute.read","custom-attribute.write","custom-attribute.remove","custom-status","custom-status.read","custom-status.write","custom-status.remove","tag","tag.read","tag.write","tag.remove","quick-reply","quick-reply.read","quick-reply.write","quick-reply.remove","sms-bot","sms-bot.read","sms-bot.write","sms-bot.remove","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2026-01-15T07:48:44.341Z"},{"_customer":"64b6b799ffb824ac92fb5af9","_id":"67655cb9e19bb0df04058a68","createdAt":"2024-12-20T12:02:01.169Z","description":"The Billing Manager is responsible for managing all financial aspects related to the chatbot platform. This role ensures accurate billing, payment processing, and financial reporting.","isDefault":true,"name":"billing manager","permissions":["authenticate","authenticate.read","authenticate.write","authenticate.remove","admin","admin.read","admin.write","admin.remove","analytics","analytics.read","analytics.write","analytics.remove","subscription","subscription.read","subscription.write","subscription.remove","plan","plan.read","plan.write","plan.remove","transaction","transaction.read","transaction.write","transaction.remove","add-on","add-on.read","add-on.write","add-on.remove","transactions","transactions.read","transactions.write","transactions.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","whatsapp-flows","whatsapp-flows.read","whatsapp-flows.write","whatsapp-flows.remove","notification","notification.read","notification.write","notification.remove","agencies","agencies.read","agencies.write","agencies.remove","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2026-01-15T07:48:44.341Z"},{"_customer":"64b6b799ffb824ac92fb5af9","_id":"67655cb9e19bb0df04058a69","createdAt":"2024-12-20T12:02:01.169Z","description":"The Customer Support Agent interacts directly with users or customers to resolve queries, provide support, and ensure a seamless chatbot experience. This role focuses on handling live chat inquiries and managing conversations effectively.","isDefault":true,"name":"customer support agent","permissions":["authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","segment","segment.read","segment.write","segment.remove","chat","chat.remove","chat.read","chat.write","contact","contact.remove","contact.read","contact.write","analytics","analytics.read","analytics.write","analytics.remove","live-chat","live-chat.read","live-chat.write","live-chat.remove","feedback","feedback.read","feedback.write","feedback.remove","bot","bot.read","plan","plan.read","subscription","subscription.read","notification","notification.read","notification.write","notification.remove","integration","integration.read","order","order.read","order.write","order.remove","flow","flow.read","template.read","template.write","template.remove","template","user-export","user-export.read","user-export.write","user-export.remove","call","call.read","call.write","call.remove","sms","sms.read","sms.write","sms.remove","quick-reply","quick-reply.read","quick-reply.write","quick-reply.remove","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2026-01-15T07:48:44.341Z"},{"_customer":"64b6b799ffb824ac92fb5af9","_id":"67655cb9e19bb0df04058a6a","createdAt":"2024-12-20T12:02:01.169Z","description":"The Sub-Admin is responsible for managing platform settings, overseeing user accounts, and ensuring operational efficiency. This role acts as a secondary administrator to the primary admin, with access to most platform features, excluding team management.","impersonatePermissions":[],"isDefault":true,"name":"sub-admin","permissions":["authenticate","authenticate.read","authenticate.write","authenticate.remove","bot","bot.remove","bot.read","bot.write","chat","chat.remove","chat.read","chat.write","contact","contact.remove","contact.read","contact.write","customer","customer.read","customer.write","customer.remove","agencie","agencie.read","agencie.write","agencie.remove","agent","agent.read","agent.write","agent.remove","subscription","subscription.read","subscription.write","subscription.remove","plan","plan.read","plan.write","plan.remove","analytics","analytics.read","analytics.write","analytics.remove","segment","segment.read","segment.write","segment.remove","integration","integration.read","integration.write","integration.remove","transaction","transaction.read","transaction.write","transaction.remove","notification","notification.read","notification.write","notification.remove","access-control","access-control.read","access-control.write","access-control.remove","broadcast","broadcast.read","broadcast.write","broadcast.remove","drip","drip.read","drip.write","drip.remove","tool","tool.read","tool.write","tool.remove","flow","flow.read","flow.write","flow.remove","template","template.read","template.write","template.remove","whatsapp-profile","whatsapp-profile.read","whatsapp-profile.write","whatsapp-profile.remove","access-token","access-token.read","access-token.write","access-token.remove","live-chat","live-chat.read","live-chat.write","live-chat.remove","feedback","feedback.read","feedback.write","feedback.remove","add-on","add-on.read","add-on.write","add-on.remove","transactions","transactions.read","transactions.write","transactions.remove","order","order.read","order.write","order.remove","catalog","catalog.read","catalog.write","catalog.remove","custom-script-integration.read","custom-script-integration","api","api.read","api.write","api.remove","ai","ai.read","ai.write","ai.remove","call","call.read","call.write","call.remove","sms","sms.read","sms.write","sms.remove","user-export","user-export.read","user-export.write","user-export.remove","alert","alert.read","alert.write","alert.remove","website-bot","website-bot.read","website-bot.write","website-bot.remove","whatsapp-bot","whatsapp-bot.read","whatsapp-bot.write","whatsapp-bot.remove","facebook-bot","facebook-bot.read","facebook-bot.write","facebook-bot.remove","telegram-bot","telegram-bot.read","telegram-bot.write","telegram-bot.remove","ms-teams-bot","ms-teams-bot.read","ms-teams-bot.write","ms-teams-bot.remove","instagram-bot","instagram-bot.read","instagram-bot.write","instagram-bot.remove","custom-attribute","custom-attribute.read","custom-attribute.write","custom-attribute.remove","custom-status","custom-status.read","custom-status.write","custom-status.remove","tag","tag.read","tag.write","tag.remove","quick-reply","quick-reply.read","quick-reply.write","quick-reply.remove","departments","departments.read","departments.write","departments.remove","business-hours","business-hours.read","business-hours.write","business-hours.remove","sms-bot","sms-bot.read","sms-bot.write","sms-bot.remove","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2026-01-15T07:48:44.341Z"},{"__v":0,"_customer":"64b6b799ffb824ac92fb5af9","_id":"667baa3ed4e88b63a7ad68f4","createdAt":"2024-06-26T05:42:22.222Z","description":"Custom User with all permissions","impersonatePermissions":[],"isDefault":false,"name":"custom user","permissions":["bot.read","bot","bot.remove","bot.write","analytics.read","analytics","analytics.write","analytics.remove","integration.read","integration","integration.write","api.read","api","api.write","call.read","call","call.write","sms.read","sms","sms.write","subscription.read","subscription","subscription.write","integration.remove","api.remove","call.remove","sms.remove","subscription.remove","plan.read","plan","plan.write","plan.remove","transactions.read","transactions","transactions.write","transactions.remove","add-on.read","add-on","add-on.write","add-on.remove","access-token.read","access-token","access-token.write","access-token.remove","template.read","template","template.write","template.remove","whatsapp-profile.read","whatsapp-profile","whatsapp-profile.write","whatsapp-profile.remove","order.read","order","order.write","broadcast.read","flow","flow.read","broadcast.write","drip.read","drip.write","tool.read","tool.write","order.remove","broadcast.remove","drip.remove","tool.remove","ai.read","ai.write","flow.write","flow.remove","ai.remove","alert.read","alert.remove","website-bot.read","website-bot.remove","whatsapp-bot.read","whatsapp-bot.remove","telegram-bot.read","telegram-bot.remove","facebook-bot.read","facebook-bot.remove","ms-teams-bot.read","ms-teams-bot.remove","instagram-bot.read","instagram-bot.remove","instagram-bot.write","ms-teams-bot.write","alert.write","website-bot.write","whatsapp-bot.write","telegram-bot.write","facebook-bot.write","broadcast","drip","tool","ai","alert","website-bot","whatsapp-bot","telegram-bot","facebook-bot","ms-teams-bot","instagram-bot","admin","admin.read","admin.write","admin.remove","notification","notification.read","notification.write","agencies","agencies.read","agencies.write","agencies.remove","authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","access-control","access-control.read","departments","departments.read","business-hours","business-hours.read","contact","contact.read","chat.read","segment","segment.read","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2026-01-14T13:10:58.626Z"},{"__v":0,"_customer":"64b6b799ffb824ac92fb5af9","_id":"69662662171c0f46f1c5a3b0","createdAt":"2026-01-13T11:02:58.216Z","description":"swedrk,l.","impersonateAgencyPermissions":[],"impersonatePermissions":[],"isDefault":false,"name":"new role","permissions":["admin","admin.read","admin.write","admin.remove","notification","notification.read","notification.write","agencies","agencies.read","agencies.write","agencies.remove","authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","whatsapp-flows","whatsapp-flows.read","whatsapp-flows.write","whatsapp-flows.remove","chat.read","chat","chat.remove","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2026-01-13T11:03:56.991Z"},{"__v":0,"_customer":"64b6b799ffb824ac92fb5af9","_id":"68c7b9fa848b9aa78245df65","createdAt":"2025-09-15T07:02:18.545Z","description":"read and write","impersonatePermissions":[],"isDefault":false,"name":"only  bot","permissions":["bot","bot.read","admin","admin.read","admin.write","admin.remove","notification","notification.read","notification.write","agencies","agencies.read","agencies.write","agencies.remove","authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","whatsapp-flows","whatsapp-flows.read","whatsapp-flows.write","whatsapp-flows.remove","website-bot.read","website-bot.write","website-bot","catalog","catalog.read","segment","segment.read","template","template.read","drip","drip.read","tool","tool.read","broadcast","broadcast.read","ai-auto-reply","ai-auto-reply.read","flow","flow.read","custom-attribute.read","tag.read","custom-status.read","access-control.read","custom-attribute","tag","custom-status","access-control","flow.write","custom-tabs","custom-tabs.read","bot.write","chat","chat.read","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2025-12-17T07:42:00.580Z"},{"__v":0,"_customer":"64b6b799ffb824ac92fb5af9","_id":"687750e1cf28eb2bc1e6438e","createdAt":"2025-07-16T07:12:33.538Z","description":"test","impersonatePermissions":[],"isDefault":false,"name":"ai permissions","permissions":["bot.read","bot","bot.write","admin","admin.read","admin.write","admin.remove","notification","notification.read","notification.write","agencies","agencies.read","agencies.write","agencies.remove","authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","whatsapp-flows","whatsapp-flows.read","whatsapp-flows.write","whatsapp-flows.remove","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2025-07-16T08:23:14.004Z"},{"__v":0,"_customer":"64b6b799ffb824ac92fb5af9","_id":"685bf53d812d29ce9827f205","createdAt":"2025-06-25T13:10:21.068Z","description":"","impersonatePermissions":[],"isDefault":false,"name":"dd 2","permissions":["bot","bot.read","quick-reply","quick-reply.read","admin","admin.read","admin.write","admin.remove","notification","notification.read","notification.write","agencies","agencies.read","agencies.write","agencies.remove","authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","whatsapp-flows","whatsapp-flows.read","whatsapp-flows.write","whatsapp-flows.remove","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2025-06-25T13:10:21.068Z"},{"__v":0,"_customer":"64b6b799ffb824ac92fb5af9","_id":"685bf45e812d295a9527f204","createdAt":"2025-06-25T13:06:38.943Z","description":"","impersonatePermissions":[],"isDefault":false,"name":"dd","permissions":["bot","bot.read","quick-reply","quick-reply.read","admin","admin.read","admin.write","admin.remove","notification","notification.read","notification.write","agencies","agencies.read","agencies.write","agencies.remove","authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","whatsapp-flows","whatsapp-flows.read","whatsapp-flows.write","whatsapp-flows.remove","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2025-06-25T13:06:38.943Z"},{"__v":0,"_customer":"64b6b799ffb824ac92fb5af9","_id":"68591f54d7d151576e61a88a","createdAt":"2025-06-23T09:33:08.509Z","description":"trole","impersonatePermissions":[],"isDefault":false,"name":"create","permissions":["integration","bot","bot.read","integration.read","admin","admin.read","admin.write","admin.remove","notification","notification.read","notification.write","agencies","agencies.read","agencies.write","agencies.remove","authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","whatsapp-flows","whatsapp-flows.read","whatsapp-flows.write","whatsapp-flows.remove","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2025-06-23T09:33:08.509Z"},{"__v":0,"_customer":"64b6b799ffb824ac92fb5af9","_id":"6789febf627e11553dbfd18c","createdAt":"2025-01-17T06:54:55.015Z","description":"one","impersonatePermissions":[],"isDefault":false,"name":"one","permissions":["bot.read","analytics.read","chat.read","contact.read","segment.read","user-export.read","custom-attribute.read","tag.read","custom-status.read","quick-reply.read","integration.read","api.read","call.read","sms.read","subscription.read","plan.read","transactions.read","add-on.read","access-token.read","access-control.read","departments.read","business-hours.read","template.read","whatsapp-profile.read","order.read","broadcast.read","drip.read","tool.read","flow.read","ai.read","system-ai-assistance.read","alert.read","website-bot.read","whatsapp-bot.read","telegram-bot.read","facebook-bot.read","ms-teams-bot.read","instagram-bot.read","bot","analytics","chat","contact","segment","user-export","custom-attribute","tag","custom-status","quick-reply","integration","api","call","sms","subscription","plan","transactions","add-on","access-token","access-control","departments","business-hours","template","whatsapp-profile","whatsapp-profile.write","order","broadcast","flow","drip","tool","ai","system-ai-assistance","alert","website-bot","whatsapp-bot","telegram-bot","facebook-bot","ms-teams-bot","instagram-bot","admin","admin.read","admin.write","admin.remove","notification","notification.read","notification.write","agencies","agencies.read","agencies.write","agencies.remove","authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","whatsapp-flows","whatsapp-flows.read","whatsapp-flows.write","whatsapp-flows.remove","bot.write","analytics.write","chat.write","contact.write","segment.write","user-export.write","custom-attribute.write","tag.write","custom-status.write","quick-reply.write","integration.write","api.write","call.write","sms.write","subscription.write","plan.write","transactions.write","add-on.write","access-token.write","access-control.write","departments.write","business-hours.write","template.write","order.write","broadcast.write","drip.write","tool.write","flow.write","ai.write","system-ai-assistance.write","alert.write","website-bot.write","whatsapp-bot.write","telegram-bot.write","facebook-bot.write","ms-teams-bot.write","instagram-bot.write","bot.remove","analytics.remove","chat.remove","contact.remove","segment.remove","user-export.remove","custom-attribute.remove","tag.remove","custom-status.remove","quick-reply.remove","integration.remove","api.remove","call.remove","sms.remove","subscription.remove","plan.remove","transactions.remove","add-on.remove","access-token.remove","access-control.remove","departments.remove","business-hours.remove","template.remove","whatsapp-profile.remove","order.remove","broadcast.remove","drip.remove","tool.remove","flow.remove","ai.remove","system-ai-assistance.remove","alert.remove","website-bot.remove","whatsapp-bot.remove","telegram-bot.remove","facebook-bot.remove","ms-teams-bot.remove","instagram-bot.remove","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2025-01-17T06:59:38.364Z"},{"__v":0,"_customer":"64b6b799ffb824ac92fb5af9","_id":"6580173a9f1e554a0e77577e","createdAt":"2023-12-18T09:56:10.480Z","description":"test 2","isDefault":false,"maskingConfiguration":{"maskEmail":true,"maskName":true,"maskPhone":false},"name":"test 2","permissions":["segment.read","segment","admin","admin.read","admin.write","admin.remove","notification","notification.read","notification.write","agencies","agencies.read","agencies.write","agencies.remove","authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","chat.read","chat","contact.read","contact","order.read","order","segment.write","contact.write","chat.write","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2023-12-26T10:41:39.170Z"},{"__v":0,"_customer":"64b6b799ffb824ac92fb5af9","_id":"657fe9209f1e554a0e77572c","createdAt":"2023-12-18T06:39:28.536Z","description":"test role","isDefault":false,"name":"test","permissions":["bot.read","bot","bot.write","analytics.read","analytics","analytics.write","chat.read","chat","chat.write","admin","admin.read","admin.write","admin.remove","notification","notification.read","notification.write","agencies","agencies.read","agencies.write","agencies.remove","authenticate","authenticate.read","authenticate.write","authenticate.remove","customer","customer.read","customer.write","customer.remove","agent","agent.read","agent.write","agent.remove","feedback","feedback.read","feedback.write","feedback.remove","bot.remove","flow.read","flow.remove","flow","knowledge-base","knowledge-base.read","knowledge-base.write","knowledge-base.remove"],"role":"CUSTOMER","status":"ACTIVE","updatedAt":"2023-12-18T09:48:11.898Z"}] is not of type "object"
+
+    Schema at /allOf/1/properties/data:
+
+        {
+            "type": "object",
+            "properties": {
+                "docs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/components/schemas/Role"
+                    }
+                },
+                "totalDocs": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "limit": {
+                    "type": "integer",
+                    "example": 25
+                },
+                "page": {
+                    "type": "integer",
+            // Output truncated...
+        }
+
+    Value:
+
+        [
+            {
+                "_customer": "64b6b799ffb824ac92fb5af9",
+                "_id": "67655cb9e19bb0df04058a67",
+                "createdAt": "2024-12-20T12:02:01.169Z",
+                "description": "The Bot Manager oversees the creation, customization,...
+                "isDefault": true,
+                "name": "bot manager",
+                "permissions": [
+                    "authenticate",
+                    "authenticate.read",
+                    "authenticate.write",
+                    "authenticate.remove",
+                    "bot",
+                    "bot.remove",
+                    "bot.read",
+                    "bot.write",
+                    "chat",
+                    "chat.remove",
+            // Output truncated...
+        ]
+
+[200] OK:
+
+    `{"success":true,"message":"","data":[{"_id":"67655cb9e19bb0df04058a67","_customer":"64b6b799ffb824ac92fb5af9","isDefault":true,"name":"bot manager","createdAt":"2024-12-20T12:02:01.169Z","description":"The Bot Manager oversees the creation, customization, and maintenance of chatbots.","permissions":["authenticate","authenticate.read","authenticate.write","authenticate.remove","bot","bot.remove","bot.read","bot.write","chat","chat.remove","chat.read","chat.write","contact","contact.remove","contact.read","co // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/role
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/4
+  Tested: 1
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 2
+
+Test cases:
+  3 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/role.openapi.xml
+
+Seed: 159120099759465663417877685402593538076
+
+============================= 2 failures in 1.17s ==============================

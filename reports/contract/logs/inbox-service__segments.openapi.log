@@ -1,0 +1,70 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/inbox-service/segments.openapi.json (in 0.07s)                   
+
+     Base URL:         https://e2-api.botpenguin.com/inbox                      
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 4 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.11s)                                                        
+                                                                                
+     ⏭  1 skipped                                                               
+
+ ❌  Coverage (in 0.41s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ✅  Fuzzing (in 0.27s)                                                         
+                                                                                
+     ✅ 1 passed                                                                
+
+=================================== FAILURES ===================================
+________________________________ GET /segments _________________________________
+1. Test Case ID: 2RSze8
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/inbox/segments
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/4
+  Tested: 1
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ✅ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 1
+
+Test cases:
+  2 generated, 1 found 1 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/inbox-service/segments.openapi.xml
+
+Seed: 42786265095876237721740078909632300175
+
+============================== 1 failure in 0.92s ==============================

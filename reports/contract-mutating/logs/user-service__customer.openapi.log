@@ -1,0 +1,1322 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/customer.openapi.json (in 0.23s)                    
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       18 selected / 34 total                                   
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 3.42s)                                                        
+                                                                                
+     ✅  4 passed  ❌ 10 failed  ⏭   4 skipped                                  
+
+ ❌  Coverage (in 3.59s)                                                        
+                                                                                
+     ❌ 18 failed                                                               
+
+ ❌  Fuzzing (in 4.72s)                                                         
+                                                                                
+     ✅  2 passed  ❌ 16 failed                                                 
+
+=================================== FAILURES ===================================
+________________________________ POST /customer ________________________________
+1. Test Case ID: R6ubIv
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 201, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"username": "user@example.com", "password": "Password@123", "name": "Jane Customer"}' https://e2-api.botpenguin.com/customer
+
+2. Test Case ID: aTJ8Sa
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"username": "user@example.com", "password": "Password@123", "name": "Jane Customer"}' https://e2-api.botpenguin.com/customer
+
+______________________________ POST /customer/add ______________________________
+1. Test Case ID: Jsv5r7
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Argument passed in must be a single String of 12 bytes or a s...
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Argument passed in must be a single String of 12 bytes or a string of 24 hex characters","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"username": "user@example.com", "password": "secret123", "name": "New Customer"}' https://e2-api.botpenguin.com/customer/add
+
+2. Test Case ID: qZFfQK
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 201, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"username": "user@example.com", "password": "secret123", "name": "New Customer"}' https://e2-api.botpenguin.com/customer/add
+
+____________________________ POST /customer/create _____________________________
+1. Test Case ID: KDg2MR
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 201, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"username": "user@example.com", "password": "Password@123", "name": "Jane Customer"}' https://e2-api.botpenguin.com/customer/create
+
+2. Test Case ID: HTkGol
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"username": "user@example.com", "password": "Password@123", "name": "Jane Customer"}' https://e2-api.botpenguin.com/customer/create
+
+______________________ POST /customer/flow-template-by-id ______________________
+1. Test Case ID: ETQscG
+
+- Response violates schema
+
+    null is not of type "object"
+
+    Schema at /components/schemas/Template:
+
+        {
+            "type": "object",
+            "properties": {
+                "_id": {
+                    "$ref": "#/components/schemas/MongoId"
+                },
+                "_agency": {
+                    "$ref": "#/components/schemas/MongoId"
+                },
+                "_customer": {
+                    "$ref": "#/components/schemas/MongoId"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Lead Qualification Bot"
+                },
+                "description": {
+                    "type": "string",
+                    "example": "Qualify website leads"
+            // Output truncated...
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"success":true,"message":"","data":null,"code":200,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_id": "65f1f77bc0a11e5b86f8d001"}' https://e2-api.botpenguin.com/customer/flow-template-by-id
+
+2. Test Case ID: EjycIq
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_id": "65f1f77bc0a11e5b86f8d001"}' https://e2-api.botpenguin.com/customer/flow-template-by-id
+
+____________________ POST /customer/leadsquared-lead-update ____________________
+1. Test Case ID: mWBno2
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 404
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST https://e2-api.botpenguin.com/customer/leadsquared-lead-update
+
+2. Test Case ID: qq8eN7
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 404,
+            "message": "",
+            "meta": "",
+            "success": false
+        }
+
+[404] Not Found:
+
+    `{"success":false,"message":"","code":404,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/customer/leadsquared-lead-update
+
+__________________________ POST /customer/onboarding ___________________________
+1. Test Case ID: 2UMqpe
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 201,
+            "message": "",
+            "meta": "",
+            "success": true
+        }
+
+[201] Created:
+
+    `{"success":true,"message":"","code":201,"meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"role": "Founder", "industry": "SaaS", "companySize": "11-50", "primaryGoal": ["Lead generation"]}' https://e2-api.botpenguin.com/customer/onboarding
+
+2. Test Case ID: LMxveV
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"role": "Founder", "industry": "SaaS", "companySize": "11-50", "primaryGoal": ["Lead generation"]}' https://e2-api.botpenguin.com/customer/onboarding
+
+________________________ POST /customer/permanent-token ________________________
+1. Test Case ID: PnXFtZ
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST https://e2-api.botpenguin.com/customer/permanent-token
+
+_____________________ POST /customer/templates/categories ______________________
+1. Test Case ID: sKGOXY
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"type": "flow", "platform": "WEBSITE"}' https://e2-api.botpenguin.com/customer/templates/categories
+
+2. Test Case ID: 0JudND
+
+- Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token  in JSON at position 0<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/app/node_modules/body-parser/lib/types/json.js:158:10)<br> &nbsp; &nbsp;at parse (/app/node_modules/body-parser/lib/types/json.js:83:15)<br> &nbsp; &nbsp;at /app/node_modules/body-parser/lib/read.js:121:18<br> &nbsp; &nbsp;at invokeCallback (/app/node_modul // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x1f���d�' https://e2-api.botpenguin.com/customer/templates/categories
+
+________________________________ PUT /customer _________________________________
+1. Test Case ID: O0NT1n
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Plan executor error during findAndModify :: caused by :: Perf...
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Plan executor error during findAndModify :: caused by :: Performing an update on the path '_id' would modify the immutable field '_id'","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_id": "65f1f77bc0a11e5b86f8d001", "_parent": "65f1f77bc0a11e5b86f8d001", "name": "Jane Customer", "contact": {"email": "user@example.com", "phone": {"prefix": "+1", "number": "5551234567"}}, "picture": "https://cdn.example.com/avatar.png", "status": "ACTIVE", "verified": true, "liveAvailability": "ONLINE", "companyInfo": {"name": "Acme Corp", "industry": "SaaS", "companySize": "11-50", "companyWebsite": "https://acme.example.com"}, "primaryContact": {"name": "Jane Customer", "title": "Founder", "contact": {"email": "user@example.com", "phone": {"prefix": "+1", "number": "5551234567"}}}, "permanentToken": {"key": "tok_abc123_65f1f77bc0a11e5b86f8d001_c", "active": true}, "unreadMessages": 0, "isChatGPTEnabled": false, "chatGPT": {"apiKey": "sk-live-xxxx", "websites": []}, "plan": {}, "planMaster": {}, "meta": {}, "notifications": {}, "consumption": {}}' https://e2-api.botpenguin.com/customer
+
+2. Test Case ID: 698AC7
+
+- Response violates schema
+
+    {"__v":0,"_id":"6a290f91c57dd35fa3e37b0b","_parent":"614c81464774d71b1fad621f","accountUsage":{"activitySource":"DASHBOARD","status":"IN_USE"},"addOns":[],"agencyStatus":"ACTIVE","ai":{"consumed":0,"limit":1000},"aiVersion":"v2","canAccessPayment":true,"canToggleSidebar":false,"chatGPT":{"websites":[]},"consumption":{"aiVoiceMinutes":0,"facebook":0,"instagram":0,"msTeams":0,"sms":0,"telegram":0,"voiceMinutes":0,"website":0,"whatsapp":0,"whatsappAuthenticationMessages":0,"whatsappMarketingMessages":0,"whatsappServiceMessages":0,"whatsappUtilityMessages":0},"consumptionAlertsEmailSent":[],"contact":{"_id":"6a290f91c57dd3270ce37b0c","email":"qa-auto-fuzz-1781075856@relinns.com","phone":{"number":"","prefix":""}},"createdAt":"2026-06-10T07:17:37.141Z","currentUsage":0,"description":"","googleRecaptcha":false,"isBotWhitelabeled":false,"isChatGPTEnabled":false,"isChatGPTEnquiryFormFilled":false,"isPasswordChanged":true,"isTourCompleted":{"ai":false,"canvas":{"classic":false,"visual":false}},"isTrialOpted":true,"lastLogin":"2026-06-10T07:18:00.734Z","likedTemplates":{"flow":["65f1f77bc0a11e5b86f8d001"],"whatsapp":[]},"limitOver":false,"limitOverFacebook":false,"limitOverInstagram":false,"limitOverTelegram":false,"limitOverWhatsapp":false,"limitPeriod":{"from":"2026-06-10T00:00:00.000Z","to":"2026-07-10T00:00:00.000Z"},"limitPeriodWhatsapp":{"from":"2026-06-10T07:17:42.098Z","to":"2026-07-10T07:17:42.098Z"},"liveAvailability":"OFFLINE","loginCount":0,"markMessagesAsReadMode":"INDIVIDUAL","name":"QA Auto Fuzz 1781075856","notifications":{"liveChat":{"desktop":false,"mobile":true,"notificationVisibility":"ASSIGNED"},"newLead":{"desktop":true,"mobile":false,"notificationVisibility":"ALL"},"newMessage":{"desktop":true,"mobile":true,"notificationVisibility":"ALL"}},"picture":"","plan":{"__v":0,"_agency":"614c81464774d71b1fad621f","_id":"6a290f964e35cb190fb9421e","_plan":{"_id":"65151cabd3e635cbb85b829f","displayName":"Baby","featureAvailability":[{"available":false,"limit":0,"name":"email"},{"available":true,"limit":30,"name":"storage"},{"available":true,"limit":10,"name":"faq"},{"available":false,"limit":0,"name":"appointment"},{"available":false,"limit":0,"name":"leadExport"},{"available":true,"limit":1,"name":"bots"},{"available":false,"limit":0,"name":"integrations"},{"available":false,"limit":0,"name":"removeBranding"},{"available":false,"limit":0,"name":"reports"},{"available":false,"limit":0,"name":"analytics"},{"available":false,"limit":0,"name":"customerSupport"}],"name":"baby"},"_user":"6a290f91c57dd35fa3e37b0b","charges":[{"_id":"5faa2318cd7c503e99022be6","currency":"INR","percentage":18,"title":"GST"}],"createdAt":"2026-06-10T07:17:42.063Z","customerId":"cus_Ug2TFcRhkfVOIa","discount":[],"finalAmount":{"_id":"6a290f964e35cb06d0b94221","currency":"INR","value":0},"nextDue":"2027-06-05T00:00:00.000Z","pricingOption":{"_id":"687b52faa991a89cc6468345","currency":"INR","liveAgentLimit":1,"messagesLimit":2000,"price":0},"status":"ACTIVE","subscriptionDaysFrequency":360,"updatedAt":"2026-06-10T07:17:42.063Z"},"planMaster":{"__v":0,"_agency":"614c81464774d71b1fad621f","_id":"6a290f964e35cb3de1b94231","_user":"6a290f91c57dd35fa3e37b0b","plans":{"whatsapp":{"_plan":"65167d83016b37d075edcf7d","charges":[],"discount":[],"finalAmount":{"_id":"6a290f964e35cbb60fb94233","currency":"INR","value":0},"liveAgentLimit":1,"nextDue":"2026-07-10T07:17:42.088Z","pricingOption":{"_id":"687b530ea991a89cc646c79a","currency":"INR","price":0,"primaryLimit":102},"startsAt":"2026-06-10T07:17:42.088Z","subscriptionDaysFrequency":30}},"status":"ACTIVE","stripeCustomerId":"cus_Ug2TFcRhkfVOIa"},"referral":{"by":"","createdAt":"2026-06-10T07:17:37.141Z","exists":false,"status":"PENDING","updatedAt":"2026-06-10T07:17:37.141Z"},"searchVersion":"v1","sidebarBotTabVersion":"v2","sidebarVersion":"v2","social":false,"status":"ACTIVE","unreadMessages":0,"updatedAt":"2026-06-10T07:24:08.761Z","userType":"REGULAR","verified":true,"whitelabel":false} is valid under more than one of the schemas listed in the 'oneOf' keyword
+
+    Schema at /allOf/1/properties/data:
+
+        {
+            "oneOf": [
+                {
+                    "$ref": "#/components/schemas/Customer"
+                },
+                {
+                    "$ref": "#/components/schemas/CustomUser"
+                }
+            ]
+        }
+
+    Value:
+
+        {
+            "__v": 0,
+            "_id": "6a290f91c57dd35fa3e37b0b",
+            "_parent": "614c81464774d71b1fad621f",
+            "accountUsage": {
+                "activitySource": "DASHBOARD",
+                "status": "IN_USE"
+            },
+            "addOns": [],
+            "agencyStatus": "ACTIVE",
+            "ai": {
+                "consumed": 0,
+                "limit": 1000
+            },
+            "aiVersion": "v2",
+            "canAccessPayment": true,
+            "canToggleSidebar": false,
+            "chatGPT": {
+                "websites": []
+            // Output truncated...
+        }
+
+[200] OK:
+
+    `{"success":true,"message":"","data":{"chatGPT":{"websites":[]},"ai":{"limit":1000,"consumed":0},"isTourCompleted":{"canvas":{"classic":false,"visual":false},"ai":false},"likedTemplates":{"flow":["65f1f77bc0a11e5b86f8d001"],"whatsapp":[]},"accountUsage":{"activitySource":"DASHBOARD","status":"IN_USE"},"aiVersion":"v2","name":"QA Auto Fuzz 1781075856","loginCount":0,"contact":{"phone":{"prefix":"","number":""},"_id":"6a290f91c57dd3270ce37b0c","email":"qa-auto-fuzz-1781075856@relinns.com"},"picture":"","verifi // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' https://e2-api.botpenguin.com/customer
+
+_________________________ PUT /customer/alert-settings _________________________
+1. Test Case ID: Yn3pyz
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "connect ECONNREFUSED 10.0.1.123:80",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"connect ECONNREFUSED 10.0.1.123:80","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"newMessage": {"mobile": true, "desktop": true, "notificationVisibility": "ALL"}, "liveChat": {"mobile": true, "desktop": false, "notificationVisibility": "ASSIGNED"}, "newLead": {"mobile": false, "desktop": true, "notificationVisibility": "ALL"}}' https://e2-api.botpenguin.com/customer/alert-settings
+
+_______________ PUT /customer/bot-templates/template-like-count ________________
+1. Test Case ID: gR6qWi
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"templateId": "65f1f77bc0a11e5b86f8d001"}' https://e2-api.botpenguin.com/customer/bot-templates/template-like-count
+
+2. Test Case ID: 0Op9tF
+
+- Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token � in JSON at position 0<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/app/node_modules/body-parser/lib/types/json.js:158:10)<br> &nbsp; &nbsp;at parse (/app/node_modules/body-parser/lib/types/json.js:83:15)<br> &nbsp; &nbsp;at /app/node_modules/body-parser/lib/read.js:121:18<br> &nbsp; &nbsp;at invokeCallback (/app/node_modul // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '�c' https://e2-api.botpenguin.com/customer/bot-templates/template-like-count
+
+________________ PUT /customer/bot-templates/template-use-count ________________
+1. Test Case ID: ji2Z2E
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"templateId": "65f1f77bc0a11e5b86f8d001"}' https://e2-api.botpenguin.com/customer/bot-templates/template-use-count
+
+2. Test Case ID: FKZgn4
+
+- Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token � in JSON at position 0<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/app/node_modules/body-parser/lib/types/json.js:158:10)<br> &nbsp; &nbsp;at parse (/app/node_modules/body-parser/lib/types/json.js:83:15)<br> &nbsp; &nbsp;at /app/node_modules/body-parser/lib/read.js:121:18<br> &nbsp; &nbsp;at invokeCallback (/app/node_modul // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '�c' https://e2-api.botpenguin.com/customer/bot-templates/template-use-count
+
+______________________ PUT /customer/like-template/{type} ______________________
+1. Test Case ID: hIxPPq
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"ids": ["65f1f77bc0a11e5b86f8d001"]}' https://e2-api.botpenguin.com/customer/like-template/whatsapp
+
+________________________ PUT /customer/permanent-token _________________________
+1. Test Case ID: f3nkef
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT https://e2-api.botpenguin.com/customer/permanent-token
+
+____________________________ PUT /customer/profile _____________________________
+1. Test Case ID: TQKJBL
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "\"_id\" is not allowed",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"_id\" is not allowed","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_id": "65f1f77bc0a11e5b86f8d001", "_parent": "65f1f77bc0a11e5b86f8d001", "name": "Jane Customer", "contact": {"email": "user@example.com", "phone": {"prefix": "+1", "number": "5551234567"}}, "picture": "https://cdn.example.com/avatar.png", "status": "ACTIVE", "verified": true, "liveAvailability": "ONLINE", "companyInfo": {"name": "Acme Corp", "industry": "SaaS", "companySize": "11-50", "companyWebsite": "https://acme.example.com"}, "primaryContact": {"name": "Jane Customer", "title": "Founder", "contact": {"email": "user@example.com", "phone": {"prefix": "+1", "number": "5551234567"}}}, "permanentToken": {"key": "tok_abc123_65f1f77bc0a11e5b86f8d001_c", "active": true}, "unreadMessages": 0, "isChatGPTEnabled": false, "chatGPT": {"apiKey": "sk-live-xxxx", "websites": []}, "plan": {}, "planMaster": {}, "meta": {}, "notifications": {}, "consumption": {}}' https://e2-api.botpenguin.com/customer/profile
+
+2. Test Case ID: pFOV0R
+
+- Response violates schema
+
+    {"__v":0,"_id":"6a290f91c57dd35fa3e37b0b","_parent":"614c81464774d71b1fad621f","accountUsage":{"activitySource":"DASHBOARD","status":"IN_USE"},"addOns":[],"agencyStatus":"ACTIVE","ai":{"consumed":0,"limit":1000},"aiVersion":"v2","canAccessPayment":true,"canToggleSidebar":false,"chatGPT":{"websites":[]},"consumption":{"aiVoiceMinutes":0,"facebook":0,"instagram":0,"msTeams":0,"sms":0,"telegram":0,"voiceMinutes":0,"website":0,"whatsapp":0,"whatsappAuthenticationMessages":0,"whatsappMarketingMessages":0,"whatsappServiceMessages":0,"whatsappUtilityMessages":0},"consumptionAlertsEmailSent":[],"contact":{"_id":"6a290f91c57dd3270ce37b0c","email":"qa-auto-fuzz-1781075856@relinns.com","phone":{"number":"","prefix":""}},"createdAt":"2026-06-10T07:17:37.141Z","currentUsage":0,"description":"","googleRecaptcha":false,"isBotWhitelabeled":false,"isChatGPTEnabled":false,"isChatGPTEnquiryFormFilled":false,"isPasswordChanged":true,"isTourCompleted":{"ai":false,"canvas":{"classic":false,"visual":false}},"isTrialOpted":true,"lastLogin":"2026-06-10T07:18:00.734Z","likedTemplates":{"flow":["65f1f77bc0a11e5b86f8d001"],"whatsapp":[]},"limitOver":false,"limitOverFacebook":false,"limitOverInstagram":false,"limitOverTelegram":false,"limitOverWhatsapp":false,"limitPeriod":{"from":"2026-06-10T00:00:00.000Z","to":"2026-07-10T00:00:00.000Z"},"limitPeriodWhatsapp":{"from":"2026-06-10T07:17:42.098Z","to":"2026-07-10T07:17:42.098Z"},"liveAvailability":"OFFLINE","loginCount":0,"markMessagesAsReadMode":"INDIVIDUAL","name":"QA Auto Fuzz 1781075856","notifications":{"liveChat":{"desktop":false,"mobile":true,"notificationVisibility":"ASSIGNED"},"newLead":{"desktop":true,"mobile":false,"notificationVisibility":"ALL"},"newMessage":{"desktop":true,"mobile":true,"notificationVisibility":"ALL"}},"picture":"","plan":{"__v":0,"_agency":"614c81464774d71b1fad621f","_id":"6a290f964e35cb190fb9421e","_plan":{"_id":"65151cabd3e635cbb85b829f","displayName":"Baby","featureAvailability":[{"available":false,"limit":0,"name":"email"},{"available":true,"limit":30,"name":"storage"},{"available":true,"limit":10,"name":"faq"},{"available":false,"limit":0,"name":"appointment"},{"available":false,"limit":0,"name":"leadExport"},{"available":true,"limit":1,"name":"bots"},{"available":false,"limit":0,"name":"integrations"},{"available":false,"limit":0,"name":"removeBranding"},{"available":false,"limit":0,"name":"reports"},{"available":false,"limit":0,"name":"analytics"},{"available":false,"limit":0,"name":"customerSupport"}],"name":"baby"},"_user":"6a290f91c57dd35fa3e37b0b","charges":[{"_id":"5faa2318cd7c503e99022be6","currency":"INR","percentage":18,"title":"GST"}],"createdAt":"2026-06-10T07:17:42.063Z","customerId":"cus_Ug2TFcRhkfVOIa","discount":[],"finalAmount":{"_id":"6a290f964e35cb06d0b94221","currency":"INR","value":0},"nextDue":"2027-06-05T00:00:00.000Z","pricingOption":{"_id":"687b52faa991a89cc6468345","currency":"INR","liveAgentLimit":1,"messagesLimit":2000,"price":0},"status":"ACTIVE","subscriptionDaysFrequency":360,"updatedAt":"2026-06-10T07:17:42.063Z"},"planMaster":{"__v":0,"_agency":"614c81464774d71b1fad621f","_id":"6a290f964e35cb3de1b94231","_user":"6a290f91c57dd35fa3e37b0b","plans":{"whatsapp":{"_plan":"65167d83016b37d075edcf7d","charges":[],"discount":[],"finalAmount":{"_id":"6a290f964e35cbb60fb94233","currency":"INR","value":0},"liveAgentLimit":1,"nextDue":"2026-07-10T07:17:42.088Z","pricingOption":{"_id":"687b530ea991a89cc646c79a","currency":"INR","price":0,"primaryLimit":102},"startsAt":"2026-06-10T07:17:42.088Z","subscriptionDaysFrequency":30}},"status":"ACTIVE","stripeCustomerId":"cus_Ug2TFcRhkfVOIa"},"referral":{"by":"","createdAt":"2026-06-10T07:17:37.141Z","exists":false,"status":"PENDING","updatedAt":"2026-06-10T07:17:37.141Z"},"searchVersion":"v1","sidebarBotTabVersion":"v2","sidebarVersion":"v2","social":false,"status":"ACTIVE","unreadMessages":0,"updatedAt":"2026-06-10T07:24:14.613Z","userType":"REGULAR","verified":true,"whitelabel":false} is valid under more than one of the schemas listed in the 'oneOf' keyword
+
+    Schema at /allOf/1/properties/data:
+
+        {
+            "oneOf": [
+                {
+                    "$ref": "#/components/schemas/Customer"
+                },
+                {
+                    "$ref": "#/components/schemas/Agency"
+                },
+                {
+                    "$ref": "#/components/schemas/Agent"
+                },
+                {
+                    "$ref": "#/components/schemas/CustomUser"
+                }
+            ]
+        }
+
+    Value:
+
+        {
+            "__v": 0,
+            "_id": "6a290f91c57dd35fa3e37b0b",
+            "_parent": "614c81464774d71b1fad621f",
+            "accountUsage": {
+                "activitySource": "DASHBOARD",
+                "status": "IN_USE"
+            },
+            "addOns": [],
+            "agencyStatus": "ACTIVE",
+            "ai": {
+                "consumed": 0,
+                "limit": 1000
+            },
+            "aiVersion": "v2",
+            "canAccessPayment": true,
+            "canToggleSidebar": false,
+            "chatGPT": {
+                "websites": []
+            // Output truncated...
+        }
+
+[200] OK:
+
+    `{"success":true,"message":"","data":{"chatGPT":{"websites":[]},"ai":{"limit":1000,"consumed":0},"isTourCompleted":{"canvas":{"classic":false,"visual":false},"ai":false},"likedTemplates":{"flow":["65f1f77bc0a11e5b86f8d001"],"whatsapp":[]},"accountUsage":{"activitySource":"DASHBOARD","status":"IN_USE"},"aiVersion":"v2","name":"QA Auto Fuzz 1781075856","loginCount":0,"contact":{"phone":{"prefix":"","number":""},"_id":"6a290f91c57dd3270ce37b0c","email":"qa-auto-fuzz-1781075856@relinns.com"},"picture":"","verifi // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' https://e2-api.botpenguin.com/customer/profile
+
+_________________________ PUT /customer/read-messages __________________________
+1. Test Case ID: HWY5GJ
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT https://e2-api.botpenguin.com/customer/read-messages
+
+2. Test Case ID: DwGUYt
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 200,
+            "message": "",
+            "meta": "",
+            "success": true
+        }
+
+[200] OK:
+
+    `{"success":true,"message":"","code":200,"meta":""}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/customer/read-messages
+
+________________________ PUT /customer/suspend-account _________________________
+1. Test Case ID: AMPjxP
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_user": "65f1f77bc0a11e5b86f8d001", "password": "", "status": "ACTIVE"}' https://e2-api.botpenguin.com/customer/suspend-account
+
+2. Test Case ID: LgFu7U
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"password": "AgencyPassword@123", "_user": "65f1f77bc0a11e5b86f8d010", "status": "SUSPENDED"}' https://e2-api.botpenguin.com/customer/suspend-account
+
+_____________________________ PUT /customer/{_id} ______________________________
+1. Test Case ID: l5F4ms
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_id": "65f1f77bc0a11e5b86f8d001", "_parent": "65f1f77bc0a11e5b86f8d001", "name": "Jane Customer", "contact": {"email": "user@example.com", "phone": {"prefix": "+1", "number": "5551234567"}}, "picture": "https://cdn.example.com/avatar.png", "status": "ACTIVE", "verified": true, "liveAvailability": "ONLINE", "companyInfo": {"name": "Acme Corp", "industry": "SaaS", "companySize": "11-50", "companyWebsite": "https://acme.example.com"}, "primaryContact": {"name": "Jane Customer", "title": "Founder", "contact": {"email": "user@example.com", "phone": {"prefix": "+1", "number": "5551234567"}}}, "permanentToken": {"key": "tok_abc123_65f1f77bc0a11e5b86f8d001_c", "active": true}, "unreadMessages": 0, "isChatGPTEnabled": false, "chatGPT": {"apiKey": "sk-live-xxxx", "websites": []}, "plan": {}, "planMaster": {}, "meta": {}, "notifications": {}, "consumption": {}}' https://e2-api.botpenguin.com/customer/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: Hn6nWu
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"name": "Updated Customer", "password": "NewPassword@123"}' https://e2-api.botpenguin.com/customer/65f1f77bc0a11e5b86f8d001
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 4 operations returned authentication errors
+
+403 Forbidden (4 operations):
+  - POST /customer
+  - POST /customer/create
+  - PUT /customer/suspend-account
+  - PUT /customer/{_id}
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 18/34
+  Tested: 18
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 23
+  ❌ Undocumented Content-Type: 3
+  ❌ Undocumented HTTP status code: 6
+
+Warnings:
+  ⚠️ Missing authentication: 4 operations returned only 401/403 responses
+
+Test cases:
+  56 generated, 32 found 32 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/user-service/customer.openapi.xml
+
+Seed: 91179476925294543515784630932396394959
+
+======================= 32 failures, 1 warning in 11.97s =======================

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="2" tests="2" time="0.5889412914402783">
+	<testsuite disabled="0" errors="0" failures="2" name="schemathesis" skipped="0" tests="2" time="0.5889412914402783" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /attributes" time="0.366045">
+			<failure type="failure" message="1. Test Case ID: 05cpUV&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/inbox/attributes"/>
+		</testcase>
+		<testcase name="GET /attributes/default-attributes" time="0.222896">
+			<failure type="failure" message="1. Test Case ID: zObuKQ&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/inbox/attributes/default-attributes"/>
+		</testcase>
+	</testsuite>
+</testsuites>

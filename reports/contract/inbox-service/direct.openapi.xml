@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="1" tests="1" time="3.649735748767853">
+	<testsuite disabled="0" errors="0" failures="1" name="schemathesis" skipped="0" tests="1" time="3.649735748767853" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /direct/chats" time="3.649736">
+			<failure type="failure" message="1. Test Case ID: 3eEImK&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `Unauthorized`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'x-bp-token: [Filtered]' -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/inbox/direct/chats?page=1&amp;botId=%3CbotId%3E&amp;customerId=%3CcustomerId%3E&amp;type=%3Ctype%3E'"/>
+		</testcase>
+	</testsuite>
+</testsuites>

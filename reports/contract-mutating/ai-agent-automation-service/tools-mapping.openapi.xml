@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="2" tests="2" time="1.6473005008883774">
+	<testsuite disabled="0" errors="0" failures="2" name="schemathesis" skipped="0" tests="2" time="1.6473005008883774" hostname="Relinnss-Mac-mini.local">
+		<testcase name="POST /tools-mapping" time="1.401566">
+			<failure type="failure" message="1. Test Case ID: DGYHPk&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X POST -H 'Content-Type: application/json' -d '{&quot;_tool&quot;: &quot;&lt;TOOL_ID&gt;&quot;, &quot;_agent&quot;: &quot;&lt;AGENT_ID&gt;&quot;, &quot;_credential&quot;: &quot;&lt;CREDENTIAL_ID&gt;&quot;, &quot;name&quot;: &quot;My Sheets Tool&quot;, &quot;configuration&quot;: {&quot;sheetId&quot;: &quot;1BxiMV...&quot;}}' https://e2-api.botpenguin.com/ai-agents-automation/tools-mapping"/>
+		</testcase>
+		<testcase name="PUT /tools-mapping/{id}" time="0.245734">
+			<failure type="failure" message="1. Test Case ID: yPqfOH&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{&quot;configuration&quot;: {&quot;sheetId&quot;: &quot;newSheetId&quot;}, &quot;name&quot;: &quot;Updated Mapping&quot;}' https://e2-api.botpenguin.com/ai-agents-automation/tools-mapping/qa-auto-fuzz-1781075856%40relinns.com"/>
+			<failure type="failure" message="1. Test Case ID: sgRi8p&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X PUT -H 'Content-Type: application/json' -d '{&quot;configuration&quot;: {&quot;sheetId&quot;: &quot;newSheetId&quot;}, &quot;name&quot;: &quot;Updated Mapping&quot;}' https://e2-api.botpenguin.com/ai-agents-automation/tools-mapping/%3CMAPPING_ID%3E"/>
+		</testcase>
+	</testsuite>
+</testsuites>

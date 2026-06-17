@@ -1,0 +1,163 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/bot-builder-service/analytics.json (in 0.09s)                    
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       4 selected / 5 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.10s)                                                        
+                                                                                
+     ⏭  4 skipped                                                               
+
+ ❌  Coverage (in 0.45s)                                                        
+                                                                                
+     ❌ 4 failed                                                                
+
+ ❌  Fuzzing (in 1.08s)                                                         
+                                                                                
+     ❌ 4 failed                                                                
+
+=================================== FAILURES ===================================
+__________________________ POST /analytics/bots-count __________________________
+1. Test Case ID: P3Bijg
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"customerArray": []}' 'https://e2-api.botpenguin.com/analytics/bots-count?from=2000-01-01T00%3A00%3A00Z'
+
+_______________________ POST /analytics/dead-users-count _______________________
+1. Test Case ID: KmE3f5
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"customerArray": []}' https://e2-api.botpenguin.com/analytics/dead-users-count
+
+2. Test Case ID: yffSLP
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"customerArray": []}' https://e2-api.botpenguin.com/analytics/dead-users-count
+
+________________________ POST /analytics/installed-bots ________________________
+1. Test Case ID: sfzm7G
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"date": "2000-01-01T00:00:00Z", "customerArray": []}' https://e2-api.botpenguin.com/analytics/installed-bots
+
+2. Test Case ID: AUI3Bq
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"customerArray": [], "date": "2000-01-01T00:00:00Z"}' https://e2-api.botpenguin.com/analytics/installed-bots
+
+______________________ POST /analytics/removed-bots-count ______________________
+1. Test Case ID: 4K1FUV
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"customerArray": []}' https://e2-api.botpenguin.com/analytics/removed-bots-count
+
+2. Test Case ID: xKQixl
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"customerArray": []}' https://e2-api.botpenguin.com/analytics/removed-bots-count
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 4/5
+  Tested: 4
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 7
+
+Test cases:
+  8 generated, 7 found 7 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/bot-builder-service/analytics.xml
+
+Seed: 74182982311179414618007534177874922440
+
+============================= 7 failures in 1.78s ==============================
