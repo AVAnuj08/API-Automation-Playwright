@@ -1,0 +1,142 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/inbox-service/quick-reply.openapi.json (in 0.07s)                
+
+     Base URL:         https://e2-api.botpenguin.com/inbox                      
+     Specification:    Open API 3.0.3                                           
+     Operations:       2 selected / 5 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 0.40s)                                                        
+                                                                                
+     ✅ 2 passed                                                                
+
+ ❌  Coverage (in 0.82s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Fuzzing (in 0.55s)                                                         
+                                                                                
+     ❌ 2 failed                                                                
+
+=================================== FAILURES ===================================
+______________________________ POST /quick-reply _______________________________
+1. Test Case ID: rDoOOA
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"title": "<title>"}' https://e2-api.botpenguin.com/inbox/quick-reply
+
+2. Test Case ID: aaMx4v
+
+- Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token � in JSON at position 0<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/app/node_modules/body-parser/lib/types/json.js:158:10)<br> &nbsp; &nbsp;at parse (/app/node_modules/body-parser/lib/types/json.js:83:15)<br> &nbsp; &nbsp;at /app/node_modules/body-parser/lib/read.js:121:18<br> &nbsp; &nbsp;at invokeCallback (/app/node_modul // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'�����\x19qb' https://e2-api.botpenguin.com/inbox/quick-reply
+
+_______________________________ PUT /quick-reply _______________________________
+1. Test Case ID: rEWKxr
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"_id": "<_id>", "title": "<title>", "description": "<description>"}' https://e2-api.botpenguin.com/inbox/quick-reply
+
+2. Test Case ID: pnftoa
+
+- Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token � in JSON at position 0<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/app/node_modules/body-parser/lib/types/json.js:158:10)<br> &nbsp; &nbsp;at parse (/app/node_modules/body-parser/lib/types/json.js:83:15)<br> &nbsp; &nbsp;at /app/node_modules/body-parser/lib/read.js:121:18<br> &nbsp; &nbsp;at invokeCallback (/app/node_modul // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'�����\x19qb' https://e2-api.botpenguin.com/inbox/quick-reply
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - PUT /quick-reply
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 2/5
+  Tested: 2
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented Content-Type: 2
+  ❌ Undocumented HTTP status code: 2
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  10 generated, 4 found 4 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/inbox-service/quick-reply.openapi.xml
+
+Seed: 189576018638959764908128814033870504100
+
+======================== 4 failures, 1 warning in 1.90s ========================

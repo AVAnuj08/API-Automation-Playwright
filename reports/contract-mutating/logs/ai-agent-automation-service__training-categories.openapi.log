@@ -1,0 +1,172 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/training-categories.openapi.json (in 
+ 0.07s)                                                                         
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       5 selected / 7 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 0.72s)                                                        
+                                                                                
+     ✅ 5 passed                                                                
+
+ ❌  Coverage (in 1.08s)                                                        
+                                                                                
+     ❌ 5 failed                                                                
+
+ ❌  Fuzzing (in 5.34s)                                                         
+                                                                                
+     ✅ 4 passed  ❌ 1 failed                                                   
+
+ ✅  Stateful (in 6.20s)                                                        
+
+     Scenarios:    5                                                            
+     API Links:    0 covered / 12 selected / 12 total (12 inferred)             
+
+     ✅ 5 passed                                                                
+
+=================================== FAILURES ===================================
+__________________ POST /training/categories/scrap/{agentId} ___________________
+1. Test Case ID: Uc3ZOB
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST https://e2-api.botpenguin.com/ai-agents-automation/training/categories/scrap/%3CAGENT_ID%3E
+
+___________________ POST /training/categories/sync/{agentId} ___________________
+1. Test Case ID: Z8ew41
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST https://e2-api.botpenguin.com/ai-agents-automation/training/categories/sync/%3CAGENT_ID%3E
+
+_____________________ POST /training/categories/{agentId} ______________________
+1. Test Case ID: 4GFHhU
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"name": "Product Support"}' https://e2-api.botpenguin.com/ai-agents-automation/training/categories/%3CAGENT_ID%3E
+
+2. Test Case ID: dhMVKo
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "", "%\t*\u00b6.\\\u00c2\u00f5\ud885\udd07\u0012\u00c7l": [{}], "": {"1\ud8e2\udc9a\u00ddz": -3489719612250644, "": 1.7976931348623157e+308, ".exe": null}, "o\u0082": {"\u00b0\"\u0090]\udac7\udfd0_\u00bb\udb3c\udf09\u00fd\u00f9 \u008a3\u00ce\u00a6": [], "\u00ee\u0099": null, "\u023a": []}, ".exe": {"\ud85b\udc10\ud9b5\ude78\u008b\u0084%\ud9ad\udfcc\\": {"\udb8a\udf59\u72f1\u00e8{\u00a8\uda33\udc64": -3.036838537577724e+16, "\u00b70\uda41\ude76J\u0012": 2561, "3\r": null}}}' https://e2-api.botpenguin.com/ai-agents-automation/training/categories/.%C2%86
+
+____________ PUT /training/categories/status/{agentId}/{categoryId} ____________
+1. Test Case ID: SmLoV4
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"status": false}' https://e2-api.botpenguin.com/ai-agents-automation/training/categories/status/%3CAGENT_ID%3E/%3CCATEGORY_ID%3E
+
+_______________ PUT /training/categories/{agentId}/{categoryId} ________________
+1. Test Case ID: kWq3nk
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"name": "Updated Category Name"}' https://e2-api.botpenguin.com/ai-agents-automation/training/categories/%3CAGENT_ID%3E/%3CCATEGORY_ID%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 5 operations mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - POST /training/categories/scrap/{agentId}
+  - POST /training/categories/sync/{agentId}
+  - POST /training/categories/{agentId}
+  - PUT /training/categories/status/{agentId}/{categoryId}
+  - PUT /training/categories/{agentId}/{categoryId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 5/7
+  Tested: 5
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ✅ Stateful
+
+Failures:
+  ❌ Undocumented HTTP status code: 6
+
+Warnings:
+  ⚠️ Schema validation mismatch: 5 operations mostly rejected generated data
+
+Test cases:
+  63 generated, 6 found 6 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/training-categories.openapi.xml
+
+Seed: 142727496771622538762904317630950230928
+
+======================= 6 failures, 1 warning in 13.63s ========================

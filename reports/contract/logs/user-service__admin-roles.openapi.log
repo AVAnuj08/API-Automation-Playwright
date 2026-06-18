@@ -1,0 +1,82 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/admin-roles.openapi.json (in 0.07s)                 
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 4 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.26s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Coverage (in 0.43s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.22s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+_______________________________ GET /admin/roles _______________________________
+1. Test Case ID: qXp8WP
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/admin/roles?page=1&limit=50&searchText=manager'
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned authentication errors
+
+403 Forbidden (1 operation):
+  - GET /admin/roles
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/4
+  Tested: 1
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 1
+
+Warnings:
+  ⚠️ Missing authentication: 1 operation returned only 401/403 responses
+
+Test cases:
+  3 generated, 1 found 1 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/admin-roles.openapi.xml
+
+Seed: 42914572819767321349317693912531377197
+
+======================== 1 failure, 1 warning in 1.20s =========================

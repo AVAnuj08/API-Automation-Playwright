@@ -1,0 +1,82 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/install-instagram.openapi.json (in   
+ 0.07s)                                                                         
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 2 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 4.82s)                                                        
+                                                                                
+     ✅ 1 passed                                                                
+
+ ❌  Coverage (in 0.34s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ✅  Fuzzing (in 2.45s)                                                         
+                                                                                
+     ✅ 1 passed                                                                
+
+=================================== FAILURES ===================================
+______________________ POST /install/instagram/{agentId} _______________________
+1. Test Case ID: z7lepC
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"code": "<INSTAGRAM_OAUTH_CODE>"}' https://e2-api.botpenguin.com/ai-agents-automation/install/instagram/%3CAGENT_ID%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - POST /install/instagram/{agentId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/2
+  Tested: 1
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ✅ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 1
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  7 generated, 1 found 1 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/install-instagram.openapi.xml
+
+Seed: 328802562686446390536710647139427116120
+
+======================== 1 failure, 1 warning in 7.77s =========================

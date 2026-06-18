@@ -1,0 +1,86 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/bot-builder-service/openapi.json (in 0.06s)                      
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 1 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.11s)                                                        
+                                                                                
+     ⏭  1 skipped                                                               
+
+ ❌  Coverage (in 1.54s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ✅  Fuzzing (in 0.98s)                                                         
+                                                                                
+     ✅ 1 passed                                                                
+
+=================================== FAILURES ===================================
+____________________________ DELETE /bots/heartbeat ____________________________
+1. Test Case ID: 225J3i
+
+- Server error
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>Error: Argument passed in must be a single String of 12 bytes or a string of 24 hex characters<br> &nbsp; &nbsp;at new ObjectID (/app/node_modules/bson/lib/bson/objectid.js:59:11)<br> &nbsp; &nbsp;at Object.ObjectID [as ObjectId] (/app/node_modules/bson/lib/bson/objectid.js:40:43)<br> &nbsp; &nbsp;at /app/dist/src/controllers/bot/index.js:305:78<br> &nbsp; &nbsp;at Layer.handle [as handle_request] (/app/n // Output truncated...`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/bots/heartbeat?token=%5BFiltered%5D'
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned authentication errors
+
+403 Forbidden (1 operation):
+  - GET /bots/heartbeat
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/1
+  Tested: 1
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ✅ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Server error: 1
+
+Warnings:
+  ⚠️ Missing authentication: 1 operation returned only 401/403 responses
+
+Test cases:
+  14 generated, 1 found 1 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/bot-builder-service/openapi.xml
+
+Seed: 104542341562304184992075453264035532129
+
+======================== 1 failure, 1 warning in 2.76s =========================

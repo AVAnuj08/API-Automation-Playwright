@@ -1,0 +1,96 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/widgets.openapi.json (in 0.09s)      
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 2 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 0.23s)                                                        
+                                                                                
+     ✅ 1 passed                                                                
+
+ ❌  Coverage (in 0.35s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.45s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+______________________ PUT /widgets/{agentId}/{widgetId} _______________________
+1. Test Case ID: 8vpx6O
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"size": "large", "position": "bottom-right", "ctaText": "Need help?", "message": "Chat with us now!"}' https://e2-api.botpenguin.com/ai-agents-automation/widgets/%3CAGENT_ID%3E/%3CWIDGET_ID%3E
+
+2. Test Case ID: Xb1YNs
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"!\u00f2\u00d5": {}, "\u00e4@\uda47\udd68": {"\ud85d\udfad\u00a7M\u00f8\u0005\udbe3\ude0f": [[{"": {}, "\u00b6\u00feB\udb6d\udc16\u0011\u00b2": "D\udb19\udd4c", "\u00ec\u0092": 2.225073858507e-311}], {"\u0085\ud9be\udfbd\u00f5\t\u00dcS\ud8e1\udf41": []}]}}' https://e2-api.botpenguin.com/ai-agents-automation/widgets/.exe/%C2%A3%C3%9Al%C2%84%C3%8E%1D%09%07Tvx%C2%80%C2%B9
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - PUT /widgets/{agentId}/{widgetId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/2
+  Tested: 1
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 2
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  5 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/widgets.openapi.xml
+
+Seed: 264491472258134362950812524754838186226
+
+======================== 2 failures, 1 warning in 1.17s ========================

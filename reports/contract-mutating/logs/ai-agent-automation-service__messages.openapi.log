@@ -1,0 +1,174 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/messages.openapi.json (in 0.08s)     
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation/m     
+                       essages                                                  
+     Specification:    Open API 3.0.0                                           
+     Operations:       7 selected / 8 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ⏭   Examples (in 0.11s)                                                        
+                                                                                
+     ⏭  7 skipped                                                               
+
+ ❌  Coverage (in 14.18s)                                                       
+                                                                                
+     ❌ 7 failed                                                                
+
+ ❌  Fuzzing (in 2.11s)                                                         
+                                                                                
+     ❌ 7 failed                                                                
+
+=================================== FAILURES ===================================
+____________________________________ POST / ____________________________________
+1. Test Case ID: vPE50D
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 401
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"page": 1, "limit": 20, "language": "", "isStarred": false}' https://e2-api.botpenguin.com/ai-agents-automation/messages/
+
+___________________________ POST /bulk-send-message ____________________________
+1. Test Case ID: Lto3NN
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 401
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"ids": [], "text": "", "medias": [], "forwarded": false, "originalText": ""}' https://e2-api.botpenguin.com/ai-agents-automation/messages/bulk-send-message
+
+___________________________ POST /export-transcript ____________________________
+1. Test Case ID: Utn9Ol
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200, 401
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"_inboxUser\" is not allowed to be empty","meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": ""}' https://e2-api.botpenguin.com/ai-agents-automation/messages/export-transcript
+
+______________________________ POST /send-message ______________________________
+1. Test Case ID: xtPUvd
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200, 401
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"_aiAgent\" is not allowed to be empty","meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "", "_aiAgent": "", "text": "", "medias": [], "originalText": "", "replyInfo": {}}' https://e2-api.botpenguin.com/ai-agents-automation/messages/send-message
+
+______________________ POST /voice-call/export-transcript ______________________
+1. Test Case ID: kltgNQ
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200, 401
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"_inboxUser\" is not allowed to be empty","meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "", "_voiceSession": ""}' https://e2-api.botpenguin.com/ai-agents-automation/messages/voice-call/export-transcript
+
+________________________ POST /voice-call/transcription ________________________
+1. Test Case ID: xYZG2N
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200, 401
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"_inboxUser\" is not allowed to be empty","meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "", "page": 1, "limit": 20, "language": ""}' https://e2-api.botpenguin.com/ai-agents-automation/messages/voice-call/transcription
+
+__________________________ PUT /starred-message/{id} ___________________________
+1. Test Case ID: 3IGkqd
+
+- Undocumented HTTP status code
+
+    Received: 400
+    Documented: 200, 401, 404
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token &quot; in JSON at position 0<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/app/node_modules/body-parser/lib/types/json.js:158:10)<br> &nbsp; &nbsp;at parse (/app/node_modules/body-parser/lib/types/json.js:83:15)<br> &nbsp; &nbsp;at /app/node_modules/body-parser/lib/read.js:121:18<br> &nbsp; &nbsp;at invokeCallback (/app/node_ // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '"AAA"' https://e2-api.botpenguin.com/ai-agents-automation/messages/starred-message/qa-auto-fuzz-1781075856%40relinns.com
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 7/8
+  Tested: 7
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 7
+
+Test cases:
+  79 generated, 7 found 7 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/messages.openapi.xml
+
+Seed: 24485871876149053819608871151322815678
+
+============================= 7 failures in 16.57s =============================

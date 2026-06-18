@@ -1,0 +1,210 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/analytics.openapi.json (in 0.10s)                   
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       6 selected / 6 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.35s)                                                        
+                                                                                
+     ❌ 3 failed  ⏭  3 skipped                                                  
+
+ ❌  Coverage (in 4.49s)                                                        
+                                                                                
+     ❌ 6 failed                                                                
+
+ ❌  Fuzzing (in 1.26s)                                                         
+                                                                                
+     ❌ 6 failed                                                                
+
+=================================== FAILURES ===================================
+____________________________ GET /analytics/agency _____________________________
+1. Test Case ID: J8F6kb
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/analytics/agency
+
+_____________________________ GET /analytics/count _____________________________
+1. Test Case ID: eTFSFH
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/analytics/count?_parent=65f1f77bc0a11e5b86f8d001&from=2026-03-01&to=2026-03-31'
+
+______________________ GET /analytics/customer-by-agency _______________________
+1. Test Case ID: UvAxYk
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/analytics/customer-by-agency?_parent=65f1f77bc0a11e5b86f8d001'
+
+___________________________ GET /analytics/customers ___________________________
+1. Test Case ID: oPNdvc
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/analytics/customers?limit=100&page=1'
+
+________________________ GET /analytics/customers-count ________________________
+1. Test Case ID: Vj8Fla
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400, 403
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/analytics/customers-count
+
+______________________ GET /old-analytics/customers-count ______________________
+1. Test Case ID: 2HOIqe
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400, 403
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/old-analytics/customers-count
+
+2. Test Case ID: Gxs4M1
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 403,
+            "message": "Invalid role. Only users with the role \"AGENCY\" are allowed...
+            "meta": "",
+            "success": false
+        }
+
+[403] Forbidden:
+
+    `{"success":false,"message":"Invalid role. Only users with the role \"AGENCY\" are allowed to access this resource.","code":403,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/old-analytics/customers-count
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned authentication errors
+
+403 Forbidden (1 operation):
+  - GET /old-analytics/customers-count
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 6/6
+  Tested: 6
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 1
+  ❌ Undocumented HTTP status code: 6
+
+Warnings:
+  ⚠️ Missing authentication: 1 operation returned only 401/403 responses
+
+Test cases:
+  29 generated, 7 found 7 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/analytics.openapi.xml
+
+Seed: 52252350315504412337461117020682037464
+
+======================== 7 failures, 1 warning in 6.41s ========================

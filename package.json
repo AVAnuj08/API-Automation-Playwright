@@ -1,0 +1,24 @@
+{
+  "name": "api-testing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test",
+    "test:smoke": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --grep @smoke",
+    "test:functional": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=functional",
+    "test:e2e": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=e2e"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.2",
+    "dotenv": "^17.4.2",
+    "typescript": "^6.0.3"
+  }
+}

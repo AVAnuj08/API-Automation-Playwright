@@ -1,0 +1,169 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/training-faqs.openapi.json (in       
+ 0.09s)                                                                         
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       3 selected / 6 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ✅  Examples (in 0.44s)                                                        
+                                                                                
+     ✅ 3 passed                                                                
+
+ ❌  Coverage (in 0.77s)                                                        
+                                                                                
+     ❌ 3 failed                                                                
+
+ ❌  Fuzzing (in 2.40s)                                                         
+                                                                                
+     ✅ 1 passed  ❌ 2 failed                                                   
+
+ ❌  Stateful (in 17.12s)                                                       
+
+     Scenarios:    21                                                           
+     API Links:    0 covered / 4 selected / 4 total (4 inferred)                
+
+     ✅ 19 passed  ❌ 2 failed                                                  
+
+=================================== FAILURES ===================================
+_____________________ POST /training/faqs/import/{agentId} _____________________
+1. Test Case ID: Q7RaoL
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: multipart/form-data; boundary=fbd48c2b80ee08a226b22b62dde5aa6e' -d $'--96d28cea28a87b5ea9ef441ffc69c3e3\r\nContent-Disposition: form-data; name="file"; filename="file"\r\n\r\n\r\n--96d28cea28a87b5ea9ef441ffc69c3e3\r\nContent-Disposition: form-data; name="_category"\r\n\r\n\r\n--96d28cea28a87b5ea9ef441ffc69c3e3--\r\n' https://e2-api.botpenguin.com/ai-agents-automation/training/faqs/import/%3CAGENT_ID%3E
+
+________________________ POST /training/faqs/{agentId} _________________________
+1. Test Case ID: rsThcs
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"question": "What is your return policy?", "answer": "30 days.", "_category": "<CATEGORY_ID>"}' https://e2-api.botpenguin.com/ai-agents-automation/training/faqs/%3CAGENT_ID%3E
+
+2. Test Case ID: 8dU11s
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_category": "\u00f3\u00f5", "answer": "\u00b27\u007f\u0086\u001a\u008a\ud9d8\udc0a@\uda88\udf8a\u001d\u00aa\ud8f5\udfad", "question": "__main__", "\u00f2\u00db\u00bc\u001fjQ": {" \u00fb.\u0003\u00f9\u00fd\u9049\u00ff\u00a9\ud989\udff0\u008a": 44, "0\u00aeS": [], "e": []}, "": {}, "\u00ae\uda03\uddf8r\u00a7\u00d9\u00c6\u00e9\u00ac5": {}, "T\u00f7\uda34\udec9.\u0094&zS\u00b7\udbfb\udf65\u000f\u00b6\udac0\udd02\u00a9v\n\u0086\u001d": [{}, {"w\udb45\udc9b": {"\u00bd\u00aa": -5.1643554744182024e+16, "\uda7b\udc42\u007fr\u00b7&~\u00ee\u00dc'"'"'\u008d\u0093\uda10\udd38\udae3\udf511\ud839\ude7b\u00f9m": 9.723753894416235e+172, "\u0095\udb27\ude22\u00e7": true}, "^O\uda2d\ude85": [-2.1068457198261674e-238], "\u00d5\u0011\uda32\ude19\u0005\u008c1\u00a1": -5.29083401536902e+200}], "6\u00cd8_": [{}, {"s\"\udbee\ude42\u0014\u00e5": [true, null]}], "\u00d0\u00dc\ud993\udfc8\u007f": [[2.716106243962852e+16, 34, 4.983045901296135e-52], [6.041397609476002e+16, false], []], "\ud96f\udd0e\u00c5": [], "\ud8ed\udf04Lj\ud9c4\ude99\udb7a\udc61\u9a40\u00d0\u0094": "\u001d\u008e\u0089\udb11\udec1\uda2e\udd71", "\u00d8\ud974\udf61\u00db\u00fb\u00f2\ud8c0\udc66": [[[[6.954755159363469e+16], {}, [-8.082694894713864e+72, 4911]], [], ["\udb24\udd3c\ud8b6\udfbe\u00be\u00d9%\ud9f2\udeb1AY\u00a7erS\u001b\u001f\u00f5\u00e7\ud89a\udd611\udb55\udfd6\u00b0\ud966\uddef\u00e6x", 3.98779830781781e+16]], {}], "\u00ab": {"\u00b3\u00b8\ud8c1\uded10\u0087\u00baU": {"\u0098\u0092\udafb\udcad\u0080\u00b2\u00c8\u00d8": [""], "\udaf0\uddd3N\ud9da\udee3\udadb\udf1a\u00b4": {}}}, "\u009f\uda59\udf4a\u001e\u00a1w": [], "%\udb79\ude46\u00ec\u00d8\u00f8\u00db": {"\u0014": 2.4629833013229704e+16}, "\u00a5\u00a9": [], "s\u81c7R\u0005": [[[], false], {}]}' https://e2-api.botpenguin.com/ai-agents-automation/training/faqs/.exe
+
+__________________ PUT /training/faqs/{agentId}/{trainingId} ___________________
+1. Test Case ID: lNwHpv
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"question": "Updated question?", "answer": "Updated answer."}' https://e2-api.botpenguin.com/ai-agents-automation/training/faqs/%3CAGENT_ID%3E/%3CTRAINING_ID%3E
+
+2. Test Case ID: fXX7VH
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"question": "lc\udbe0\udcf0E\u00d8", "\u008f\ud981\udf29": [[{}, []], 1.2304556290554721e-168, [{"\u00d9Q\u00d2\u00d9\u00c6\u0088.": false}, [[null, null, null], [false, 1.1146189295987476e+16, false]]]], "\u0007\ud97f\ude0aW\u0007": {"\ud892\udf1fp": "\ud805\udd93u", ".exe": -6.254169362849959e+16}, "answer": "\u001c\u00c7\u00e0\u00fb\u00be"}' https://e2-api.botpenguin.com/ai-agents-automation/training/faqs/F%C2%86%C2%B0%C3%B0%1C./%F4%8A%BD%AC%C3%BAL
+
+________________________________ Stateful tests ________________________________
+1. Test Case ID: QbyqHi
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=aec466a7f8707df7fc19e85832ebf3ea' -d $'--8267801a4238b3d0d23e3dcd77caeffe\r\nContent-Disposition: form-data; name="file"; filename="file"\r\n\r\n�>\x08�\r\n--8267801a4238b3d0d23e3dcd77caeffe\r\nContent-Disposition: form-data; name="_category"\r\n\r\n򖴶Ú񴂫\x16񼘑ý\x05\r\n--8267801a4238b3d0d23e3dcd77caeffe\r\nContent-Disposition: form-data; name="±"\r\n\r\n{}\r\n--8267801a4238b3d0d23e3dcd77caeffe\r\nContent-Disposition: form-data; name=""\r\n\r\n{\'ò*\': {}}\r\n--8267801a4238b3d0d23e3dcd77caeffe--\r\n' https://e2-api.botpenguin.com/ai-agents-automation/training/faqs/import/%C3%82%F0%AC%94%9F%C3%A7%F3%A7%BA%96%F2%B6%AA%80%F2%AD%96%AB%C3%B9%F1%BB%93%9BK8%C2%9D.9%C2%A4%F3%A3%8F%90%C2%81.%0A%C2%A8W
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 3 operations mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - POST /training/faqs/import/{agentId}
+  - POST /training/faqs/{agentId}
+  - PUT /training/faqs/{agentId}/{trainingId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 3/6
+  Tested: 3
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ Undocumented HTTP status code: 6
+
+Warnings:
+  ⚠️ Schema validation mismatch: 3 operations mostly rejected generated data
+
+Test cases:
+  99 generated, 6 found 6 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/training-faqs.openapi.xml
+
+Seed: 159205355975699196467916281303885173883
+
+======================= 6 failures, 1 warning in 20.88s ========================

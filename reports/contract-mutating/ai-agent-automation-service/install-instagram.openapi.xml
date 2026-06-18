@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="1" tests="1" time="7.28796137496829">
+	<testsuite disabled="0" errors="0" failures="1" name="schemathesis" skipped="0" tests="1" time="7.28796137496829" hostname="Relinnss-Mac-mini.local">
+		<testcase name="POST /install/instagram/{agentId}" time="7.287961">
+			<failure type="failure" message="1. Test Case ID: z7lepC&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X POST -H 'Content-Type: application/json' -d '{&quot;code&quot;: &quot;&lt;INSTAGRAM_OAUTH_CODE&gt;&quot;}' https://e2-api.botpenguin.com/ai-agents-automation/install/instagram/%3CAGENT_ID%3E"/>
+		</testcase>
+	</testsuite>
+</testsuites>

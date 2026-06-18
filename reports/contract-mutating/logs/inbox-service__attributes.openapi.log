@@ -1,0 +1,143 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/inbox-service/attributes.openapi.json (in 0.07s)                 
+
+     Base URL:         https://e2-api.botpenguin.com/inbox                      
+     Specification:    Open API 3.0.3                                           
+     Operations:       3 selected / 7 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.50s)                                                        
+                                                                                
+     ✅ 1 passed  ❌ 2 failed                                                   
+
+ ❌  Coverage (in 0.88s)                                                        
+                                                                                
+     ❌ 3 failed                                                                
+
+ ❌  Fuzzing (in 1.44s)                                                         
+                                                                                
+     ✅ 1 passed  ❌ 2 failed                                                   
+
+=================================== FAILURES ===================================
+_______________________________ POST /attributes _______________________________
+1. Test Case ID: RGFlKK
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"key": "<key>", "questionMapping": ["value-1"]}' https://e2-api.botpenguin.com/inbox/attributes
+
+_____________________ PUT /attributes/set-visibility/{id} ______________________
+1. Test Case ID: aNpth7
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"shouldHide": true}' https://e2-api.botpenguin.com/inbox/attributes/set-visibility/qa-auto-fuzz-1781075856%40relinns.com
+
+2. Test Case ID: g4Nt1k
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"shouldHide": true}' https://e2-api.botpenguin.com/inbox/attributes/set-visibility/%3Cid%3E
+
+_____________________________ PUT /attributes/{id} _____________________________
+1. Test Case ID: h57z2P
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"key": "<key>", "questionMapping": ["value-1"], "oldkey": "<oldkey>"}' https://e2-api.botpenguin.com/inbox/attributes/qa-auto-fuzz-1781075856%40relinns.com
+
+2. Test Case ID: MaWNCQ
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"key": "<key>", "questionMapping": ["value-1"], "oldkey": "<oldkey>"}' https://e2-api.botpenguin.com/inbox/attributes/%3Cid%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - POST /attributes
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 3/7
+  Tested: 3
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 5
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  14 generated, 5 found 5 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/inbox-service/attributes.openapi.xml
+
+Seed: 79578903947142817484545663207814970431
+
+======================== 5 failures, 1 warning in 2.95s ========================

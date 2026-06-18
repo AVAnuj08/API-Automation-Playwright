@@ -1,0 +1,333 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/inbox-service/tools.openapi.json (in 0.07s)                      
+
+     Base URL:         https://e2-api.botpenguin.com/inbox                      
+     Specification:    Open API 3.0.3                                           
+     Operations:       9 selected / 9 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 1.44s)                                                        
+                                                                                
+     ❌ 9 failed                                                                
+
+ ❌  Coverage (in 1.96s)                                                        
+                                                                                
+     ❌ 9 failed                                                                
+
+ ❌  Fuzzing (in 2.09s)                                                         
+                                                                                
+     ❌ 9 failed                                                                
+
+=================================== FAILURES ===================================
+_____________________________ POST /tools/add-tags _____________________________
+1. Test Case ID: peNMil
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "tags": ["value-1"]}' https://e2-api.botpenguin.com/inbox/tools/add-tags
+
+2. Test Case ID: V0Vrmb
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "tags": ["value-1"]}' https://e2-api.botpenguin.com/inbox/tools/add-tags
+
+___________________________ POST /tools/add-to-group ___________________________
+1. Test Case ID: 6hKhDj
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "_segment": "<_segment>"}' https://e2-api.botpenguin.com/inbox/tools/add-to-group
+
+2. Test Case ID: a8ipfC
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "_segment": "<_segment>"}' https://e2-api.botpenguin.com/inbox/tools/add-to-group
+
+___________________________ POST /tools/assign-user ____________________________
+1. Test Case ID: l2kcjx
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "_agent": "<_agent>"}' https://e2-api.botpenguin.com/inbox/tools/assign-user
+
+2. Test Case ID: rYKlxo
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "_agent": "<_agent>"}' https://e2-api.botpenguin.com/inbox/tools/assign-user
+
+_______________________ POST /tools/delete-private-notes _______________________
+1. Test Case ID: 8u1zEW
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>"}' https://e2-api.botpenguin.com/inbox/tools/delete-private-notes
+
+2. Test Case ID: 6Iltoq
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>"}' https://e2-api.botpenguin.com/inbox/tools/delete-private-notes
+
+___________________________ POST /tools/delete-tags ____________________________
+1. Test Case ID: xk9RpX
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>"}' https://e2-api.botpenguin.com/inbox/tools/delete-tags
+
+2. Test Case ID: 7DM1o6
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>"}' https://e2-api.botpenguin.com/inbox/tools/delete-tags
+
+__________________________ POST /tools/private-notes ___________________________
+1. Test Case ID: ToWi9Q
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "title": "<title>", "description": "<description>"}' https://e2-api.botpenguin.com/inbox/tools/private-notes
+
+2. Test Case ID: 8y51U3
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "title": "<title>", "description": "<description>"}' https://e2-api.botpenguin.com/inbox/tools/private-notes
+
+________________________ POST /tools/remove-assign-user ________________________
+1. Test Case ID: AfT5Kx
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>"}' https://e2-api.botpenguin.com/inbox/tools/remove-assign-user
+
+2. Test Case ID: rpGz7D
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>"}' https://e2-api.botpenguin.com/inbox/tools/remove-assign-user
+
+________________________ POST /tools/remove-from-group _________________________
+1. Test Case ID: c2g3ez
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "_segment": "<_segment>"}' https://e2-api.botpenguin.com/inbox/tools/remove-from-group
+
+2. Test Case ID: tIx7V5
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "_segment": "<_segment>"}' https://e2-api.botpenguin.com/inbox/tools/remove-from-group
+
+______________________________ POST /tools/status ______________________________
+1. Test Case ID: 0ULVsS
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "status": "<status>"}' https://e2-api.botpenguin.com/inbox/tools/status
+
+2. Test Case ID: ePZo9A
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"_inboxUser": "<_inboxUser>", "status": "<status>"}' https://e2-api.botpenguin.com/inbox/tools/status
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 9/9
+  Tested: 9
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 18
+
+Test cases:
+  27 generated, 18 found 18 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/inbox-service/tools.openapi.xml
+
+Seed: 135627992326351084016963944741964682397
+
+============================= 18 failures in 5.63s =============================

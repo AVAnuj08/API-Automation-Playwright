@@ -1,0 +1,105 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/inbox-service/direct.openapi.json (in 0.07s)                     
+
+     Base URL:         https://e2-api.botpenguin.com/inbox                      
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 2 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.19s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Coverage (in 0.45s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.22s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+_______________________________ PUT /direct/lead _______________________________
+1. Test Case ID: B6Kqm2
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `Unauthorized`
+
+Reproduce with:
+
+    curl -X PUT -H 'x-bp-token: [Filtered]' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"uuid": "<uuid>", "botId": "<botId>", "customerId": "<customerId>", "agentId": "<agentId>", "status": "<status>", "isContact": true, "picture": "<picture>", "name": "<name>", "email": "<email>", "phone": "<phone>", "dialCode": "<dialCode>", "notes": "<notes>", "tags": ["value-1"], "attributes": ["value-1"]}' https://e2-api.botpenguin.com/inbox/direct/lead
+
+2. Test Case ID: c37yo6
+
+- Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token , in JSON at position 0<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/app/node_modules/body-parser/lib/types/json.js:158:10)<br> &nbsp; &nbsp;at parse (/app/node_modules/body-parser/lib/types/json.js:83:15)<br> &nbsp; &nbsp;at /app/node_modules/body-parser/lib/read.js:121:18<br> &nbsp; &nbsp;at invokeCallback (/app/node_modul // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'x-bp-token: [Filtered]' -H 'Content-Type: application/json' -d $',\x08�' https://e2-api.botpenguin.com/inbox/direct/lead
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned authentication errors
+
+401 Unauthorized (1 operation):
+  - PUT /direct/lead
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/2
+  Tested: 1
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented Content-Type: 1
+  ❌ Undocumented HTTP status code: 1
+
+Warnings:
+  ⚠️ Missing authentication: 1 operation returned only 401/403 responses
+
+Test cases:
+  5 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/inbox-service/direct.openapi.xml
+
+Seed: 323931133976913106677941471105081985192
+
+======================== 2 failures, 1 warning in 1.07s ========================

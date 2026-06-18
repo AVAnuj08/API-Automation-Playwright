@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="8" tests="8" time="5.401527711655945">
+	<testsuite disabled="0" errors="0" failures="8" name="schemathesis" skipped="0" tests="8" time="5.401527711655945" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /bots" time="1.272389">
+			<failure type="failure" message="1. Test Case ID: MNLfiI&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET 'https://e2-api.botpenguin.com/bots?page=1'"/>
+			<failure type="failure" message="1. Test Case ID: w4V9em&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 400&#10;    Documented: 200&#10;&#10;[400] Bad Request:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;BSON field 'skip' value must be &gt;= 0, actual value '-116000'&quot;,&quot;code&quot;:400}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/bots?page=-231'"/>
+		</testcase>
+		<testcase name="GET /bots/conversational-bot/{_id}" time="1.014196">
+			<failure type="failure" message="1. Test Case ID: wphuHs&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 201, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/bots/conversational-bot/0"/>
+		</testcase>
+		<testcase name="GET /bots/templates" time="0.098093">
+			<failure type="failure" message="1. Test Case ID: 7WMK3N&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/bots/templates"/>
+		</testcase>
+		<testcase name="GET /bots/list" time="0.097882">
+			<failure type="failure" message="1. Test Case ID: ZWuTaM&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/bots/list"/>
+		</testcase>
+		<testcase name="GET /bots/old/{oldId}" time="0.147219">
+			<failure type="failure" message="1. Test Case ID: 8Bs5Yq&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/bots/old/0"/>
+			<failure type="failure" message="1. Test Case ID: ze8vm9&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;no bot found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/bots/old/0"/>
+		</testcase>
+		<testcase name="GET /bots/flow/{_id}" time="1.100038">
+			<failure type="failure" message="1. Test Case ID: XGGiAq&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/bots/flow/0"/>
+			<failure type="failure" message="1. Test Case ID: ZX4tjb&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 400&#10;    Documented: 200&#10;&#10;[400] Bad Request:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Cast to ObjectId failed for value \&quot;0\&quot; (type string) at path \&quot;_id\&quot; for model \&quot;Bot\&quot;&quot;,&quot;code&quot;:400}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/bots/flow/0"/>
+		</testcase>
+		<testcase name="GET /bots/{_id}" time="1.056816">
+			<failure type="failure" message="1. Test Case ID: XKqdBZ&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/bots/0"/>
+		</testcase>
+		<testcase name="GET /bots/verify/installation/{_id}" time="0.614895">
+			<failure type="failure" message="1. Test Case ID: 7CYWRa&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET https://e2-api.botpenguin.com/bots/verify/installation/0"/>
+			<failure type="failure" message="1. Test Case ID: QD6ORx&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 400&#10;    Documented: 200&#10;&#10;[400] Bad Request:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Cast to ObjectId failed for value \&quot;0\&quot; (type string) at path \&quot;_id\&quot; for model \&quot;Bot\&quot;&quot;,&quot;code&quot;:400}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/bots/verify/installation/0"/>
+		</testcase>
+	</testsuite>
+</testsuites>

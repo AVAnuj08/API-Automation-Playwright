@@ -1,0 +1,192 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/whatsapp-flows.openapi.json (in      
+ 0.06s)                                                                         
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       5 selected / 8 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.62s)                                                        
+                                                                                
+     ✅ 2 passed  ❌ 3 failed                                                   
+
+ ❌  Coverage (in 0.95s)                                                        
+                                                                                
+     ❌ 5 failed                                                                
+
+ ❌  Fuzzing (in 3.13s)                                                         
+                                                                                
+     ✅ 2 passed  ❌ 3 failed                                                   
+
+=================================== FAILURES ===================================
+__________________ GET /whatsapp-flows/details/{agentId}/{id} __________________
+1. Test Case ID: aVa8Or
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/details/%3CAGENT_ID%3E/suraj%40relinns.com
+
+2. Test Case ID: oUYZoG
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/details/%3CAGENT_ID%3E/%3CFLOW_ID%3E
+
+________________ GET /whatsapp-flows/flow-assets/{agentId}/{id} ________________
+1. Test Case ID: 6ed2Tz
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/flow-assets/%3CAGENT_ID%3E/suraj%40relinns.com
+
+2. Test Case ID: hf41sI
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/flow-assets/%3CAGENT_ID%3E/%3CFLOW_ID%3E
+
+___________________ GET /whatsapp-flows/json/{agentId}/{id} ____________________
+1. Test Case ID: dvSOED
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"The resource you are looking was not found","code":404}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/json/%3CAGENT_ID%3E/suraj%40relinns.com
+
+2. Test Case ID: Sh9kJX
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/json/%3CAGENT_ID%3E/%3CFLOW_ID%3E
+
+____________________ GET /whatsapp-flows/mappings/{agentId} ____________________
+1. Test Case ID: HlMMFf
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/mappings/%3CAGENT_ID%3E
+
+________________________ GET /whatsapp-flows/{agentId} _________________________
+1. Test Case ID: nFbcsa
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/ai-agents-automation/whatsapp-flows/%3CAGENT_ID%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 2 operations mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - GET /whatsapp-flows/mappings/{agentId}
+  - GET /whatsapp-flows/{agentId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 5/8
+  Tested: 5
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Undocumented HTTP status code: 8
+
+Warnings:
+  ⚠️ Schema validation mismatch: 2 operations mostly rejected generated data
+
+Test cases:
+  23 generated, 8 found 8 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/ai-agent-automation-service/whatsapp-flows.openapi.xml
+
+Seed: 201265325629115433422930754006514480506
+
+======================== 8 failures, 1 warning in 4.85s ========================

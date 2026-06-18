@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="0" tests="1" time="20.85896141640842">
+	<testsuite disabled="0" errors="0" failures="0" name="schemathesis" skipped="0" tests="1" time="20.85896141640842" hostname="Relinnss-Mac-mini.local">
+		<testcase name="POST /sqs/sqs-message" time="20.858961"/>
+	</testsuite>
+</testsuites>

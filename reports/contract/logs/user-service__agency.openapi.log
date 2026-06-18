@@ -1,0 +1,791 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/agency.openapi.json (in 0.20s)                      
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       19 selected / 80 total                                   
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ 🚫  Examples (in 13.64s)                                                       
+                                                                                
+     ✅  2 passed  ❌ 14 failed  🚫  1 error  ⏭   2 skipped                     
+
+ ❌  Coverage (in 3.99s)                                                        
+                                                                                
+     ❌ 19 failed                                                               
+
+ 🚫  Fuzzing (in 216.42s)                                                       
+                                                                                
+     ✅  1 passed  ❌ 17 failed  🚫  1 error                                    
+
+ ❌  Stateful (in 7.73s)                                                        
+
+     Scenarios:    8                                                            
+     API Links:    0 covered / 2 selected / 2 total (2 inferred)                
+
+     ✅ 7 passed  ❌ 1 failed                                                   
+
+==================================== ERRORS ====================================
+_____________________________ GET /agencies/{_id} ______________________________
+Network Error
+
+Read timed out after 10.0 seconds
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/65f1f77bc0a11e5b86f8d001
+
+Need more help?
+    Join our Discord server: https://discord.gg/R9ASRAmHnA
+=================================== FAILURES ===================================
+________________________________ GET /agencies _________________________________
+1. Test Case ID: oEqEHQ
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Unauthorized","code":401,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/agencies?page=1&searchText=acme'
+
+_________________________ GET /agencies/access-blocks __________________________
+1. Test Case ID: In3PEy
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/agencies/access-blocks?page=1&limit=50&searchText=blocked&status=ACTIVE&type=EMAIL'
+
+_____________________________ GET /agencies/count ______________________________
+1. Test Case ID: GOMQ7E
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/count
+
+___________________ GET /agencies/details-for-customer/{_id} ___________________
+1. Test Case ID: vpF7gw
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Agency not found",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Agency not found","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/details-for-customer/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: yodpMJ
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/details-for-customer/65f1f77bc0a11e5b86f8d001
+
+_________________________ GET /agencies/details/{_id} __________________________
+1. Test Case ID: jgxGfT
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 200,
+            "message": "No Details Found",
+            "meta": "",
+            "success": true
+        }
+
+[200] OK:
+
+    `{"success":true,"message":"No Details Found","code":200,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/details/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: 6HNE12
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/details/65f1f77bc0a11e5b86f8d001
+
+_________________ GET /agencies/get-agency-last-updated/{_id} __________________
+1. Test Case ID: XKnLHZ
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/get-agency-last-updated/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: rhqASM
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/get-agency-last-updated/65f1f77bc0a11e5b86f8d001
+
+___________ GET /agencies/get-bot-flows/{platform}/{userId}/{botId} ____________
+1. Test Case ID: 9hHkpy
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/get-bot-flows/website/65f1f77bc0a11e5b86f8d001/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: ntVJnU
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/get-bot-flows/whatsapp/65f1f77bc0a11e5b86f8d001/65f1f77bc0a11e5b86f8d001
+
+_______________ GET /agencies/get-customer-bots/{type}/{userId} ________________
+1. Test Case ID: pfKOga
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/get-customer-bots/website/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: ZTst4p
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/get-customer-bots/whatsapp/65f1f77bc0a11e5b86f8d001
+
+_______________________ GET /agencies/get-setup-details ________________________
+1. Test Case ID: a71Txs
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET 'https://e2-api.botpenguin.com/agencies/get-setup-details?agencyId=65f1f77bc0a11e5b86f8d001'
+
+2. Test Case ID: YyGjNG
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Cast to ObjectId failed for value \"\\x85\u00d8\ud9f7\udee4\\...
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Cast to ObjectId failed for value \"\\x85Ø򍻤\\x10\" at path \"_parent\" for model \"Customer\"","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/agencies/get-setup-details?agencyId=%C2%85%C3%98%F2%8D%BB%A4%10'
+
+_____________________ GET /agencies/get-whatsapp-bots/{id} _____________________
+1. Test Case ID: 9hXovt
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/get-whatsapp-bots/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: CEry8n
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/get-whatsapp-bots/65f1f77bc0a11e5b86f8d001
+
+____________ GET /agencies/get-whatsapp-templates/{userId}/{botId} _____________
+1. Test Case ID: LfTE6W
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/get-whatsapp-templates/65f1f77bc0a11e5b86f8d001/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: fJyKLd
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/get-whatsapp-templates/65f1f77bc0a11e5b86f8d001/65f1f77bc0a11e5b86f8d001
+
+_______________________ GET /agencies/impersonate/{_id} ________________________
+1. Test Case ID: r8UK0L
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/impersonate/65f1f77bc0a11e5b86f8d001
+
+2. Test Case ID: OKJKuY
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/impersonate/65f1f77bc0a11e5b86f8d001
+
+_____________________________ GET /agencies/limit ______________________________
+1. Test Case ID: TXotYw
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/limit
+
+2. Test Case ID: bWJfWo
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/limit
+
+___________________ GET /agencies/reseller/impersonate/{_id} ___________________
+1. Test Case ID: Y3WYQ2
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/agencies/reseller/impersonate/65f1f77bc0a11e5b86f8d001?partnerId=65f1f77bc0a11e5b86f8d001'
+
+2. Test Case ID: qXks03
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET 'https://e2-api.botpenguin.com/agencies/reseller/impersonate/65f1f77bc0a11e5b86f8d001?partnerId=65f1f77bc0a11e5b86f8d001'
+
+_________________________ GET /agencies/reseller/list __________________________
+1. Test Case ID: dXFFSk
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/agencies/reseller/list?page=1&searchText=partner&partnerId=65f1f77bc0a11e5b86f8d001'
+
+__________________ GET /agencies/templates/categories/{type} ___________________
+1. Test Case ID: WnGuaW
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/templates/categories/whatsapp
+
+2. Test Case ID: 5PRIKf
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "\"type\" must be one of [whatsapp, flow]",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"type\" must be one of [whatsapp, flow]","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/templates/categories/y%0B%09%11%F2%9C%91%AF%C3%8BO%C3%92%C3%81%C3%9Ek%C2%B8%F2%B0%A9%AB%C3%A7%C2%AB%F1%AE%94%87%C3%8EP2%F3%BA%A1%B0%F1%A5%BC%9A
+
+_____________________ GET /agencies/templates/tags/{type} ______________________
+1. Test Case ID: gJPjrH
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/agencies/templates/tags/flow
+
+2. Test Case ID: gkJrk1
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/templates/tags/whatsapp
+
+________________________ GET /agencies/templates/{type} ________________________
+1. Test Case ID: jyyW0i
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/agencies/templates/flow?page=1&limit=25&search=lead&category=Sales'
+
+_____________________________ GET /agencies/{_id} ______________________________
+1. Test Case ID: Ttayhb
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X GET https://e2-api.botpenguin.com/agencies/65f1f77bc0a11e5b86f8d001
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 13 operations returned authentication errors
+
+401 Unauthorized (1 operation):
+  - GET /agencies
+403 Forbidden (12 operations):
+  - GET /agencies/access-blocks
+  - GET /agencies/get-agency-last-updated/{_id}
+  - GET /agencies/get-bot-flows/{platform}/{userId}/{botId}
+  - GET /agencies/get-customer-bots/{type}/{userId}
+  - GET /agencies/get-whatsapp-bots/{id}
+  - GET /agencies/get-whatsapp-templates/{userId}/{botId}
+  - GET /agencies/impersonate/{_id}
+  - GET /agencies/limit
+  - GET /agencies/reseller/impersonate/{_id}
+  - GET /agencies/reseller/list
+  - GET /agencies/templates/tags/{type}
+  - GET /agencies/templates/{type}
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 19/80
+  Tested: 19
+
+Test Phases:
+  🚫 Examples
+  ❌ Coverage
+  🚫 Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ Response violates schema: 6
+  ❌ Undocumented HTTP status code: 26
+
+Errors:
+  🚫 Network Error: 1
+
+Warnings:
+  ⚠️ Missing authentication: 13 operations returned only 401/403 responses
+
+Test cases:
+  115 generated, 32 found 32 unique failures, 22 skipped
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/agency.openapi.xml
+
+Seed: 64924320897290859753448315914887135736
+
+================== 32 failures, 1 error, 1 warning in 242.26s ==================

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="1" tests="1" time="1.309811542276293">
+	<testsuite disabled="0" errors="0" failures="1" name="schemathesis" skipped="0" tests="1" time="1.309811542276293" hostname="Relinnss-Mac-mini.local">
+		<testcase name="POST /translate/messages" time="1.309812">
+			<failure type="failure" message="1. Test Case ID: l3tios&#10;&#10;- Response violates schema&#10;&#10;    [&quot;value-1&quot;] is not of type &quot;object&quot;&#10;&#10;    Schema at /properties/data:&#10;&#10;        {&#10;            &quot;type&quot;: &quot;object&quot;,&#10;            &quot;additionalProperties&quot;: true&#10;        }&#10;&#10;    Value:&#10;&#10;        [&#10;            &quot;value-1&quot;&#10;        ]&#10;&#10;[200] OK:&#10;&#10;    `{&quot;success&quot;:true,&quot;message&quot;:&quot;&quot;,&quot;data&quot;:[&quot;value-1&quot;],&quot;code&quot;:200}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{&quot;messages&quot;: [&quot;value-1&quot;], &quot;targetLanguage&quot;: &quot;&lt;targetLanguage&gt;&quot;}' https://e2-api.botpenguin.com/inbox/translate/messages"/>
+			<failure type="failure" message="1. Test Case ID: tlIJha&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 401&#10;    Documented: 200, 400&#10;&#10;[401] Unauthorized:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;Authentication token is either missing or malformed.&quot;,&quot;code&quot;:401}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X POST -H 'Content-Type: application/json' -d '{&quot;messages&quot;: [&quot;value-1&quot;], &quot;targetLanguage&quot;: &quot;&lt;targetLanguage&gt;&quot;}' https://e2-api.botpenguin.com/inbox/translate/messages"/>
+		</testcase>
+	</testsuite>
+</testsuites>

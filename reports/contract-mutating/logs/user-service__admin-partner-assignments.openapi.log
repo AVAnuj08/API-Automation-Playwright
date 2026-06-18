@@ -1,0 +1,161 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/admin-partner-assignments.openapi.json (in 0.10s)   
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       2 selected / 2 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.42s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Coverage (in 0.41s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Fuzzing (in 0.52s)                                                         
+                                                                                
+     ❌ 2 failed                                                                
+
+=================================== FAILURES ===================================
+________________________ PUT /admin/partner-assignments ________________________
+1. Test Case ID: BafT35
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 403,
+            "message": "You don't have permission to access this resource",
+            "success": false
+        }
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"partnerId": "65f1f77bc0a11e5b86f8d001", "teamMemberIds": []}' https://e2-api.botpenguin.com/admin/partner-assignments
+
+_____________________ PUT /admin/partner-assignments/bulk ______________________
+1. Test Case ID: eyhrro
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 403,
+            "message": "You don't have permission to access this resource",
+            "success": false
+        }
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"partnerIds": ["65f1f77bc0a11e5b86f8d001"], "teamMemberIds": ["65f1f77bc0a11e5b86f8d002"]}' https://e2-api.botpenguin.com/admin/partner-assignments/bulk
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 2 operations returned authentication errors
+
+403 Forbidden (2 operations):
+  - PUT /admin/partner-assignments
+  - PUT /admin/partner-assignments/bulk
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 2/2
+  Tested: 2
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 2
+
+Warnings:
+  ⚠️ Missing authentication: 2 operations returned only 401/403 responses
+
+Test cases:
+  6 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/user-service/admin-partner-assignments.openapi.xml
+
+Seed: 293150991207710085736903005136557832131
+
+======================== 2 failures, 1 warning in 1.53s ========================

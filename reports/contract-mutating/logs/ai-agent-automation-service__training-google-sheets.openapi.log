@@ -1,0 +1,153 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/ai-agent-automation-service/training-google-sheets.openapi.json  
+ (in 0.07s)                                                                     
+
+     Base URL:         https://e2-api.botpenguin.com/ai-agents-automation       
+     Specification:    Open API 3.0.3                                           
+     Operations:       4 selected / 6 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.44s)                                                        
+                                                                                
+     ✅ 3 passed  ❌ 1 failed                                                   
+
+ ❌  Coverage (in 0.90s)                                                        
+                                                                                
+     ❌ 4 failed                                                                
+
+ ❌  Fuzzing (in 3.26s)                                                         
+                                                                                
+     ✅ 3 passed  ❌ 1 failed                                                   
+
+ ❌  Stateful (in 6.60s)                                                        
+
+     Scenarios:    6                                                            
+     API Links:    0 covered / 6 selected / 6 total (6 inferred)                
+
+     ✅ 5 passed  ❌ 1 failed                                                   
+
+=================================== FAILURES ===================================
+_________________ POST /training/google-sheets/sync/{agentId} __________________
+1. Test Case ID: TwMDLy
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 200, 400
+
+[404] Not Found:
+
+    `{"success":false,"message":"Cast to ObjectId failed for value \"<AGENT_ID>\" (type string) at path \"_agent\" for model \"agent-settings\"","meta":""}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/training/google-sheets/sync/%3CAGENT_ID%3E
+
+2. Test Case ID: wOA5fh
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST https://e2-api.botpenguin.com/ai-agents-automation/training/google-sheets/sync/%3CAGENT_ID%3E
+
+____________________ POST /training/google-sheets/{agentId} ____________________
+1. Test Case ID: PaiuAj
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"sheetId": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms", "sheetName": "FAQ Sheet", "_category": "<CATEGORY_ID>"}' https://e2-api.botpenguin.com/ai-agents-automation/training/google-sheets/%3CAGENT_ID%3E
+
+__________ PUT /training/google-sheets/status/{agentId}/{trainingId} ___________
+1. Test Case ID: uTG6rU
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"status": true}' https://e2-api.botpenguin.com/ai-agents-automation/training/google-sheets/status/%3CAGENT_ID%3E/%3CTRAINING_ID%3E
+
+______________ PUT /training/google-sheets/{agentId}/{trainingId} ______________
+1. Test Case ID: KZ2jvV
+
+- Undocumented HTTP status code
+
+    Received: 401
+    Documented: 200, 400
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"sheetName": "Updated Sheet"}' https://e2-api.botpenguin.com/ai-agents-automation/training/google-sheets/%3CAGENT_ID%3E/%3CTRAINING_ID%3E
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 2 operations mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - POST /training/google-sheets/{agentId}
+  - PUT /training/google-sheets/status/{agentId}/{trainingId}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 4/6
+  Tested: 4
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ Undocumented HTTP status code: 5
+
+Warnings:
+  ⚠️ Schema validation mismatch: 2 operations mostly rejected generated data
+
+Test cases:
+  55 generated, 5 found 5 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/ai-agent-automation-service/training-google-sheets.openapi.xml
+
+Seed: 165210396096013102200869265883908717662
+
+======================= 5 failures, 1 warning in 11.43s ========================

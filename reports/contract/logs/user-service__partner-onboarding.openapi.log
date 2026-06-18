@@ -1,0 +1,127 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/partner-onboarding.openapi.json (in 0.07s)          
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       1 selected / 6 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.20s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Coverage (in 1.38s)                                                        
+                                                                                
+     ❌ 1 failed                                                                
+
+ ❌  Fuzzing (in 0.83s)                                                         
+                                                                                
+     ❌ 1 failed                                                                
+
+=================================== FAILURES ===================================
+______________ GET /auth/partner-onboarding/onboarding-does-exist ______________
+1. Test Case ID: W8MHkB
+
+- Response violates schema
+
+    null is not of type "object"
+
+    Schema at /components/schemas/EmptyObject:
+
+        {
+            "type": "object",
+            "additionalProperties": true
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"success":true,"message":"success","data":null,"code":200,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/auth/partner-onboarding/onboarding-does-exist?email=partner%40example.com'
+
+2. Test Case ID: IEi32n
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "\"email\" is not allowed to be empty",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"email\" is not allowed to be empty","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/auth/partner-onboarding/onboarding-does-exist?email='
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/6
+  Tested: 1
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 2
+
+Test cases:
+  11 generated, 2 found 2 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/partner-onboarding.openapi.xml
+
+Seed: 3252312854771477992778372858132837314
+
+============================= 2 failures in 2.55s ==============================

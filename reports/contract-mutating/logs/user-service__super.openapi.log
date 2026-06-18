@@ -1,0 +1,192 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/super.openapi.json (in 0.07s)                       
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       2 selected / 5 total                                     
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 0.28s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Coverage (in 0.39s)                                                        
+                                                                                
+     ❌ 2 failed                                                                
+
+ ❌  Fuzzing (in 0.57s)                                                         
+                                                                                
+     ❌ 2 failed                                                                
+
+=================================== FAILURES ===================================
+_________________________ POST /admin/send-bulk-email __________________________
+1. Test Case ID: voagJY
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401, 500
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"emails": ["user@example.com"], "subject": "Announcement", "type": "marketing"}' https://e2-api.botpenguin.com/admin/send-bulk-email
+
+2. Test Case ID: Xalm4Z
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"emails": ["user@example.com"], "subject": "Announcement", "type": "marketing"}' https://e2-api.botpenguin.com/admin/send-bulk-email
+
+__________________________ PUT /admin/{type}/currency __________________________
+1. Test Case ID: nuES1p
+
+- Undocumented HTTP status code
+
+    Received: 403
+    Documented: 200, 400, 401
+
+[403] Forbidden:
+
+    `{"success":false,"message":"You don't have permission to access this resource","code":403}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"ids": ["65f1f77bc0a11e5b86f8d001"], "currency": "USD"}' https://e2-api.botpenguin.com/admin/customer/currency
+
+2. Test Case ID: xY9b6U
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 401,
+            "message": "Authentication token is either missing or malformed.",
+            "success": false
+        }
+
+[401] Unauthorized:
+
+    `{"success":false,"message":"Authentication token is either missing or malformed.","code":401}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"ids": ["65f1f77bc0a11e5b86f8d001"], "currency": "USD"}' https://e2-api.botpenguin.com/admin/customer/currency
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 2 operations returned authentication errors
+
+403 Forbidden (2 operations):
+  - POST /admin/send-bulk-email
+  - PUT /admin/{type}/currency
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 2/5
+  Tested: 2
+
+Test Phases:
+  ❌ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (not applicable)
+
+Failures:
+  ❌ Response violates schema: 2
+  ❌ Undocumented HTTP status code: 2
+
+Warnings:
+  ⚠️ Missing authentication: 2 operations returned only 401/403 responses
+
+Test cases:
+  6 generated, 4 found 4 unique failures
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract-mutating/user-service/super.openapi.xml
+
+Seed: 146437449640180431993676357022357069478
+
+======================== 4 failures, 1 warning in 1.50s ========================

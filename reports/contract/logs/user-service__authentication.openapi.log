@@ -1,0 +1,279 @@
+Schemathesis v4.21.4
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from /Users/relinns/Projects/botpenguin/QA/API        
+ Testing/specs/user-service/authentication.openapi.json (in 0.10s)              
+
+     Base URL:         https://e2-api.botpenguin.com                            
+     Specification:    Open API 3.0.3                                           
+     Operations:       7 selected / 26 total                                    
+
+
+ ✅  API capabilities:                                                          
+
+     Supports NULL byte in headers:                            ✘                
+     Accepts backslash and control characters in URL paths:    ✓                
+
+ ❌  Examples (in 1.28s)                                                        
+                                                                                
+     ✅ 5 passed  ❌ 2 failed                                                   
+
+ 🚫  Coverage (in 15.45s)                                                       
+                                                                                
+     ✅ 2 passed  ❌ 4 failed  🚫 1 error                                       
+
+ ❌  Fuzzing (in 5.17s)                                                         
+                                                                                
+     ✅ 3 passed  ❌ 4 failed                                                   
+
+ ❌  Stateful (in 10.42s)                                                       
+
+     Scenarios:    12                                                           
+     API Links:    0 covered / 1 selected / 1 total (1 inferred)                
+
+     ✅ 10 passed  ❌ 2 failed                                                  
+
+==================================== ERRORS ====================================
+______________________ GET /auth/agency-meta/landing-page ______________________
+Network Error
+
+Read timed out after 10.0 seconds
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/auth/agency-meta/landing-page?_a=65f1f77bc0a11e5b86f8d001'
+
+Need more help?
+    Join our Discord server: https://discord.gg/R9ASRAmHnA
+=================================== FAILURES ===================================
+_______________________________ GET /auth/agency _______________________________
+1. Test Case ID: ePVuCy
+
+- Response violates schema
+
+    null is not of type "string"
+
+    Schema at /components/schemas/Agency/properties/meta/properties/domains/items:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"success":true,"message":"","data":{"_id":"67fa531bc1a1c39ce06a10cc","isAgencyConfigurationEnabled":{"razorpay":false,"stripe":false,"paddle":false,"invoice":true,"facebook":true,"poweredBy":true,"zoho":true,"whatsapp":true,"google":true,"zapier":true,"gpt":true,"claude":true,"gemini":true,"deepseek":true,"customScripts":true,"msTeams":true,"voxloud":true,"instagram":true,"pabbly":true,"wordpress":true,"shopify":true,"woocommerce":true,"ghl":true,"kylas":true,"botTemplates":true,"signup":true,"make":true," // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/auth/agency
+
+______________________ GET /auth/agency-meta/landing-page ______________________
+1. Test Case ID: 4k9M6T
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Cast to ObjectId failed for value \"\u00c2v\\x1A\ud8fa\uddbd\...
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Cast to ObjectId failed for value \"Âv\\x1A񎦽𗅁\" at path \"_id\" for model \"Agency\"","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/auth/agency-meta/landing-page?_a=%C3%82v%1A%F1%8E%A6%BD%F0%97%85%81&domain='
+
+______________________ GET /auth/check-email/super-admin _______________________
+1. Test Case ID: b8dnji
+
+- Server error
+
+[500] Internal Server Error:
+
+    `{"success":false,"message":"Something went wrong","data":false,"code":500,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/auth/check-email/super-admin?email=admin%40example.com'
+
+___________________________ GET /auth/check-email/v2 ___________________________
+1. Test Case ID: nLp8Ri
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "\"agencyId\" is required",
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"\"agencyId\" is required","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/auth/check-email/v2?email=user%40example.com'
+
+_____________________________ GET /auth/get-token ______________________________
+1. Test Case ID: I1oJBG
+
+- Response violates schema
+
+    "data" is a required property
+
+    Schema at /components/schemas/ApiEnvelope:
+
+        {
+            "required": [
+                "success",
+                "message",
+                "code",
+                "data",
+                "meta"
+            ],
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "message": {
+                    "type": "string",
+                    "example": ""
+                },
+                "code": {
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "code": 400,
+            "message": "Cast to ObjectId failed for value \"TOKEN>\" at path \"_paren...
+            "meta": "",
+            "success": false
+        }
+
+[400] Bad Request:
+
+    `{"success":false,"message":"Cast to ObjectId failed for value \"TOKEN>\" at path \"_parent\" for model \"Credential\"","code":400,"meta":""}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'https://e2-api.botpenguin.com/auth/get-token?token=%5BFiltered%5D'
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned authentication errors
+
+403 Forbidden (1 operation):
+  - GET /auth/heartbeat
+
+💡 Ensure valid authentication credentials are set via --auth or -H
+
+Schema validation mismatch: 2 operations mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - GET /auth/agency
+  - GET /auth/agency-meta/landing-page
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 7/26
+  Tested: 7
+
+Test Phases:
+  ❌ Examples
+  🚫 Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ Server error: 1
+  ❌ Response violates schema: 4
+
+Errors:
+  🚫 Network Error: 1
+
+Warnings:
+  ⚠️ Missing authentication: 1 operation returned only 401/403 responses
+  ⚠️ Schema validation mismatch: 2 operations mostly rejected generated data
+
+Test cases:
+  109 generated, 5 found 5 unique failures, 1 skipped
+
+Reports:
+  - JUNIT: /Users/relinns/Projects/botpenguin/QA/API Testing/reports/contract/user-service/authentication.openapi.xml
+
+Seed: 132486859476280631408536360458605853494
+
+================== 5 failures, 1 error, 2 warnings in 32.47s ===================

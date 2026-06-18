@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites disabled="0" errors="0" failures="1" tests="2" time="4.672820916865021">
+	<testsuite disabled="0" errors="0" failures="1" name="schemathesis" skipped="0" tests="2" time="4.672820916865021" hostname="Relinnss-Mac-mini.local">
+		<testcase name="GET /public/widget/{customerId}/{agentId}" time="1.714491">
+			<failure type="failure" message="1. Test Case ID: dyGO9L&#10;&#10;- Undocumented HTTP status code&#10;&#10;    Received: 404&#10;    Documented: 200, 400&#10;&#10;[404] Not Found:&#10;&#10;    `{&quot;success&quot;:false,&quot;message&quot;:&quot;The resource you are looking was not found&quot;,&quot;code&quot;:404}`&#10;&#10;Reproduce with:&#10;&#10;    curl -X GET -H 'Authorization: [Filtered]' https://e2-api.botpenguin.com/ai-agents-automation/public/widget/%3CCUSTOMER_ID%3E/%3CAGENT_ID%3E"/>
+		</testcase>
+		<testcase name="GET /public/tool/{uuid}" time="2.958330"/>
+	</testsuite>
+</testsuites>
