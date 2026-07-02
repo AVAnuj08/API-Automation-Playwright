@@ -93,7 +93,7 @@ Conventions:
 
 ## 5. Test data policy
 
-- **Never** change the password of or disable the seed user (`Suraj1` / suraj@relinns.com). Its token is read/bootstrap only.
+- **Never** change the password of or disable the shared QA seed account. Its token is read/bootstrap only.
 - All mutating tests run against **dedicated test users** created via signup API, named `qa-auto-<purpose>-<timestamp>@relinns.com`.
 - Tests create their own resources (bots, agents, roles) and clean up after; cleanup failures logged, swept by a teardown job.
 - E2 is shared QA — assertions must not assume exclusive data (count by created markers, not totals).

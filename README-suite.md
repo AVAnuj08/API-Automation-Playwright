@@ -12,7 +12,7 @@
 # 1. Install dependencies (no browser binaries — API-only)
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install
 
-# 2. Ensure .env is present with E2_BASE_URL, QA_TOKEN, QA_AGENCY_ID, and QA_AGENCY_TOKEN (never commit this file)
+# 2. Ensure .env is present with E2_BASE_URL, QA_EMAIL, QA_PASSWORD, QA_AGENCY_ID, and QA_AGENCY_TOKEN (never commit this file)
 
 # 3. Run all tests
 npm test
@@ -37,8 +37,15 @@ Reports are written to:
 
 ```
 src/
-  client.ts       Typed API client wrapper (auth, JSON parsing, assertOk)
-  fixtures.ts     Playwright fixtures: `api` (QA_TOKEN client) and `testUser`
+  auth/
+    auth-helper.ts  Centralized login and token lifecycle management
+  core/
+    client.ts       Typed API client wrapper (auth injection, JSON parsing, assertOk)
+    fixtures.ts     Playwright fixtures: `api` (AuthHelper client) and `testUser`
+  helpers/
+    agent-helpers.ts
+    bot-helpers.ts
+    inbox-helpers.ts
 
 tests/
   functional/     Layer 2 — designed functional test cases (per service)
@@ -48,7 +55,7 @@ tests/
 
 playwright.config.ts  Projects, reporters, timeouts
 tsconfig.json         TypeScript configuration
-.env                  E2_BASE_URL + QA_TOKEN + QA_AGENCY_ID + QA_AGENCY_TOKEN (never committed; CI uses masked vars)
+.env                  E2_BASE_URL + QA_EMAIL + QA_PASSWORD + QA_AGENCY_ID + QA_AGENCY_TOKEN (never committed; CI uses masked vars)
 ```
 
 ---
@@ -57,14 +64,15 @@ tsconfig.json         TypeScript configuration
 
 ### `api` fixture
 
-An authenticated `BotPenguinClient` using `QA_TOKEN` (the Suraj1 / `suraj@relinns.com` seed account).
+An authenticated worker-scoped `BotPenguinClient` using `AuthHelper` with `QA_EMAIL` and `QA_PASSWORD` (the shared QA seed account).
 
 - Safe for all **read-only** calls.
-- **Never** use this fixture to change the password, disable, or delete the Suraj1 account.
+- Logs in lazily once per Playwright worker and refreshes once after an HTTP 401.
+- **Never** use this fixture to change the password, disable, or delete the shared QA seed account.
 - Never use for mutating tests — use `testUser` instead.
 
 ```typescript
-import { test } from '../../src/fixtures';
+import { test } from '../../src/core/fixtures';
 
 test('list roles', async ({ api }) => {
   const envelope = await api.get('/role');
@@ -76,8 +84,8 @@ test('list roles', async ({ api }) => {
 
 Creates a fresh customer `qa-auto-fixture-<timestamp>@relinns.com`, logs in as that user, and tears the user down after the test.
 
-- Uses `POST /customer` (authenticated with **QA_AGENCY_TOKEN**, type=AGENCY) then `POST /auth/login`.
-- The exposed `.api` client is authenticated **as the test user**, not as Suraj1.
+- Uses `POST /customer` (authenticated with **QA_AGENCY_TOKEN**, type=AGENCY) then `AuthHelper` login.
+- The exposed `.api` client is authenticated **as the test user**, not as the shared QA seed account.
 - **Unblocked (2026-06-10):** `QA_AGENCY_TOKEN` is now available. All `testUser` tests pass.
 - `userId` is taken from the login response (`data.userId`), **not** from the POST /customer response `_id`
   (those two IDs differ on E2 — the login `userId` matches `GET /customer` profile `_id`).
@@ -97,10 +105,10 @@ test('my mutating test @destructive', async ({ testUser }) => {
 
 ---
 
-## BotPenguinClient (`src/client.ts`)
+## BotPenguinClient (`src/core/client.ts`)
 
 ```typescript
-const client = new BotPenguinClient(playwrightRequestContext, token, baseURL);
+const client = new BotPenguinClient(playwrightRequestContext, authHelperOrToken, baseURL);
 
 await client.get<T>(path, options?)    // GET with auth
 await client.post<T>(path, options?)   // POST with auth
@@ -194,7 +202,7 @@ The workers setting is 4.  If E2 starts returning 429s, reduce `workers` in `pla
 
 ## Test data policy (summary — see `DECISIONS.md` for full rules)
 
-- **Never** change password / disable `Suraj1` (`suraj@relinns.com`).
+- **Never** change password / disable the shared QA seed account.
 - All mutating tests must use `qa-auto-<purpose>-<timestamp>@relinns.com` users via the `testUser` fixture.
 - Tests must clean up resources they create; cleanup failures are logged (teardown job sweeps stranded data).
 - Never assume exclusive data ownership on E2 (shared env); assert on created markers, not totals.
