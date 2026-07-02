@@ -10,7 +10,8 @@
     "test": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test",
     "test:smoke": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --grep @smoke",
     "test:functional": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=functional",
-    "test:e2e": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=e2e"
+    "test:e2e": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=e2e",
+    "test:service-structure": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=service-structure"
   },
   "keywords": [],
   "author": "",
