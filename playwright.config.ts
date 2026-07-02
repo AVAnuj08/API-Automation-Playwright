@@ -48,5 +48,11 @@ export default defineConfig({
       testDir: 'tests/e2e',
       use: {},
     },
+    {
+      name: 'service-structure',
+      testDir: 'tests',
+      testMatch: ['**/user/**/*.js', '**/user/**/*.spec.ts', '**/inbox/**/*.js'],
+      use: {},
+    },
   ],
 });
