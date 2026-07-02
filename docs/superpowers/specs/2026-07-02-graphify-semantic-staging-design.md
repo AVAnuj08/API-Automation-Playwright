@@ -8,10 +8,10 @@ Add real Graphify semantic extraction for this repository while preserving the c
 
 ## Current State
 
-- `graphify-out/` exists and appears AST-only.
-- `graphify-out/manifest.json` contains empty `semantic_hash` values.
+- `graphify-out/` exists as the current baseline graph output.
+- `graphify-out/manifest.json` currently contains empty `semantic_hash` values across tracked files, which is the working indicator that the baseline is AST-only.
 - The local Graphify runtime is available at `./.venv/bin/graphify`.
-- The repo guidance expects Graphify to remain usable after updates.
+- The repo guidance expects Graphify workflows to remain usable after updates.
 
 ## Decision
 

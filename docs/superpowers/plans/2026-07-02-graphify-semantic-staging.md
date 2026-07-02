@@ -65,12 +65,9 @@ Expected: `ok`
 Run: `test -f graphify-semantic-out/graphify-out/graph.json && echo ok`
 Expected: `ok`
 
-- [ ] **Step 5: Commit the staged semantic output if generation succeeds and is intended to be tracked**
+- [ ] **Step 5: Leave the staged output ready for verification**
 
-```bash
-git add graphify-semantic-out
-git commit -m "feat: stage graphify semantic extraction"
-```
+Expected: `graphify-semantic-out/` is present and ready to inspect before deciding whether to track it
 
 ### Task 3: Verify semantic enrichment and baseline preservation
 
@@ -100,11 +97,11 @@ Expected: `False`
 Run: `python3 -c "import json; a=json.load(open('graphify-out/manifest.json')); b=json.load(open('graphify-semantic-out/graphify-out/manifest.json')); print(len(a), len(b))"`
 Expected: prints two counts showing the staged run produced a comparable manifest size
 
-- [ ] **Step 5: Commit the verified semantic staging work**
+- [ ] **Step 5: Commit the staged semantic output once verification passes and tracking is desired**
 
 ```bash
 git add graphify-semantic-out
-git commit -m "chore: verify graphify semantic staging"
+git commit -m "feat: stage graphify semantic extraction"
 ```
 
 ### Task 4: Add a minimal rerun note if the staged command path is stable
@@ -112,7 +109,7 @@ git commit -m "chore: verify graphify semantic staging"
 **Files:**
 - Modify: `README-suite.md`
 
-- [ ] **Step 1: Write the failing documentation check by locating the Graphify section**
+- [ ] **Step 1: Locate any existing Graphify section**
 
 Run: `rg -n "graphify|Graphify" README-suite.md`
 Expected: either an existing section to extend or no matches, which means a short new section is needed
