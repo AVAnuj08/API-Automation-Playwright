@@ -9,7 +9,7 @@
     "outDir": "dist",
     "rootDir": ".",
     "resolveJsonModule": true,
-    "baseUrl": "."
+    "baseUrl": "https://e2-api.botpenguin.com"
   },
   "include": ["src/**/*", "tests/**/*", "playwright.config.ts"],
   "exclude": ["node_modules", "dist"]
