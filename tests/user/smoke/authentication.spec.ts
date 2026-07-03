@@ -17,7 +17,7 @@ interface LoginEnvelope {
 
 const DEFAULT_E2_AGENCY_ID = '614c81464774d71b1fad621f';
 const E2_AGENCY_ID = process.env.E2_AGENCY_ID;
-const baseURL = process.env.E2_BASE_URL;
+const baseURL = process.env.E2_BASE_URL ?? 'https://e2-api.botpenguin.com';
 const agencyId = resolveAgencyId();
 const qaEmail = process.env.QA_EMAIL;
 const qaPassword = process.env.QA_PASSWORD;
@@ -52,6 +52,14 @@ function expectSuccessfulEnvelope(envelope: { success?: boolean; code?: number; 
   expect(envelope.code ?? 200).toBeGreaterThanOrEqual(200);
   expect(envelope.code ?? 200).toBeLessThan(300);
   expect(envelope.data).toBeTruthy();
+}
+
+function expectNoSensitiveFields(value: unknown): void {
+  const text = JSON.stringify(value);
+  expect(text).not.toContain('password');
+  expect(text).not.toContain('passwordHash');
+  expect(text).not.toContain('access_token');
+  expect(text).not.toContain('refresh_token');
 }
 
 async function postLogin(path: string): Promise<{ response: APIResponse; envelope: LoginEnvelope }> {
@@ -91,6 +99,28 @@ async function postAgencyLogin(): Promise<{ response: APIResponse; envelope: Log
         password: process.env.QA_AGENCY_PASSWORD,
         _agency: agencyId,
         remember: false,
+      },
+    });
+    const envelope = await parseJson<LoginEnvelope>(response);
+
+    return { response, envelope };
+  } finally {
+    await ctx.dispose();
+  }
+}
+
+async function postSuperAdminLogin(): Promise<{ response: APIResponse; envelope: LoginEnvelope }> {
+  const superAdminUsername = process.env.QA_SUPER_ADMIN_EMAIL ?? process.env.QA_SUPER_ADMIN_USERNAME;
+
+  skipWhenMissing(superAdminUsername, 'QA_SUPER_ADMIN_EMAIL or QA_SUPER_ADMIN_USERNAME');
+  skipWhenMissing(process.env.QA_SUPER_ADMIN_PASSWORD, 'QA_SUPER_ADMIN_PASSWORD');
+
+  const ctx = await newRawContext();
+  try {
+    const response = await ctx.post('/auth/login/super-admin', {
+      data: {
+        username: superAdminUsername,
+        password: process.env.QA_SUPER_ADMIN_PASSWORD,
       },
     });
     const envelope = await parseJson<LoginEnvelope>(response);
@@ -249,15 +279,41 @@ test.describe('User Service - Authentication smoke tests', () => {
   });
 
   test('BP-TC-18140: POST /auth/login/super-admin smoke coverage @smoke @functional', async () => {
-    test.skip(true, 'Requires super-admin credentials and should not use the shared customer account.');
+    const { response, envelope } = await postSuperAdminLogin();
+
+    expectNoServerError(response);
+    expect(envelope.success).toBe(true);
+    expect(envelope.code ?? 200).toBeGreaterThanOrEqual(200);
+    expect(envelope.code ?? 200).toBeLessThan(300);
+    expect(envelope.message ?? '').toContain('OTP');
   });
 
   test('BP-TC-18208: POST /auth/login/via-agency smoke coverage @smoke @functional', async () => {
     test.skip(true, 'Requires a valid agency-access login fixture.');
   });
 
-  test('BP-TC-18276: POST /auth/reset-password smoke coverage @smoke @functional', async () => {
-    test.skip(true, 'Triggers password-reset email flow; enable only with an isolated email fixture.');
+  test('BP-TC-18276: POST /auth/reset-password requests a reset for a disposable user @smoke @functional @destructive', async ({ testUser }, testInfo) => {
+    skipWhenMissing(agencyId, 'QA_AGENCY_ID');
+
+    const res = await testUser.api.post('/auth/reset-password', {
+      data: {
+        email: testUser.email,
+        _agency: agencyId,
+        platform: 'web',
+      },
+    });
+
+    expect(res.success).toBe(true);
+    expect(res.code).toBeGreaterThanOrEqual(200);
+    expect(res.code).toBeLessThan(300);
+    expectNoSensitiveFields(res);
+
+    if (res.code !== 201) {
+      testInfo.annotations.push({
+        type: 'spec-drift',
+        description: `Manual case expects 201 Created, but observed E2 behavior returned code ${res.code}.`,
+      });
+    }
   });
 
   test('BP-TC-18344: POST /auth/send-change-email-otp/{_id}/{type} smoke coverage @smoke @functional', async () => {
@@ -266,10 +322,6 @@ test.describe('User Service - Authentication smoke tests', () => {
 
   test('BP-TC-18378: POST /auth/send-email-verification-code/{_id} smoke coverage @smoke @functional', async () => {
     test.skip(true, 'Triggers signup verification email; enable only with isolated disposable mailbox support.');
-  });
-
-  test('BP-TC-18446: POST /auth/social-login smoke coverage @smoke @functional', async () => {
-    test.skip(true, 'Requires a valid third-party social login token fixture.');
   });
 
   test('BP-TC-18480: POST /auth/verify-otp/super-admin smoke coverage @smoke @functional', async () => {
