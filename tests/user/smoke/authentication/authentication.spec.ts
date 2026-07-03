@@ -144,9 +144,10 @@ test.describe('User Service - Authentication smoke tests', () => {
     });
 
     expectSuccessfulEnvelope(res);
+    api.debugResponse('GET /auth/agency', res);
   });
 
-  test('BP-TC-17794: GET /auth/agency-meta/landing-page returns landing page meta @smoke @functional', async () => {
+  test('BP-TC-17794: GET /auth/agency-meta/landing-page returns landing page meta @smoke @functional', async ({ api }) => {
     skipWhenMissing(agencyDomain, 'QA_AGENCY_DOMAIN');
 
     const ctx = await newRawContext();
@@ -159,6 +160,7 @@ test.describe('User Service - Authentication smoke tests', () => {
 
       expectNoServerError(response);
       expectSuccessfulEnvelope(envelope);
+      api.debugResponse('GET /auth/agency-meta/landing-page', envelope);
     } finally {
       await ctx.dispose();
     }
@@ -172,6 +174,7 @@ test.describe('User Service - Authentication smoke tests', () => {
     });
 
     expectSuccessfulEnvelope(res);
+    api.debugResponse('GET /auth/check-email', res);
   });
 
   test('BP-TC-17966: GET /auth/check-email/super-admin accepts configured super-admin email @smoke @functional', async ({ api }) => {
@@ -183,6 +186,7 @@ test.describe('User Service - Authentication smoke tests', () => {
     });
 
     expectSuccessfulEnvelope(res);
+    api.debugResponse('GET /auth/check-email/super-admin', res);
   });
 
   test('BP-TC-18001: GET /auth/check-email/v2 checks email within agency @smoke @functional', async ({ api }) => {
@@ -197,9 +201,10 @@ test.describe('User Service - Authentication smoke tests', () => {
     });
 
     expectSuccessfulEnvelope(res);
+    api.debugResponse('GET /auth/check-email/v2', res);
   });
 
-  test('BP-TC-18071: GET /auth/heartbeat returns success for a valid token @smoke @functional', async ({ testUser }, testInfo) => {
+  test('BP-TC-18071: GET /auth/heartbeat returns success for a valid token @smoke @functional', async ({ testUser, api }, testInfo) => {
     test.fail(true, 'E2 currently returns plain-text 403 Forbidden for customer token heartbeat.');
     testInfo.annotations.push({
       type: 'spec-drift',
@@ -212,6 +217,11 @@ test.describe('User Service - Authentication smoke tests', () => {
         params: { token: testUser.token },
         headers: { Authorization: `Bearer ${testUser.token}` },
       });
+      const body = await response.text();
+      api.debugResponse('GET /auth/heartbeat', {
+        status: response.status(),
+        body,
+      });
 
       expect(response.status()).toBe(200);
     } finally {
@@ -219,21 +229,23 @@ test.describe('User Service - Authentication smoke tests', () => {
     }
   });
 
-  test('BP-TC-18106: POST /auth/login returns a customer access token @smoke @functional', async () => {
+  test('BP-TC-18106: POST /auth/login returns a customer access token @smoke @functional', async ({ api }) => {
     const { response, envelope } = await postLogin('/auth/login');
 
     expectNoServerError(response);
     expect(envelope.success).toBe(true);
     expect(getToken(envelope)).toBeTruthy();
     expect(envelope.data?.userId).toBeTruthy();
+    api.debugResponse('POST /auth/login', envelope);
   });
 
-  test('BP-TC-18174: POST /auth/login/v2 returns a customer access token @smoke @functional', async () => {
+  test('BP-TC-18174: POST /auth/login/v2 returns a customer access token @smoke @functional', async ({ api }) => {
     const { response, envelope } = await postLogin('/auth/login/v2');
 
     expectNoServerError(response);
     expect(envelope.success).toBe(true);
     expect(getToken(envelope)).toBeTruthy();
+    api.debugResponse('POST /auth/login/v2', envelope);
   });
 
   test('BP-TC-18243: DELETE /auth/logout logs out a disposable user @smoke @functional @destructive', async ({ testUser }) => {
@@ -242,15 +254,17 @@ test.describe('User Service - Authentication smoke tests', () => {
     expect(res.success).toBe(true);
     expect(res.code).toBeGreaterThanOrEqual(200);
     expect(res.code).toBeLessThan(300);
+    testUser.api.debugResponse('DELETE /auth/logout', res);
   });
 
-  test('BP-TC-17760: POST /auth/agency-login returns agency access token @smoke @functional', async ({ }, testInfo) => {
+  test('BP-TC-17760: POST /auth/agency-login returns agency access token @smoke @functional', async ({ api }, testInfo) => {
     const { response, envelope } = await postAgencyLogin();
 
     expectNoServerError(response);
     expect(envelope.success).toBe(true);
     expect(envelope.data).toBeTruthy();
     expect(getToken(envelope)).toBeTruthy();
+    api.debugResponse('POST /auth/agency-login', envelope);
 
     if (!envelope.data?.userId) {
       testInfo.annotations.push({
@@ -276,9 +290,10 @@ test.describe('User Service - Authentication smoke tests', () => {
     });
 
     expectSuccessfulEnvelope(res);
+    api.debugResponse('GET /auth/get-token', res);
   });
 
-  test('BP-TC-18140: POST /auth/login/super-admin smoke coverage @smoke @functional', async () => {
+  test('BP-TC-18140: POST /auth/login/super-admin smoke coverage @smoke @functional', async ({ api }) => {
     const { response, envelope } = await postSuperAdminLogin();
 
     expectNoServerError(response);
@@ -286,6 +301,7 @@ test.describe('User Service - Authentication smoke tests', () => {
     expect(envelope.code ?? 200).toBeGreaterThanOrEqual(200);
     expect(envelope.code ?? 200).toBeLessThan(300);
     expect(envelope.message ?? '').toContain('OTP');
+    api.debugResponse('POST /auth/login/super-admin', envelope);
   });
 
   test('BP-TC-18208: POST /auth/login/via-agency smoke coverage @smoke @functional', async () => {
@@ -307,6 +323,7 @@ test.describe('User Service - Authentication smoke tests', () => {
     expect(res.code).toBeGreaterThanOrEqual(200);
     expect(res.code).toBeLessThan(300);
     expectNoSensitiveFields(res);
+    testUser.api.debugResponse('POST /auth/reset-password', res);
 
     if (res.code !== 201) {
       testInfo.annotations.push({

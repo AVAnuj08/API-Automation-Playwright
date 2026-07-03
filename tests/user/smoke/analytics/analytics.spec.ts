@@ -63,14 +63,16 @@ test.describe('User Service - Analytics smoke tests', () => {
         to: isoDate(0),
       },
     });
-
+    api.debugResponse('GET /analytics/count', res);
     expectSuccessfulEnvelope(res);
     expectNoSensitiveFields(res);
   });
 
   test('BP-TC-17516: GET /old-analytics/customers-count returns customer counters @smoke @functional', async ({}, testInfo) => {
     const res = await withAgencyApi(async (agencyApi) => {
-      return await agencyApi.get('/old-analytics/customers-count');
+      const response = await agencyApi.get('/old-analytics/customers-count');
+      agencyApi.debugResponse('GET /old-analytics/customers-count', response);
+      return response;
     });
 
     expectSuccessfulEnvelope(res);
@@ -92,6 +94,7 @@ test.describe('User Service - Analytics smoke tests', () => {
     });
 
     const res = await api.get('/analytics/agency');
+    api.debugResponse('GET /analytics/agency', res);
 
     expectSuccessfulEnvelope(res);
     expectNoSensitiveFields(res);
@@ -107,6 +110,7 @@ test.describe('User Service - Analytics smoke tests', () => {
     const res = await api.get('/analytics/customer-by-agency', {
       params: { _parent: agencyId },
     });
+    api.debugResponse('GET /analytics/customer-by-agency', res);
 
     expectSuccessfulEnvelope(res);
     expectNoSensitiveFields(res);
@@ -125,6 +129,7 @@ test.describe('User Service - Analytics smoke tests', () => {
         limit: 10,
       },
     });
+    api.debugResponse('GET /analytics/customers', res);
 
     expectSuccessfulEnvelope(res);
     expectNoSensitiveFields(res);
@@ -138,6 +143,7 @@ test.describe('User Service - Analytics smoke tests', () => {
     });
 
     const res = await api.get('/analytics/customers-count');
+    api.debugResponse('GET /analytics/customers-count', res);
 
     expectSuccessfulEnvelope(res);
     expectNoSensitiveFields(res);

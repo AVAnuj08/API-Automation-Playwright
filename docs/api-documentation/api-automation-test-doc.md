@@ -7,6 +7,7 @@
 
 | Test Case ID | Test Case Description/Title | Tag | API Endpoint |
 | --- | --- | --- | --- |
+| BP-TC-17446 | GET /agency-public/details/{_id} returns agency public details | @smoke @functional | /agency-public/details/{_id} |
 | BP-TC-17481 | GET /analytics/count returns agency signup counts | @smoke @functional | /analytics/count |
 | BP-TC-17516 | GET /old-analytics/customers-count returns customer counters | @smoke @functional | /old-analytics/customers-count |
 | BP-TC-17551 | GET /analytics/agency lists active agencies | @smoke @functional | /analytics/agency |

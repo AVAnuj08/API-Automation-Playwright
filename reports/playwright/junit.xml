@@ -1,80 +1,608 @@
-<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="1.042004">
-<testsuite name="tests/user/smoke/analytics/analytics.spec.ts" timestamp="2026-07-03T06:28:08.744Z" hostname="service-structure" tests="6" failures="0" skipped="0" time="0.651" errors="0">
-<testcase name="User Service - Analytics smoke tests › BP-TC-17481: GET /analytics/count returns agency signup counts @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.169">
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="0.618502">
+<testsuite name="tests/user/smoke/agency-public/agency-public.spec.ts" timestamp="2026-07-03T11:51:13.841Z" hostname="service-structure" tests="1" failures="0" skipped="0" time="0.266" errors="0">
+<testcase name="User Service - Agency Public smoke tests › BP-TC-17446: GET /agency-public/details/{_id} returns agency public details @smoke @functional" classname="tests/user/smoke/agency-public/agency-public.spec.ts" time="0.266">
 <properties>
-<property name="fail" value="E2 currently returns HTTP 404 for GET /analytics/count.">
+<property name="fail" value="E2 public agency-details response currently exposes confidential fields in a public payload.">
 </property>
-<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior on July 3, 2026 is HTTP 404 for GET /analytics/count.">
+<property name="security-finding" value="Observed on July 3, 2026: GET /agency-public/details/{_id} returned public agency data including secret-bearing fields such as secretKey, clientSecret, appSecret, and API keys.">
 </property>
 </properties>
 <system-out>
 <![CDATA[[AUTH] POST /auth/login -> 200
-[API] GET /analytics/count → 404
+[API] GET /agency-public/details/614c81464774d71b1fad621f → 200
+[API DEBUG] GET /agency-public/details/{_id}
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "614c81464774d71b1fad621f",
+    "name": "Root Agency",
+    "contact": {
+      "phone": {
+        "number": "9876543210"
+      },
+      "_id": "614c81464774d71b1fad6220",
+      "email": "rootagency@relinns.com"
+    },
+    "shares": 2,
+    "verified": true,
+    "status": "ACTIVE",
+    "meta": {
+      "aiVoice": {
+        "shouldBuyAddon": false,
+        "shouldIntegrate": true
+      },
+      "ai": {
+        "limit": 100,
+        "shouldBuyAddon": true,
+        "shouldIntegrateAi": true,
+        "allowImageScraping": true
+      },
+      "domains": [
+        "https://e1-app.botpenguin.com",
+        "localhost:4200",
+        "suraj-ui.api-dev-v2.botpenguin.us"
+      ],
+      "logo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175467518_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+      "rectangularLogo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175299841_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+      "loginBackgroundImage": "234567890",
+      "brand": "BotPenguin",
+      "websiteUrl": "https://botpenguin.com/",
+      "isDNSAlertSent": false,
+      "domain": {
+        "dashboard": "https://e2-app.botpenguin.com",
+        "api": "",
+        "cdn": "",
+        "landingPage": "e2-page.botpenguin.com",
+        "landingPageAI": "",
+        "messenger": ""
+      },
+      "apiLogsRetentionDays": 7,
+      "defaultLanguage": "",
+      "_id": "67fa1bfc8942d818d49bbed1",
+      "poweredBy": "drrr ddfk",
+      "zoho": [
+        {
+          "isDefault": true,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbed2",
+          "configName": "Default",
+          "clientId": "1000.JSJAGKT9SZ78EBIEOMNZTRI3SDASRQ",
+          "clientSecret": "fe66e3235e637f6612fe6dcccddd6cec9912020b4e",
+          "crmExtensionUrl": ""
+        }
+      ],
+      "facebook": [
+        {
+          "isDefault": true,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbed3",
+          "configName": "Default",
+          "appId": "300059358536420",
+          "appSecret": "c2e10261224e3552de49ec924cadbec5"
+        }
+      ],
+      "whatsapp": [
+        {
+          "status": "ACTIVE",
+          "isDefault": true,
+          "isMultiPartnerSolution": false,
+          "partnerProviderType": "CLOUD",
+          "_id": "67fa1bfc8942d818d49bbed4",
+          "configName": "Default",
+          "appCatalogConfigId": "467512762755342",
+          "appId": "1046340336782938",
+          "appSecret": "b354c01c388df5e87602adf6cfafc2a6",
+          "appConfigId": "866438688307325",
+          "systemUserToken": "EAAO3pBgWjloBO7tCnWKYSskdBzx4HkfZA1X8eO970xuEBOoZAH6RErZBkjFWwtcZAHaQIeq6egsAAG6lU8Evo4NtSl4JAPEokiYG5R8gsQ9DAZCUwZAe0LRQS9Rsv2L7RMGV9YdAxu6eDRRudWvqq3IIygriMRMAA5IbaCVcyxGuKgVTRRwJrvGPZCmb9VSqZCOP",
+          "solutionId": ""
+        }
+      ],
+      "google": [
+        {
+          "isDefault": true,
+          "status": "ACTIVE",
+          "connectionType": "DEFAULT",
+          "_id": "67fa1bfc8942d818d49bbed5",
+          "configName": "",
+          "clientId": "881680984280-df050qcinvi83o4q3vmdiqjs0tikg62i.apps.googleusercontent.com",
+          "clientSecret": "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"
+        }
+      ],
+      "dropbox": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbed6",
+          "configName": "",
+          "clientId": "",
+          "clientSecret": ""
+        }
+      ],
+      "googleRecaptcha": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbed7",
+          "configName": "",
+          "clientKey": "",
+          "secretKey": ""
+        }
+      ],
+      "zapier": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbed8",
+          "configName": "",
+          "url": ""
+        }
+      ],
+      "gptKey": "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",
+      "claudeKey": "sk-ant-api03-n8QdB4YxM_ryR_x2xd5rR0Eqn0evrcpLLfq1W0TOmmkApxJXEFUd_4ymD1-lvbD4oVAdxolV_XjTl5Fa-JCiZWw-VzVDEwAA",
+      "geminiKey": "",
+      "deepseekKey": "",
+      "instagram": [
+        {
+          "isDefault": true,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbed9",
+          "configName": "Default",
+          "appId": "1346973433139321",
+          "appSecret": "05e6bfcf07970572224f49c97d71fa50",
+          "appConfigId": "1452948842032804"
+        }
+      ],
+      "ghl": {
+        "clientId": "",
+        "clientSecret": "",
+        "redirectUrl": ""
+      },
+      "kylas": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbeda",
+          "configName": "",
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUrl": ""
+        }
+      ],
+      "shopify": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbedb",
+          "configName": "",
+          "appHandler": "",
+          "redirectUrl": "",
+          "clientId": "",
+          "clientSecret": ""
+        }
+      ],
+      "notion": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbedc",
+          "configName": "",
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUrl": ""
+        }
+      ],
+      "hubspot": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbedd",
+          "configName": "",
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUrl": ""
+        }
+      ],
+      "fbLogin": [
+        {
+          "isDefault": true,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbede",
+          "configName": "Defalut",
+          "appId": "1315943489386916",
+          "appSecret": "a0a123183f3b7013a993ed36b2c80ae3"
+        }
+      ],
+      "googleLogin": [
+        {
+          "isDefault": true,
+          "status": "ACTIVE",
+          "connectionType": "DEFAULT",
+          "_id": "67fa1bfc8942d818d49bbedf",
+          "configName": "dd",
+          "clientId": "593742482865-t7ln3krn11dms37tif7fqfc5tktb9969.apps.googleusercontent.com",
+          "clientSecret": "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"
+        }
+      ],
+      "wordpress": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbee0",
+          "configName": "",
+          "redirectUrl": ""
+        }
+      ],
+      "pabbly": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbee1",
+          "configName": "",
+          "redirectUrl": ""
+        }
+      ],
+      "woocommerce": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbee2",
+          "configName": "",
+          "downloadUrl": ""
+        }
+      ],
+      "make": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbee3",
+          "configName": "",
+          "redirectUrl": ""
+        }
+      ],
+      "bitrix": [
+        {
+          "isDefault": false,
+          "status": "ACTIVE",
+          "_id": "67fa1bfc8942d818d49bbee4",
+          "configName": "",
+          "clientId": "",
+          "clientSecret": "",
+          "appURL": ""
+        }
+      ],
+      "elevenlabs": [
+        {
+          "isDefault": false,
+          "status": "INACTIVE",
+          "_id": "68a2e3d9887c29e302c8dc87",
+          "configName": "V3 updated..",
+          "apiKey": "ddd"
+        },
+        {
+          "isDefault": true,
+          "status": "ACTIVE",
+          "_id": "68a2f4805a0d1f570fa2746f",
+          "configName": "Test 2",
+          "apiKey": "sdf"
+        }
+      ],
+      "voxloud": [
+        {
+          "isDefault": true,
+          "status": "ACTIVE",
+          "_id": "68a55d5046d53355b64f096e",
+          "accessToken": "eyJraWQiOiJiMmQxZTYxYy0xNGMzLTRjOTYtYWMzYS0xYjJjM2ZiNWZmZWIiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FwaS52b3ZlcmMuY29tIiwiYXVkIjoiVVNFUjo6aHR0cHM6Ly9ib3RwZW5ndWluLmNvbSIsInN1YiI6InZveGxvdWQtY2hhdCIsInNjb3BlIjoic21zX3NlbmQsc21zX3NlbmRlcnNfcmVhZCIsInJvbGVzIjpbImNoYXQtdXNlcnMiXSwiaWF0IjoxNzUxNjQ5MjU2fQ.kI1vcBLCaGGL4l5QxslAamLlLx7NTgenS-cUZiwKopHx3AJ5D874qh0_mm-nGTcc5B58GV5F8sy3mp_THgrk-phPriyhEeRh4Fa_TUf8BZA81wYHf_RBSWG4Cj4raixHFUw3YVVwrMGquDiWKRAIqK9oNhNeW_n2PfWOt4PDvb1LQ8xQe4nYOb5pOfcWkJKMNIdGwf1t09crkmzwP1jp0o9rnYrk2cPulG6OI0b9jcGIFcfkLF9Ela-q39xbaiviIVSnSTjJkdQLrstEV8fa6iGBhmMo0q9cer8aDA577M2LEr-oXyY1XgPPHgjBuquXU77y8Gq8PERtHS7pgob1UA",
+          "configName": "Config 1"
+        }
+      ],
+      "hume": [],
+      "deepgram": [],
+      "livekit": [],
+      "romulus": [],
+      "appleLogin": [],
+      "zid": [],
+      "googleTranslation": [],
+      "salla": [],
+      "fakturownia": []
+    },
+    "description": "Root relinns",
+    "type": "AGENCY",
+    "limit": 100,
+    "createdAt": "2021-09-23T13:29:42.377Z",
+    "updatedAt": "2026-07-02T23:41:15.597Z",
+    "__v": 0,
+    "messagesConsumed": 132908,
+    "plan": {
+      "subscriptionDaysFrequency": 360,
+      "currency": "INR",
+      "_id": "6410ce88b9582515040fa9e4",
+      "amount": 123212321
+    },
+    "permanentToken": {
+      "key": "Xq8b3flF9LY1RuQILsO7I3xUSqCqoZAkemiVOf5ewwlbNjw37jmJz8t9TT5qmHodKPyqmhX8Vhoh1JQ6E6rM3EKBV6tMNvdDkxDuMFLK28H18rBdkx8E2TlBsdaSey6yzH31aeJIQ3LodabMjuXlZrGvP36DRO4ImSOLd6eFIN9GefKrQajljYptSq5vBMaULXHOwminzYhWvAkR1sFUhzHcPvEckWCEPQxLM_614c81464774d71b1fad621f_a",
+      "active": false
+    },
+    "_role": "5fa913ad9f70684af004db12",
+    "isConfigurationEnable": {
+      "razorpay": true,
+      "stripe": true,
+      "invoice": true,
+      "zoho": true
+    },
+    "mfa": {
+      "isEnabled": true,
+      "secretKey": "BBG7FFM5TYNRA5ZFSSTBPM5BSQ",
+      "otpAuthUrl": "otpauth://totp/rootagency@relinns.com?secret=BBG7FFM5TYNRA5ZFSSTBPM5BSQ&issuer=Botpenguin",
+      "otp_verified": true,
+      "recoveryKeys": [
+        {
+          "token": 496801,
+          "isUsed": false
+        },
+        {
+          "token": 240232,
+          "isUsed": false
+        },
+        {
+          "token": 637393,
+          "isUsed": false
+        },
+        {
+          "token": 315381,
+          "isUsed": false
+        },
+        {
+          "token": 954199,
+          "isUsed": false
+        },
+        {
+          "token": 967543,
+          "isUsed": false
+        }
+      ]
+    },
+    "agencyOwner": {
+      "name": "21324354",
+      "contact": {
+        "phone": {
+          "number": "23456789"
+        },
+        "_id": "653cc6bbb69efeb1660c23af",
+        "email": "root@relinns.com"
+      }
+    },
+    "apiRetention": 4,
+    "brand": "BotPenguin",
+    "domains": [
+      "https://dev.botpenguin.us",
+      "http://localhost:4200",
+      "localhost:4120",
+      "suraj-ui.api-dev-v2.botpenguin.us"
+    ],
+    "emperorPlanName": "",
+    "logo": "https://cdn.botpenguin.com/assets/logos/botpenguin-logo.png",
+    "websiteUrl": "https://www.botpenguin.com",
+    "isNewSubscriptionEnable": true,
+    "subscriptionType": "v1",
+    "picture": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1748082650243_Screenshot_2025-03-01_at_11.33.21_PM.png",
+    "isAgencyConfigurationEnabled": {
+      "razorpay": true,
+      "stripe": true,
+      "paddle": false,
+      "invoice": true,
+      "facebook": true,
+      "poweredBy": true,
+      "zoho": true,
+      "whatsapp": true,
+      "google": true,
+      "zapier": true,
+      "gpt": true,
+      "claude": true,
+      "gemini": true,
+      "deepseek": true,
+      "customScripts": true,
+      "msTeams": true,
+      "voxloud": true,
+      "instagram": true,
+      "pabbly": true,
+      "wordpress": true,
+      "shopify": true,
+      "woocommerce": true,
+      "ghl": true,
+      "kylas": true,
+      "botTemplates": true,
+      "signup": true,
+      "make": true,
+      "departments": true,
+      "notion": true,
+      "hubspot": true,
+      "googleLogin": true,
+      "fbLogin": true,
+      "bypassTeamSizeLimit": true,
+      "dropbox": true,
+      "paymob": true,
+      "reseller": true,
+      "moyasar": false,
+      "planVisibility": true,
+      "whatsappOnlyPlan": true
+    },
+    "showDemoBanner": true,
+    "aiModel": "gemini",
+    "premiumFeatureVisibility": "SHOW_LOCKS",
+    "showHelpCenter": true,
+    "insightVisibility": "VISIBLE",
+    "shouldTriggerSubscriptionEmail": "TRIGGER",
+    "_firebaseConfiguration": "686f8bf32edbe544b426ab30",
+    "availableSMSBotProviders": [
+      "twilio"
+    ],
+    "currency": "INR",
+    "role": "5fa913ad9f70684af004db12",
+    "permission": "AGENCY",
+    "permissions": [
+      "authenticate",
+      "authenticate.read",
+      "authenticate.write",
+      "authenticate.remove",
+      "agencie",
+      "agencie.read",
+      "agencie.write",
+      "agencie.remove",
+      "customer",
+      "customer.read",
+      "customer.write",
+      "customer.remove",
+      "plan",
+      "plan.read",
+      "plan.write",
+      "plan.remove",
+      "notification",
+      "notification.read",
+      "notification.write",
+      "notification.remove",
+      "access-control",
+      "access-control.read",
+      "access-control.write",
+      "access-control.remove",
+      "access-token",
+      "access-token.read",
+      "access-token.write",
+      "access-token.remove",
+      "upcoming-renewal",
+      "upcoming-renewal.read",
+      "upcoming-renewal.write",
+      "upcoming-renewal.remove",
+      "subscription-activity",
+      "subscription-activity.read",
+      "subscription-activity.write",
+      "subscription-activity.remove",
+      "downgrade-requests",
+      "downgrade-requests.read",
+      "downgrade-requests.write",
+      "downgrade-requests.remove",
+      "agency-customer",
+      "agency-customer.read",
+      "agency-customer.write",
+      "agency-customer.remove",
+      "analytics",
+      "analytics.read",
+      "analytics.write",
+      "analytics.remove",
+      "agency-plans",
+      "agency-plans.read",
+      "agency-plans.write",
+      "agency-plans.remove",
+      "agency-charges",
+      "agency-charges.read",
+      "agency-charges.write",
+      "agency-charges.remove",
+      "email-integration",
+      "email-integration.read",
+      "email-integration.write",
+      "email-integration.remove",
+      "agency-configuration",
+      "agency-configuration.read",
+      "agency-configuration.write",
+      "agency-configuration.remove",
+      "add-on",
+      "add-on.read",
+      "add-on.write",
+      "add-on.remove",
+      "subscription",
+      "subscription.read",
+      "subscription.write",
+      "subscription.remove",
+      "stripe-integration",
+      "stripe-integration.read",
+      "stripe-integration.write",
+      "stripe-integration.remove",
+      "razorpay-integration",
+      "razorpay-integration.read",
+      "razorpay-integration.write",
+      "razorpay-integration.remove",
+      "invoice-integration",
+      "invoice-integration.read",
+      "invoice-integration.write",
+      "invoice-integration.remove",
+      "feedback",
+      "feedback.read",
+      "feedback.write",
+      "feedback.remove",
+      "transactions",
+      "transactions.read",
+      "transactions.write",
+      "transactions.remove",
+      "charges",
+      "charges.read",
+      "charges.write",
+      "charges.remove",
+      "pre-built-templates",
+      "pre-built-templates.read",
+      "pre-built-templates.write",
+      "pre-built-templates.remove",
+      "partner-subscription",
+      "partner-subscription.read",
+      "partner-subscription.write",
+      "partner-subscription.remove",
+      "bot.read",
+      "custom-script-integration",
+      "custom-script-integration.read",
+      "custom-script-integration.write",
+      "custom-script-integration.remove",
+      "system-ai-assistance",
+      "system-ai-assistance.read",
+      "system-ai-assistance.write",
+      "system-ai-assistance.remove",
+      "agency-reseller",
+      "agency-reseller.read",
+      "agency-reseller.write",
+      "agency-reseller.remove",
+      "agency-reseller-plans",
+      "agency-reseller-plans.read",
+      "agency-reseller-plans.write",
+      "agency-reseller-plans.remove",
+      "custom-tabs",
+      "custom-tabs.read",
+      "custom-tabs.write",
+      "custom-tabs.remove",
+      "help-center",
+      "help-center.read",
+      "help-center.write",
+      "help-center.remove",
+      "firebase-configuration-agency.read",
+      "help-center",
+      "help-center.read",
+      "help-center.write",
+      "help-center.remove",
+      "dns",
+      "dns.read",
+      "dns.write",
+      "dns.remove",
+      "webhook-events",
+      "webhook-events.read",
+      "webhook-events.write",
+      "webhook-events.remove",
+      "agency-access-blocks",
+      "agency-access-blocks.read",
+      "agency-access-blocks.write",
+      "agency-access-blocks.remove",
+      "service-regions",
+      "service-regions.read",
+      "service-regions.write",
+      "service-regions.remove",
+      "knowledge-base",
+      "knowledge-base.read",
+      "knowledge-base.write",
+      "knowledge-base.remove"
+    ],
+    "_agency": "614c81464774d71b1fad621f"
+  },
+  "code": 200,
+  "meta": ""
+}
 
-[[ATTACHMENT|../../test-results/user-smoke-analytics-analy-ebc95-nup-counts-smoke-functional-service-structure/error-context.md]]
-]]>
-</system-out>
-</testcase>
-<testcase name="User Service - Analytics smoke tests › BP-TC-17516: GET /old-analytics/customers-count returns customer counters @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.27">
-<system-out>
-<![CDATA[[AUTH] POST /auth/agency-login -> 200
-[API] GET /old-analytics/customers-count → 200
-]]>
-</system-out>
-</testcase>
-<testcase name="User Service - Analytics smoke tests › BP-TC-17551: GET /analytics/agency lists active agencies @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.057">
-<properties>
-<property name="fail" value="E2 currently returns HTTP 404 for GET /analytics/agency.">
-</property>
-<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior on July 3, 2026 is HTTP 404 for GET /analytics/agency.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[API] GET /analytics/agency → 404
-
-[[ATTACHMENT|../../test-results/user-smoke-analytics-analy-bd46e-e-agencies-smoke-functional-service-structure/error-context.md]]
-]]>
-</system-out>
-</testcase>
-<testcase name="User Service - Analytics smoke tests › BP-TC-17586: GET /analytics/customer-by-agency lists customers for the current agency @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.059">
-<properties>
-<property name="fail" value="E2 currently returns HTTP 404 for GET /analytics/customer-by-agency.">
-</property>
-<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior on July 3, 2026 is HTTP 404 for GET /analytics/customer-by-agency.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[API] GET /analytics/customer-by-agency → 404
-
-[[ATTACHMENT|../../test-results/user-smoke-analytics-analy-32538-ent-agency-smoke-functional-service-structure/error-context.md]]
-]]>
-</system-out>
-</testcase>
-<testcase name="User Service - Analytics smoke tests › BP-TC-17621: GET /analytics/customers returns paginated analytics customers @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.054">
-<properties>
-<property name="fail" value="E2 currently returns HTTP 404 for GET /analytics/customers.">
-</property>
-<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior on July 3, 2026 is HTTP 404 for GET /analytics/customers.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[API] GET /analytics/customers → 404
-
-[[ATTACHMENT|../../test-results/user-smoke-analytics-analy-cea96--customers-smoke-functional-service-structure/error-context.md]]
-]]>
-</system-out>
-</testcase>
-<testcase name="User Service - Analytics smoke tests › BP-TC-17656: GET /analytics/customers-count returns agency customer totals @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.042">
-<properties>
-<property name="fail" value="E2 currently returns HTTP 404 for GET /analytics/customers-count.">
-</property>
-<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior on July 3, 2026 is HTTP 404 for GET /analytics/customers-count.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[API] GET /analytics/customers-count → 404
-
-[[ATTACHMENT|../../test-results/user-smoke-analytics-analy-143ba-mer-totals-smoke-functional-service-structure/error-context.md]]
+[[ATTACHMENT|../../test-results/user-smoke-agency-public-a-a7226-ic-details-smoke-functional-service-structure/error-context.md]]
 ]]>
 </system-out>
 </testcase>
