@@ -11,6 +11,7 @@
 
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 import type { AuthTokenProvider } from '../auth/auth-helper';
+import { sanitizeForLogs } from './redaction';
 
 /** Standard BotPenguin API response envelope */
 export interface Envelope<T = unknown> {
@@ -77,6 +78,10 @@ export class BotPenguinClient {
   private log(method: string, path: string, status: number): void {
     // Never log the token; only method, path, and HTTP status
     console.log(`[API] ${method.toUpperCase()} ${path} → ${status}`);
+  }
+
+  redactForLogs<T>(value: T): T {
+    return sanitizeForLogs(value);
   }
 
   private url(path: string): string {

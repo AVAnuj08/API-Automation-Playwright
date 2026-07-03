@@ -1,46 +1,151 @@
-<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="0.5212720000000001">
-<testsuite name="tests/functional/framework/auth-helper.spec.ts" timestamp="2026-07-02T10:28:21.847Z" hostname="functional" tests="6" failures="0" skipped="0" time="0.012" errors="0">
-<testcase name="centralized authentication framework › TC-FW-AUTH-001: caches login token and deduplicates concurrent requests @functional" classname="tests/functional/framework/auth-helper.spec.ts" time="0.005">
+<testsuites id="" name="" tests="20" failures="0" skipped="7" errors="0" time="2.896507">
+<testsuite name="tests/user/smoke/authentication.spec.ts" timestamp="2026-07-02T13:52:02.125Z" hostname="service-structure" tests="20" failures="0" skipped="7" time="2.339" errors="0">
+<testcase name="User Service - Authentication smoke tests › BP-TC-17725: GET /auth/agency returns agency config @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.188">
 <system-out>
 <![CDATA[[AUTH] POST /auth/login -> 200
+[API] GET /auth/agency → 200
 ]]>
 </system-out>
 </testcase>
-<testcase name="centralized authentication framework › TC-FW-AUTH-002: injects token, refreshes on 401, and retries once @functional" classname="tests/functional/framework/auth-helper.spec.ts" time="0.002">
+<testcase name="User Service - Authentication smoke tests › BP-TC-17794: GET /auth/agency-meta/landing-page returns landing page meta @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.026">
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-17931: GET /auth/check-email finds the QA customer email @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.026">
 <system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
+<![CDATA[[API] GET /auth/check-email → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-17966: GET /auth/check-email/super-admin accepts configured super-admin email @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.028">
+<system-out>
+<![CDATA[[API] GET /auth/check-email/super-admin → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18001: GET /auth/check-email/v2 checks email within agency @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.045">
+<system-out>
+<![CDATA[[API] GET /auth/check-email/v2 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18071: GET /auth/heartbeat returns success for a valid token @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.5">
+<properties>
+<property name="fail" value="E2 currently returns plain-text 403 Forbidden for customer token heartbeat.">
+</property>
+<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior for a valid disposable customer token is HTTP 403.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
 [AUTH] POST /auth/login -> 200
-[API] GET /secure-resource → 200
+[API] DELETE /customer/6a466d03f3b295125ce20bf1 → 200
+
+[[ATTACHMENT|../../test-results/user-smoke-authentication--18f10-alid-token-smoke-functional-service-structure/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18106: POST /auth/login returns a customer access token @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.107">
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18174: POST /auth/login/v2 returns a customer access token @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.107">
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18243: DELETE /auth/logout logs out a disposable user @smoke @functional @destructive" classname="tests/user/smoke/authentication.spec.ts" time="0.598">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[AUTH] POST /auth/login -> 200
+[API] DELETE /auth/logout → 200
+[AUTH] POST /auth/login -> 200
+[API] DELETE /customer/6a466d03f3b2956eb4e20c03 → 200
 ]]>
 </system-out>
 <system-err>
-<![CDATA[[AUTH] GET /secure-resource returned 401; refreshing auth token and retrying once.
+<![CDATA[[AUTH] DELETE /customer/6a466d03f3b2956eb4e20c03 returned 401; refreshing auth token and retrying once.
 ]]>
 </system-err>
 </testcase>
-<testcase name="centralized authentication framework › TC-FW-AUTH-003: fails clearly when login succeeds without a token @functional" classname="tests/functional/framework/auth-helper.spec.ts" time="0.001">
+<testcase name="User Service - Authentication smoke tests › BP-TC-17760: POST /auth/agency-login returns agency access token @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.076">
+<properties>
+<property name="observed" value="E2 agency-login response returned an access token without data.userId.">
+</property>
+</properties>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-17829: POST /auth/app-login smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<properties>
+<property name="skip" value="Deprecated mobile app login requires app-specific payload/test fixture.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-17863: POST /auth/app-login/v2 smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<properties>
+<property name="skip" value="Mobile app login v2 requires a valid mobile token fixture.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18036: GET /auth/get-token smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.073">
 <system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
+<![CDATA[[API] GET /auth/get-token → 200
 ]]>
 </system-out>
 </testcase>
-<testcase name="centralized authentication framework › TC-FW-AUTH-004: exposes cached login session data without another login @functional" classname="tests/functional/framework/auth-helper.spec.ts" time="0.002">
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-]]>
-</system-out>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18140: POST /auth/login/super-admin smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.094">
 </testcase>
-<testcase name="centralized authentication framework › TC-FW-AUTH-005: loads agency-user credentials from env and caches agency login session @functional" classname="tests/functional/framework/auth-helper.spec.ts" time="0.001">
+<testcase name="User Service - Authentication smoke tests › BP-TC-18208: POST /auth/login/via-agency smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<properties>
+<property name="skip" value="Requires a valid agency-access login fixture.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18276: POST /auth/reset-password requests a reset for a disposable user @smoke @functional @destructive" classname="tests/user/smoke/authentication.spec.ts" time="0.471">
+<properties>
+<property name="spec-drift" value="Manual case expects 201 Created, but observed E2 behavior returned code 200.">
+</property>
+</properties>
 <system-out>
 <![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[AUTH] POST /auth/login -> 200
+[API] POST /auth/reset-password → 200
+[API] DELETE /customer/6a466d04f3b295884be20c16 → 200
 ]]>
 </system-out>
 </testcase>
-<testcase name="centralized authentication framework › TC-FW-AUTH-006: loads super-admin credentials from env and caches super-admin login session @functional" classname="tests/functional/framework/auth-helper.spec.ts" time="0.001">
-<system-out>
-<![CDATA[[AUTH] POST /auth/login/super-admin -> 200
-]]>
-</system-out>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18344: POST /auth/send-change-email-otp/{_id}/{type} smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<properties>
+<property name="skip" value="Triggers email-change OTP; enable only with isolated disposable mailbox support.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18378: POST /auth/send-email-verification-code/{_id} smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<properties>
+<property name="skip" value="Triggers signup verification email; enable only with isolated disposable mailbox support.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18480: POST /auth/verify-otp/super-admin smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<properties>
+<property name="skip" value="Requires a live super-admin OTP fixture.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="User Service - Authentication smoke tests › BP-TC-18548: POST /auth/verify-reset-password-code smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<properties>
+<property name="skip" value="Requires a valid password reset code fixture.">
+</property>
+</properties>
+<skipped>
+</skipped>
 </testcase>
 </testsuite>
 </testsuites>
