@@ -11,3 +11,5 @@ __pycache__/
 *.log
 graphify-out/
 .codex/
+.state/*.json
+!.state/*.example.json
