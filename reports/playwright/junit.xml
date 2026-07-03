@@ -1,151 +1,82 @@
-<testsuites id="" name="" tests="20" failures="0" skipped="7" errors="0" time="2.896507">
-<testsuite name="tests/user/smoke/authentication.spec.ts" timestamp="2026-07-02T13:52:02.125Z" hostname="service-structure" tests="20" failures="0" skipped="7" time="2.339" errors="0">
-<testcase name="User Service - Authentication smoke tests › BP-TC-17725: GET /auth/agency returns agency config @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.188">
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="1.042004">
+<testsuite name="tests/user/smoke/analytics/analytics.spec.ts" timestamp="2026-07-03T06:28:08.744Z" hostname="service-structure" tests="6" failures="0" skipped="0" time="0.651" errors="0">
+<testcase name="User Service - Analytics smoke tests › BP-TC-17481: GET /analytics/count returns agency signup counts @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.169">
+<properties>
+<property name="fail" value="E2 currently returns HTTP 404 for GET /analytics/count.">
+</property>
+<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior on July 3, 2026 is HTTP 404 for GET /analytics/count.">
+</property>
+</properties>
 <system-out>
 <![CDATA[[AUTH] POST /auth/login -> 200
-[API] GET /auth/agency → 200
-]]>
-</system-out>
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-17794: GET /auth/agency-meta/landing-page returns landing page meta @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.026">
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-17931: GET /auth/check-email finds the QA customer email @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.026">
-<system-out>
-<![CDATA[[API] GET /auth/check-email → 200
-]]>
-</system-out>
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-17966: GET /auth/check-email/super-admin accepts configured super-admin email @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.028">
-<system-out>
-<![CDATA[[API] GET /auth/check-email/super-admin → 200
-]]>
-</system-out>
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18001: GET /auth/check-email/v2 checks email within agency @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.045">
-<system-out>
-<![CDATA[[API] GET /auth/check-email/v2 → 200
-]]>
-</system-out>
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18071: GET /auth/heartbeat returns success for a valid token @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.5">
-<properties>
-<property name="fail" value="E2 currently returns plain-text 403 Forbidden for customer token heartbeat.">
-</property>
-<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior for a valid disposable customer token is HTTP 403.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/agency-login -> 200
-[API] POST /customer → 201
-[AUTH] POST /auth/login -> 200
-[API] DELETE /customer/6a466d03f3b295125ce20bf1 → 200
+[API] GET /analytics/count → 404
 
-[[ATTACHMENT|../../test-results/user-smoke-authentication--18f10-alid-token-smoke-functional-service-structure/error-context.md]]
+[[ATTACHMENT|../../test-results/user-smoke-analytics-analy-ebc95-nup-counts-smoke-functional-service-structure/error-context.md]]
 ]]>
 </system-out>
 </testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18106: POST /auth/login returns a customer access token @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.107">
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18174: POST /auth/login/v2 returns a customer access token @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.107">
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18243: DELETE /auth/logout logs out a disposable user @smoke @functional @destructive" classname="tests/user/smoke/authentication.spec.ts" time="0.598">
+<testcase name="User Service - Analytics smoke tests › BP-TC-17516: GET /old-analytics/customers-count returns customer counters @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.27">
 <system-out>
 <![CDATA[[AUTH] POST /auth/agency-login -> 200
-[API] POST /customer → 201
-[AUTH] POST /auth/login -> 200
-[API] DELETE /auth/logout → 200
-[AUTH] POST /auth/login -> 200
-[API] DELETE /customer/6a466d03f3b2956eb4e20c03 → 200
-]]>
-</system-out>
-<system-err>
-<![CDATA[[AUTH] DELETE /customer/6a466d03f3b2956eb4e20c03 returned 401; refreshing auth token and retrying once.
-]]>
-</system-err>
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-17760: POST /auth/agency-login returns agency access token @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.076">
-<properties>
-<property name="observed" value="E2 agency-login response returned an access token without data.userId.">
-</property>
-</properties>
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-17829: POST /auth/app-login smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
-<properties>
-<property name="skip" value="Deprecated mobile app login requires app-specific payload/test fixture.">
-</property>
-</properties>
-<skipped>
-</skipped>
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-17863: POST /auth/app-login/v2 smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
-<properties>
-<property name="skip" value="Mobile app login v2 requires a valid mobile token fixture.">
-</property>
-</properties>
-<skipped>
-</skipped>
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18036: GET /auth/get-token smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.073">
-<system-out>
-<![CDATA[[API] GET /auth/get-token → 200
+[API] GET /old-analytics/customers-count → 200
 ]]>
 </system-out>
 </testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18140: POST /auth/login/super-admin smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts" time="0.094">
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18208: POST /auth/login/via-agency smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<testcase name="User Service - Analytics smoke tests › BP-TC-17551: GET /analytics/agency lists active agencies @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.057">
 <properties>
-<property name="skip" value="Requires a valid agency-access login fixture.">
+<property name="fail" value="E2 currently returns HTTP 404 for GET /analytics/agency.">
 </property>
-</properties>
-<skipped>
-</skipped>
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18276: POST /auth/reset-password requests a reset for a disposable user @smoke @functional @destructive" classname="tests/user/smoke/authentication.spec.ts" time="0.471">
-<properties>
-<property name="spec-drift" value="Manual case expects 201 Created, but observed E2 behavior returned code 200.">
+<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior on July 3, 2026 is HTTP 404 for GET /analytics/agency.">
 </property>
 </properties>
 <system-out>
-<![CDATA[[AUTH] POST /auth/agency-login -> 200
-[API] POST /customer → 201
-[AUTH] POST /auth/login -> 200
-[API] POST /auth/reset-password → 200
-[API] DELETE /customer/6a466d04f3b295884be20c16 → 200
+<![CDATA[[API] GET /analytics/agency → 404
+
+[[ATTACHMENT|../../test-results/user-smoke-analytics-analy-bd46e-e-agencies-smoke-functional-service-structure/error-context.md]]
 ]]>
 </system-out>
 </testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18344: POST /auth/send-change-email-otp/{_id}/{type} smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<testcase name="User Service - Analytics smoke tests › BP-TC-17586: GET /analytics/customer-by-agency lists customers for the current agency @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.059">
 <properties>
-<property name="skip" value="Triggers email-change OTP; enable only with isolated disposable mailbox support.">
+<property name="fail" value="E2 currently returns HTTP 404 for GET /analytics/customer-by-agency.">
+</property>
+<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior on July 3, 2026 is HTTP 404 for GET /analytics/customer-by-agency.">
 </property>
 </properties>
-<skipped>
-</skipped>
+<system-out>
+<![CDATA[[API] GET /analytics/customer-by-agency → 404
+
+[[ATTACHMENT|../../test-results/user-smoke-analytics-analy-32538-ent-agency-smoke-functional-service-structure/error-context.md]]
+]]>
+</system-out>
 </testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18378: POST /auth/send-email-verification-code/{_id} smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<testcase name="User Service - Analytics smoke tests › BP-TC-17621: GET /analytics/customers returns paginated analytics customers @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.054">
 <properties>
-<property name="skip" value="Triggers signup verification email; enable only with isolated disposable mailbox support.">
+<property name="fail" value="E2 currently returns HTTP 404 for GET /analytics/customers.">
+</property>
+<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior on July 3, 2026 is HTTP 404 for GET /analytics/customers.">
 </property>
 </properties>
-<skipped>
-</skipped>
+<system-out>
+<![CDATA[[API] GET /analytics/customers → 404
+
+[[ATTACHMENT|../../test-results/user-smoke-analytics-analy-cea96--customers-smoke-functional-service-structure/error-context.md]]
+]]>
+</system-out>
 </testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18480: POST /auth/verify-otp/super-admin smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
+<testcase name="User Service - Analytics smoke tests › BP-TC-17656: GET /analytics/customers-count returns agency customer totals @smoke @functional" classname="tests/user/smoke/analytics/analytics.spec.ts" time="0.042">
 <properties>
-<property name="skip" value="Requires a live super-admin OTP fixture.">
+<property name="fail" value="E2 currently returns HTTP 404 for GET /analytics/customers-count.">
+</property>
+<property name="spec-drift" value="Manual case expects 200, but observed E2 behavior on July 3, 2026 is HTTP 404 for GET /analytics/customers-count.">
 </property>
 </properties>
-<skipped>
-</skipped>
-</testcase>
-<testcase name="User Service - Authentication smoke tests › BP-TC-18548: POST /auth/verify-reset-password-code smoke coverage @smoke @functional" classname="tests/user/smoke/authentication.spec.ts">
-<properties>
-<property name="skip" value="Requires a valid password reset code fixture.">
-</property>
-</properties>
-<skipped>
-</skipped>
+<system-out>
+<![CDATA[[API] GET /analytics/customers-count → 404
+
+[[ATTACHMENT|../../test-results/user-smoke-analytics-analy-143ba-mer-totals-smoke-functional-service-structure/error-context.md]]
+]]>
+</system-out>
 </testcase>
 </testsuite>
 </testsuites>
