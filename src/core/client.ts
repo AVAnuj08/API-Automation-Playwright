@@ -84,6 +84,11 @@ export class BotPenguinClient {
     return sanitizeForLogs(value);
   }
 
+  debugResponse(label: string, value: unknown): void {
+    console.log(`[API DEBUG] ${label}`);
+    console.log(JSON.stringify(this.redactForLogs(value), null, 2));
+  }
+
   private url(path: string): string {
     // Allow callers to pass just "/role" or a full URL
     if (path.startsWith('http')) return path;
