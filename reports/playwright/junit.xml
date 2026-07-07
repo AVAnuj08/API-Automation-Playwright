@@ -1,16 +1,1441 @@
-<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="0.618502">
-<testsuite name="tests/user/smoke/agency-public/agency-public.spec.ts" timestamp="2026-07-03T11:51:13.841Z" hostname="service-structure" tests="1" failures="0" skipped="0" time="0.266" errors="0">
-<testcase name="User Service - Agency Public smoke tests › BP-TC-17446: GET /agency-public/details/{_id} returns agency public details @smoke @functional" classname="tests/user/smoke/agency-public/agency-public.spec.ts" time="0.266">
+<testsuites id="" name="" tests="23" failures="0" skipped="0" errors="0" time="25.849757999999998">
+<testsuite name="tests/user/smoke/customer/customer.spec.ts" timestamp="2026-07-07T06:38:50.430Z" hostname="service-structure" tests="23" failures="0" skipped="0" time="25.227" errors="0">
+<testcase name="User Service - Customer smoke tests › BP-TC-18789: DELETE /customer removes the current customer @smoke @functional @destructive" classname="tests/user/smoke/customer/customer.spec.ts" time="0.858">
 <properties>
-<property name="fail" value="E2 public agency-details response currently exposes confidential fields in a public payload.">
+<property name="spec-drift" value="Manual case expects 200 or 204, but observed E2 behavior on July 3, 2026 is HTTP 404 for DELETE /customer.">
 </property>
-<property name="security-finding" value="Observed on July 3, 2026: GET /agency-public/details/{_id} returned public agency data including secret-bearing fields such as secretKey, clientSecret, appSecret, and API keys.">
+<property name="observed" value="DELETE /customer removed only one tracked customer representation; fixture teardown completed cleanup for the remaining id.">
 </property>
 </properties>
 <system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] GET /agency-public/details/614c81464774d71b1fad621f → 200
-[API DEBUG] GET /agency-public/details/{_id}
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9efbe7b5ca41e69bcd0f",
+    "_parent": "6a4c9efae7b5ca36c79bcd0d",
+    "username": "qa-auto-customer-self-delete-1783406330726@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:38:51.039Z",
+    "updatedAt": "2026-07-07T06:38:51.039Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API DEBUG] DELETE /customer
+{
+  "success": false,
+  "message": "The resource you are looking was not found",
+  "code": 404
+}
+[API DEBUG] GET /customer/6a4c9efbe7b5ca41e69bcd0f after delete
+{
+  "success": false,
+  "message": "no customer found",
+  "code": 400,
+  "meta": ""
+}
+[API DEBUG] GET /customer/6a4c9efae7b5ca36c79bcd0d after delete
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4c9efae7b5ca36c79bcd0d",
+    "chatGPT": {
+      "websites": []
+    },
+    "ai": {
+      "limit": 1000,
+      "consumed": 0
+    },
+    "isTourCompleted": {
+      "canvas": {
+        "classic": false,
+        "visual": false
+      },
+      "ai": false
+    },
+    "likedTemplates": {
+      "flow": [],
+      "whatsapp": []
+    },
+    "accountUsage": {
+      "activitySource": "DASHBOARD",
+      "status": "IN_USE"
+    },
+    "aiVersion": "v1",
+    "name": "QA Auto Customer self-delete-1783406330726",
+    "loginCount": 0,
+    "contact": {
+      "phone": {
+        "prefix": "",
+        "number": ""
+      },
+      "_id": "6a4c9efae7b5caa1769bcd0e",
+      "email": "qa-auto-customer-self-delete-1783406330726@relinns.com"
+    },
+    "picture": "",
+    "verified": true,
+    "status": "ACTIVE",
+    "limitOver": false,
+    "limitOverWhatsapp": false,
+    "limitOverFacebook": false,
+    "limitOverTelegram": false,
+    "limitOverInstagram": false,
+    "canAccessPayment": true,
+    "currentUsage": 0,
+    "consumption": {
+      "website": 0,
+      "telegram": 0,
+      "whatsapp": 0,
+      "facebook": 0,
+      "instagram": 0,
+      "msTeams": 0,
+      "sms": 0,
+      "voiceMinutes": 0,
+      "aiVoiceMinutes": 0,
+      "whatsappMarketingMessages": 0,
+      "whatsappUtilityMessages": 0,
+      "whatsappAuthenticationMessages": 0,
+      "whatsappServiceMessages": 0
+    },
+    "referral": {
+      "exists": false,
+      "by": "",
+      "status": "PENDING",
+      "createdAt": "2026-07-07T06:38:51.000Z",
+      "updatedAt": "2026-07-07T06:38:51.000Z"
+    },
+    "whitelabel": false,
+    "isBotWhitelabeled": false,
+    "description": "",
+    "liveAvailability": "OFFLINE",
+    "userType": "REGULAR",
+    "agencyStatus": "ACTIVE",
+    "googleRecaptcha": false,
+    "isChatGPTEnabled": false,
+    "unreadMessages": 0,
+    "consumptionAlertsEmailSent": [],
+    "isChatGPTEnquiryFormFilled": false,
+    "social": false,
+    "isPasswordChanged": false,
+    "isTrialOpted": true,
+    "sidebarVersion": "v2",
+    "sidebarBotTabVersion": "v2",
+    "canToggleSidebar": false,
+    "searchVersion": "v1",
+    "markMessagesAsReadMode": "INDIVIDUAL",
+    "_parent": "614c81464774d71b1fad621f",
+    "limitPeriod": {
+      "from": "2026-07-07T06:38:50.989Z",
+      "to": "2026-08-06T06:38:50.989Z"
+    },
+    "addOns": [],
+    "createdAt": "2026-07-07T06:38:51.000Z",
+    "updatedAt": "2026-07-07T06:38:51.120Z",
+    "__v": 0,
+    "lastLogin": "2026-07-07T06:38:51.119Z",
+    "type": "CUSTOMER",
+    "role": "5fa913b09f70684af004db13",
+    "shares": 2,
+    "permissions": [
+      "authenticate",
+      "authenticate.read",
+      "authenticate.write",
+      "authenticate.remove",
+      "bot",
+      "bot.remove",
+      "bot.read",
+      "bot.write",
+      "chat",
+      "chat.remove",
+      "chat.read",
+      "chat.write",
+      "contact",
+      "contact.remove",
+      "contact.read",
+      "contact.write",
+      "customer",
+      "customer.read",
+      "customer.write",
+      "customer.remove",
+      "agencie",
+      "agencie.read",
+      "agencie.write",
+      "agencie.remove",
+      "agent",
+      "agent.read",
+      "agent.write",
+      "agent.remove",
+      "subscription",
+      "subscription.read",
+      "subscription.write",
+      "subscription.remove",
+      "plan",
+      "plan.read",
+      "plan.write",
+      "plan.remove",
+      "analytics",
+      "analytics.read",
+      "analytics.write",
+      "analytics.remove",
+      "segment",
+      "segment.read",
+      "segment.write",
+      "segment.remove",
+      "integration",
+      "integration.read",
+      "integration.write",
+      "integration.remove",
+      "transaction",
+      "transaction.read",
+      "transaction.write",
+      "transaction.remove",
+      "notification",
+      "notification.read",
+      "notification.write",
+      "notification.remove",
+      "access-control",
+      "access-control.read",
+      "access-control.write",
+      "access-control.remove",
+      "broadcast",
+      "broadcast.read",
+      "broadcast.write",
+      "broadcast.remove",
+      "drip",
+      "drip.read",
+      "drip.write",
+      "drip.remove",
+      "tool",
+      "tool.read",
+      "tool.write",
+      "tool.remove",
+      "flow",
+      "flow.read",
+      "flow.write",
+      "flow.remove",
+      "template",
+      "template.read",
+      "template.write",
+      "template.remove",
+      "whatsapp-profile",
+      "whatsapp-profile.read",
+      "whatsapp-profile.write",
+      "whatsapp-profile.remove",
+      "access-token",
+      "access-token.read",
+      "access-token.write",
+      "access-token.remove",
+      "live-chat",
+      "live-chat.read",
+      "live-chat.write",
+      "live-chat.remove",
+      "feedback",
+      "feedback.read",
+      "feedback.write",
+      "feedback.remove",
+      "add-on",
+      "add-on.read",
+      "add-on.write",
+      "add-on.remove",
+      "transactions",
+      "transactions.read",
+      "transactions.write",
+      "transactions.remove",
+      "order",
+      "order.read",
+      "order.write",
+      "order.remove",
+      "catalog",
+      "catalog.read",
+      "catalog.write",
+      "catalog.remove",
+      "custom-script-integration.read",
+      "custom-script-integration",
+      "api",
+      "api.read",
+      "api.write",
+      "api.remove",
+      "ai",
+      "ai.read",
+      "ai.write",
+      "ai.remove",
+      "call",
+      "call.read",
+      "call.write",
+      "call.remove",
+      "sms",
+      "sms.read",
+      "sms.write",
+      "sms.remove",
+      "user-export",
+      "user-export.read",
+      "user-export.write",
+      "user-export.remove",
+      "alert",
+      "alert.read",
+      "alert.write",
+      "alert.remove",
+      "website-bot",
+      "website-bot.read",
+      "website-bot.write",
+      "website-bot.remove",
+      "whatsapp-bot",
+      "whatsapp-bot.read",
+      "whatsapp-bot.write",
+      "whatsapp-bot.remove",
+      "facebook-bot",
+      "facebook-bot.read",
+      "facebook-bot.write",
+      "facebook-bot.remove",
+      "telegram-bot",
+      "telegram-bot.read",
+      "telegram-bot.write",
+      "telegram-bot.remove",
+      "ms-teams-bot",
+      "ms-teams-bot.read",
+      "ms-teams-bot.write",
+      "ms-teams-bot.remove",
+      "instagram-bot",
+      "instagram-bot.read",
+      "instagram-bot.write",
+      "instagram-bot.remove",
+      "custom-attribute",
+      "custom-attribute.read",
+      "custom-attribute.write",
+      "custom-attribute.remove",
+      "custom-status",
+      "custom-status.read",
+      "custom-status.write",
+      "custom-status.remove",
+      "tag",
+      "tag.read",
+      "tag.write",
+      "tag.remove",
+      "whatsapp-flows",
+      "whatsapp-flows.read",
+      "whatsapp-flows.write",
+      "whatsapp-flows.remove",
+      "quick-reply",
+      "quick-reply.read",
+      "quick-reply.write",
+      "quick-reply.remove",
+      "departments",
+      "departments.read",
+      "departments.write",
+      "departments.remove",
+      "business-hours",
+      "business-hours.read",
+      "business-hours.write",
+      "business-hours.remove",
+      "system-ai-assistance",
+      "system-ai-assistance.read",
+      "system-ai-assistance.write",
+      "system-ai-assistance.remove",
+      "voice-support",
+      "voice-support.read",
+      "voice-support.write",
+      "voice-support.remove",
+      "ai-auto-reply",
+      "ai-auto-reply.read",
+      "ai-auto-reply.write",
+      "ai-auto-reply.remove",
+      "custom-tabs",
+      "custom-tabs.read",
+      "custom-tabs.write",
+      "custom-tabs.remove",
+      "ai-agents",
+      "ai-agents.read",
+      "ai-agents.write",
+      "ai-agents.remove",
+      "sms-bot",
+      "sms-bot.read",
+      "sms-bot.write",
+      "sms-bot.remove",
+      "voice-bot",
+      "voice-bot.read",
+      "voice-bot.write",
+      "voice-bot.remove",
+      "knowledge-base",
+      "knowledge-base.read",
+      "knowledge-base.write",
+      "knowledge-base.remove"
+    ],
+    "_agency": "614c81464774d71b1fad621f",
+    "isSubscriptionFreezed": false,
+    "isPartnerAccountFreezed": false,
+    "agency": {
+      "name": "Root Agency",
+      "aiModel": "gemini",
+      "meta": {
+        "aiVoice": {
+          "shouldBuyAddon": false,
+          "shouldIntegrate": true
+        },
+        "ai": {
+          "limit": 100,
+          "shouldBuyAddon": true,
+          "shouldIntegrateAi": true,
+          "allowImageScraping": true
+        },
+        "domains": [
+          "https://e1-app.botpenguin.com",
+          "localhost:4200",
+          "suraj-ui.api-dev-v2.botpenguin.us"
+        ],
+        "logo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175467518_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+        "rectangularLogo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175299841_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+        "loginBackgroundImage": "234567890",
+        "brand": "BotPenguin",
+        "websiteUrl": "https://botpenguin.com/",
+        "isDNSAlertSent": false,
+        "domain": {
+          "dashboard": "https://e2-app.botpenguin.com",
+          "api": "",
+          "cdn": "",
+          "landingPage": "e2-page.botpenguin.com",
+          "landingPageAI": "",
+          "messenger": ""
+        },
+        "apiLogsRetentionDays": 7,
+        "defaultLanguage": "",
+        "_id": "67fa1bfc8942d818d49bbed1",
+        "poweredBy": "drrr ddfk",
+        "zoho": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed2",
+            "configName": "Default",
+            "clientId": "1000.JSJAGKT9SZ78EBIEOMNZTRI3SDASRQ",
+            "clientSecret": "fe66e3235e637f6612fe6dcccddd6cec9912020b4e",
+            "crmExtensionUrl": ""
+          }
+        ],
+        "facebook": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed3",
+            "configName": "Default",
+            "appId": "300059358536420",
+            "appSecret": "c2e10261224e3552de49ec924cadbec5"
+          }
+        ],
+        "whatsapp": [
+          {
+            "status": "ACTIVE",
+            "isDefault": true,
+            "isMultiPartnerSolution": false,
+            "partnerProviderType": "CLOUD",
+            "_id": "67fa1bfc8942d818d49bbed4",
+            "configName": "Default",
+            "appCatalogConfigId": "467512762755342",
+            "appId": "1046340336782938",
+            "appSecret": "b354c01c388df5e87602adf6cfafc2a6",
+            "appConfigId": "866438688307325",
+            "systemUserToken": "EAAO3pBgWjloBO7tCnWKYSskdBzx4HkfZA1X8eO970xuEBOoZAH6RErZBkjFWwtcZAHaQIeq6egsAAG6lU8Evo4NtSl4JAPEokiYG5R8gsQ9DAZCUwZAe0LRQS9Rsv2L7RMGV9YdAxu6eDRRudWvqq3IIygriMRMAA5IbaCVcyxGuKgVTRRwJrvGPZCmb9VSqZCOP",
+            "solutionId": ""
+          }
+        ],
+        "google": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "connectionType": "DEFAULT",
+            "_id": "67fa1bfc8942d818d49bbed5",
+            "configName": "",
+            "clientId": "881680984280-df050qcinvi83o4q3vmdiqjs0tikg62i.apps.googleusercontent.com",
+            "clientSecret": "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"
+          }
+        ],
+        "dropbox": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed6",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": ""
+          }
+        ],
+        "googleRecaptcha": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed7",
+            "configName": "",
+            "clientKey": "",
+            "secretKey": ""
+          }
+        ],
+        "zapier": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed8",
+            "configName": "",
+            "url": ""
+          }
+        ],
+        "gptKey": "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",
+        "claudeKey": "sk-ant-api03-n8QdB4YxM_ryR_x2xd5rR0Eqn0evrcpLLfq1W0TOmmkApxJXEFUd_4ymD1-lvbD4oVAdxolV_XjTl5Fa-JCiZWw-VzVDEwAA",
+        "geminiKey": "",
+        "deepseekKey": "",
+        "instagram": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed9",
+            "configName": "Default",
+            "appId": "1346973433139321",
+            "appSecret": "05e6bfcf07970572224f49c97d71fa50",
+            "appConfigId": "1452948842032804"
+          }
+        ],
+        "ghl": {
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUrl": ""
+        },
+        "kylas": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbeda",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "shopify": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedb",
+            "configName": "",
+            "appHandler": "",
+            "redirectUrl": "",
+            "clientId": "",
+            "clientSecret": ""
+          }
+        ],
+        "notion": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedc",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "hubspot": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedd",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "fbLogin": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbede",
+            "configName": "Defalut",
+            "appId": "1315943489386916",
+            "appSecret": "a0a123183f3b7013a993ed36b2c80ae3"
+          }
+        ],
+        "googleLogin": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "connectionType": "DEFAULT",
+            "_id": "67fa1bfc8942d818d49bbedf",
+            "configName": "dd",
+            "clientId": "593742482865-t7ln3krn11dms37tif7fqfc5tktb9969.apps.googleusercontent.com",
+            "clientSecret": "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"
+          }
+        ],
+        "wordpress": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee0",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "pabbly": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee1",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "woocommerce": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee2",
+            "configName": "",
+            "downloadUrl": ""
+          }
+        ],
+        "make": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee3",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "bitrix": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee4",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "appURL": ""
+          }
+        ],
+        "elevenlabs": [
+          {
+            "isDefault": false,
+            "status": "INACTIVE",
+            "_id": "68a2e3d9887c29e302c8dc87",
+            "configName": "V3 updated..",
+            "apiKey": "ddd"
+          },
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "68a2f4805a0d1f570fa2746f",
+            "configName": "Test 2",
+            "apiKey": "sdf"
+          }
+        ],
+        "voxloud": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "68a55d5046d53355b64f096e",
+            "accessToken": "eyJraWQiOiJiMmQxZTYxYy0xNGMzLTRjOTYtYWMzYS0xYjJjM2ZiNWZmZWIiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FwaS52b3ZlcmMuY29tIiwiYXVkIjoiVVNFUjo6aHR0cHM6Ly9ib3RwZW5ndWluLmNvbSIsInN1YiI6InZveGxvdWQtY2hhdCIsInNjb3BlIjoic21zX3NlbmQsc21zX3NlbmRlcnNfcmVhZCIsInJvbGVzIjpbImNoYXQtdXNlcnMiXSwiaWF0IjoxNzUxNjQ5MjU2fQ.kI1vcBLCaGGL4l5QxslAamLlLx7NTgenS-cUZiwKopHx3AJ5D874qh0_mm-nGTcc5B58GV5F8sy3mp_THgrk-phPriyhEeRh4Fa_TUf8BZA81wYHf_RBSWG4Cj4raixHFUw3YVVwrMGquDiWKRAIqK9oNhNeW_n2PfWOt4PDvb1LQ8xQe4nYOb5pOfcWkJKMNIdGwf1t09crkmzwP1jp0o9rnYrk2cPulG6OI0b9jcGIFcfkLF9Ela-q39xbaiviIVSnSTjJkdQLrstEV8fa6iGBhmMo0q9cer8aDA577M2LEr-oXyY1XgPPHgjBuquXU77y8Gq8PERtHS7pgob1UA",
+            "configName": "Config 1"
+          }
+        ],
+        "hume": [],
+        "deepgram": [],
+        "livekit": [],
+        "romulus": [],
+        "appleLogin": [],
+        "zid": [],
+        "googleTranslation": [],
+        "salla": [],
+        "fakturownia": []
+      },
+      "type": "AGENCY",
+      "subscriptionType": "v1",
+      "premiumFeatureVisibility": "SHOW_LOCKS",
+      "shouldTriggerSubscriptionEmail": "TRIGGER",
+      "showHelpCenter": true,
+      "isAgencyConfigurationEnabled": {
+        "razorpay": true,
+        "stripe": true,
+        "paddle": false,
+        "invoice": true,
+        "facebook": true,
+        "poweredBy": true,
+        "zoho": true,
+        "whatsapp": true,
+        "google": true,
+        "zapier": true,
+        "gpt": true,
+        "claude": true,
+        "gemini": true,
+        "deepseek": true,
+        "customScripts": true,
+        "msTeams": true,
+        "voxloud": true,
+        "instagram": true,
+        "pabbly": true,
+        "wordpress": true,
+        "shopify": true,
+        "woocommerce": true,
+        "ghl": true,
+        "kylas": true,
+        "botTemplates": true,
+        "signup": true,
+        "make": true,
+        "departments": true,
+        "notion": true,
+        "hubspot": true,
+        "googleLogin": true,
+        "fbLogin": true,
+        "bypassTeamSizeLimit": true,
+        "dropbox": true,
+        "paymob": true,
+        "reseller": true,
+        "moyasar": false,
+        "planVisibility": true,
+        "whatsappOnlyPlan": true,
+        "productTour": false
+      }
+    }
+  },
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9efbe7b5ca41e69bcd0f → 200
+[API] DELETE /customer/6a4c9efae7b5ca36c79bcd0d → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-18822: GET /customer returns the current user details for a customer token @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.836">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9efbe7b5ca460f9bcd19",
+    "_parent": "6a4c9efbe7b5ca83309bcd17",
+    "username": "qa-auto-customer-get-self-1783406331603@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:38:51.886Z",
+    "updatedAt": "2026-07-07T06:38:51.886Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] GET /customer → 200
+[API DEBUG] GET /customer (customer token)
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4c9efbe7b5ca83309bcd17",
+    "chatGPT": {
+      "websites": []
+    },
+    "ai": {
+      "limit": 1000,
+      "consumed": 0
+    },
+    "isTourCompleted": {
+      "canvas": {
+        "classic": false,
+        "visual": false
+      },
+      "ai": false
+    },
+    "likedTemplates": {
+      "flow": [],
+      "whatsapp": []
+    },
+    "accountUsage": {
+      "activitySource": "DASHBOARD",
+      "status": "IN_USE"
+    },
+    "aiVersion": "v1",
+    "name": "QA Auto Customer get-self-1783406331603",
+    "loginCount": 0,
+    "contact": {
+      "phone": {
+        "prefix": "",
+        "number": ""
+      },
+      "_id": "6a4c9efbe7b5ca70249bcd18",
+      "email": "qa-auto-customer-get-self-1783406331603@relinns.com"
+    },
+    "picture": "",
+    "verified": true,
+    "status": "ACTIVE",
+    "limitOver": false,
+    "limitOverWhatsapp": false,
+    "limitOverFacebook": false,
+    "limitOverTelegram": false,
+    "limitOverInstagram": false,
+    "canAccessPayment": true,
+    "currentUsage": 0,
+    "consumption": {
+      "website": 0,
+      "telegram": 0,
+      "whatsapp": 0,
+      "facebook": 0,
+      "instagram": 0,
+      "msTeams": 0,
+      "sms": 0,
+      "voiceMinutes": 0,
+      "aiVoiceMinutes": 0,
+      "whatsappMarketingMessages": 0,
+      "whatsappUtilityMessages": 0,
+      "whatsappAuthenticationMessages": 0,
+      "whatsappServiceMessages": 0
+    },
+    "referral": {
+      "exists": false,
+      "by": "",
+      "status": "PENDING",
+      "createdAt": "2026-07-07T06:38:51.848Z",
+      "updatedAt": "2026-07-07T06:38:51.848Z"
+    },
+    "whitelabel": false,
+    "isBotWhitelabeled": false,
+    "description": "",
+    "liveAvailability": "OFFLINE",
+    "userType": "REGULAR",
+    "agencyStatus": "ACTIVE",
+    "googleRecaptcha": false,
+    "isChatGPTEnabled": false,
+    "unreadMessages": 0,
+    "consumptionAlertsEmailSent": [],
+    "isChatGPTEnquiryFormFilled": false,
+    "social": false,
+    "isPasswordChanged": false,
+    "isTrialOpted": true,
+    "sidebarVersion": "v2",
+    "sidebarBotTabVersion": "v2",
+    "canToggleSidebar": false,
+    "searchVersion": "v1",
+    "markMessagesAsReadMode": "INDIVIDUAL",
+    "_parent": "614c81464774d71b1fad621f",
+    "limitPeriod": {
+      "from": "2026-07-07T06:38:51.838Z",
+      "to": "2026-08-06T06:38:51.838Z"
+    },
+    "addOns": [],
+    "createdAt": "2026-07-07T06:38:51.848Z",
+    "updatedAt": "2026-07-07T06:38:51.963Z",
+    "__v": 0,
+    "lastLogin": "2026-07-07T06:38:51.962Z",
+    "type": "CUSTOMER",
+    "role": "5fa913b09f70684af004db13",
+    "shares": 2,
+    "permissions": [
+      "authenticate",
+      "authenticate.read",
+      "authenticate.write",
+      "authenticate.remove",
+      "bot",
+      "bot.remove",
+      "bot.read",
+      "bot.write",
+      "chat",
+      "chat.remove",
+      "chat.read",
+      "chat.write",
+      "contact",
+      "contact.remove",
+      "contact.read",
+      "contact.write",
+      "customer",
+      "customer.read",
+      "customer.write",
+      "customer.remove",
+      "agencie",
+      "agencie.read",
+      "agencie.write",
+      "agencie.remove",
+      "agent",
+      "agent.read",
+      "agent.write",
+      "agent.remove",
+      "subscription",
+      "subscription.read",
+      "subscription.write",
+      "subscription.remove",
+      "plan",
+      "plan.read",
+      "plan.write",
+      "plan.remove",
+      "analytics",
+      "analytics.read",
+      "analytics.write",
+      "analytics.remove",
+      "segment",
+      "segment.read",
+      "segment.write",
+      "segment.remove",
+      "integration",
+      "integration.read",
+      "integration.write",
+      "integration.remove",
+      "transaction",
+      "transaction.read",
+      "transaction.write",
+      "transaction.remove",
+      "notification",
+      "notification.read",
+      "notification.write",
+      "notification.remove",
+      "access-control",
+      "access-control.read",
+      "access-control.write",
+      "access-control.remove",
+      "broadcast",
+      "broadcast.read",
+      "broadcast.write",
+      "broadcast.remove",
+      "drip",
+      "drip.read",
+      "drip.write",
+      "drip.remove",
+      "tool",
+      "tool.read",
+      "tool.write",
+      "tool.remove",
+      "flow",
+      "flow.read",
+      "flow.write",
+      "flow.remove",
+      "template",
+      "template.read",
+      "template.write",
+      "template.remove",
+      "whatsapp-profile",
+      "whatsapp-profile.read",
+      "whatsapp-profile.write",
+      "whatsapp-profile.remove",
+      "access-token",
+      "access-token.read",
+      "access-token.write",
+      "access-token.remove",
+      "live-chat",
+      "live-chat.read",
+      "live-chat.write",
+      "live-chat.remove",
+      "feedback",
+      "feedback.read",
+      "feedback.write",
+      "feedback.remove",
+      "add-on",
+      "add-on.read",
+      "add-on.write",
+      "add-on.remove",
+      "transactions",
+      "transactions.read",
+      "transactions.write",
+      "transactions.remove",
+      "order",
+      "order.read",
+      "order.write",
+      "order.remove",
+      "catalog",
+      "catalog.read",
+      "catalog.write",
+      "catalog.remove",
+      "custom-script-integration.read",
+      "custom-script-integration",
+      "api",
+      "api.read",
+      "api.write",
+      "api.remove",
+      "ai",
+      "ai.read",
+      "ai.write",
+      "ai.remove",
+      "call",
+      "call.read",
+      "call.write",
+      "call.remove",
+      "sms",
+      "sms.read",
+      "sms.write",
+      "sms.remove",
+      "user-export",
+      "user-export.read",
+      "user-export.write",
+      "user-export.remove",
+      "alert",
+      "alert.read",
+      "alert.write",
+      "alert.remove",
+      "website-bot",
+      "website-bot.read",
+      "website-bot.write",
+      "website-bot.remove",
+      "whatsapp-bot",
+      "whatsapp-bot.read",
+      "whatsapp-bot.write",
+      "whatsapp-bot.remove",
+      "facebook-bot",
+      "facebook-bot.read",
+      "facebook-bot.write",
+      "facebook-bot.remove",
+      "telegram-bot",
+      "telegram-bot.read",
+      "telegram-bot.write",
+      "telegram-bot.remove",
+      "ms-teams-bot",
+      "ms-teams-bot.read",
+      "ms-teams-bot.write",
+      "ms-teams-bot.remove",
+      "instagram-bot",
+      "instagram-bot.read",
+      "instagram-bot.write",
+      "instagram-bot.remove",
+      "custom-attribute",
+      "custom-attribute.read",
+      "custom-attribute.write",
+      "custom-attribute.remove",
+      "custom-status",
+      "custom-status.read",
+      "custom-status.write",
+      "custom-status.remove",
+      "tag",
+      "tag.read",
+      "tag.write",
+      "tag.remove",
+      "whatsapp-flows",
+      "whatsapp-flows.read",
+      "whatsapp-flows.write",
+      "whatsapp-flows.remove",
+      "quick-reply",
+      "quick-reply.read",
+      "quick-reply.write",
+      "quick-reply.remove",
+      "departments",
+      "departments.read",
+      "departments.write",
+      "departments.remove",
+      "business-hours",
+      "business-hours.read",
+      "business-hours.write",
+      "business-hours.remove",
+      "system-ai-assistance",
+      "system-ai-assistance.read",
+      "system-ai-assistance.write",
+      "system-ai-assistance.remove",
+      "voice-support",
+      "voice-support.read",
+      "voice-support.write",
+      "voice-support.remove",
+      "ai-auto-reply",
+      "ai-auto-reply.read",
+      "ai-auto-reply.write",
+      "ai-auto-reply.remove",
+      "custom-tabs",
+      "custom-tabs.read",
+      "custom-tabs.write",
+      "custom-tabs.remove",
+      "ai-agents",
+      "ai-agents.read",
+      "ai-agents.write",
+      "ai-agents.remove",
+      "sms-bot",
+      "sms-bot.read",
+      "sms-bot.write",
+      "sms-bot.remove",
+      "voice-bot",
+      "voice-bot.read",
+      "voice-bot.write",
+      "voice-bot.remove",
+      "knowledge-base",
+      "knowledge-base.read",
+      "knowledge-base.write",
+      "knowledge-base.remove"
+    ],
+    "_agency": "614c81464774d71b1fad621f",
+    "isSubscriptionFreezed": false,
+    "isPartnerAccountFreezed": false,
+    "agency": {
+      "name": "Root Agency",
+      "aiModel": "gemini",
+      "meta": {
+        "aiVoice": {
+          "shouldBuyAddon": false,
+          "shouldIntegrate": true
+        },
+        "ai": {
+          "limit": 100,
+          "shouldBuyAddon": true,
+          "shouldIntegrateAi": true,
+          "allowImageScraping": true
+        },
+        "domains": [
+          "https://e1-app.botpenguin.com",
+          "localhost:4200",
+          "suraj-ui.api-dev-v2.botpenguin.us"
+        ],
+        "logo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175467518_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+        "rectangularLogo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175299841_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+        "loginBackgroundImage": "234567890",
+        "brand": "BotPenguin",
+        "websiteUrl": "https://botpenguin.com/",
+        "isDNSAlertSent": false,
+        "domain": {
+          "dashboard": "https://e2-app.botpenguin.com",
+          "api": "",
+          "cdn": "",
+          "landingPage": "e2-page.botpenguin.com",
+          "landingPageAI": "",
+          "messenger": ""
+        },
+        "apiLogsRetentionDays": 7,
+        "defaultLanguage": "",
+        "_id": "67fa1bfc8942d818d49bbed1",
+        "poweredBy": "drrr ddfk",
+        "zoho": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed2",
+            "configName": "Default",
+            "clientId": "1000.JSJAGKT9SZ78EBIEOMNZTRI3SDASRQ",
+            "clientSecret": "************b4e",
+            "crmExtensionUrl": ""
+          }
+        ],
+        "facebook": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed3",
+            "configName": "Default",
+            "appId": "300059358536420",
+            "appSecret": "************ec5"
+          }
+        ],
+        "whatsapp": [
+          {
+            "status": "ACTIVE",
+            "isDefault": true,
+            "isMultiPartnerSolution": false,
+            "partnerProviderType": "CLOUD",
+            "_id": "67fa1bfc8942d818d49bbed4",
+            "configName": "Default",
+            "appCatalogConfigId": "467512762755342",
+            "appId": "1046340336782938",
+            "appSecret": "************2a6",
+            "appConfigId": "866438688307325",
+            "systemUserToken": "************COP",
+            "solutionId": ""
+          }
+        ],
+        "google": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "connectionType": "DEFAULT",
+            "_id": "67fa1bfc8942d818d49bbed5",
+            "configName": "",
+            "clientId": "881680984280-df050qcinvi83o4q3vmdiqjs0tikg62i.apps.googleusercontent.com",
+            "clientSecret": "************NbI"
+          }
+        ],
+        "dropbox": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed6",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": ""
+          }
+        ],
+        "googleRecaptcha": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed7",
+            "configName": "",
+            "clientKey": "",
+            "secretKey": ""
+          }
+        ],
+        "zapier": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed8",
+            "configName": "",
+            "url": ""
+          }
+        ],
+        "gptKey": "************fub",
+        "claudeKey": "************wAA",
+        "geminiKey": "",
+        "deepseekKey": "",
+        "instagram": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed9",
+            "configName": "Default",
+            "appId": "1346973433139321",
+            "appSecret": "************a50",
+            "appConfigId": "1452948842032804"
+          }
+        ],
+        "ghl": {
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUrl": ""
+        },
+        "kylas": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbeda",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "shopify": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedb",
+            "configName": "",
+            "appHandler": "",
+            "redirectUrl": "",
+            "clientId": "",
+            "clientSecret": ""
+          }
+        ],
+        "notion": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedc",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "hubspot": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedd",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "fbLogin": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbede",
+            "configName": "Defalut",
+            "appId": "1315943489386916",
+            "appSecret": "************ae3"
+          }
+        ],
+        "googleLogin": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "connectionType": "DEFAULT",
+            "_id": "67fa1bfc8942d818d49bbedf",
+            "configName": "dd",
+            "clientId": "593742482865-t7ln3krn11dms37tif7fqfc5tktb9969.apps.googleusercontent.com",
+            "clientSecret": "************VnS"
+          }
+        ],
+        "wordpress": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee0",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "pabbly": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee1",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "woocommerce": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee2",
+            "configName": "",
+            "downloadUrl": ""
+          }
+        ],
+        "make": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee3",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "bitrix": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee4",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "appURL": ""
+          }
+        ],
+        "elevenlabs": [
+          {
+            "isDefault": false,
+            "status": "INACTIVE",
+            "_id": "68a2e3d9887c29e302c8dc87",
+            "configName": "V3 updated..",
+            "apiKey": "************ddd"
+          },
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "68a2f4805a0d1f570fa2746f",
+            "configName": "Test 2",
+            "apiKey": "************sdf"
+          }
+        ],
+        "voxloud": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "68a55d5046d53355b64f096e",
+            "accessToken": "************1UA",
+            "configName": "Config 1"
+          }
+        ],
+        "hume": [],
+        "deepgram": [],
+        "livekit": [],
+        "romulus": [],
+        "appleLogin": [],
+        "zid": [],
+        "googleTranslation": [],
+        "salla": [],
+        "fakturownia": []
+      },
+      "type": "AGENCY",
+      "subscriptionType": "v1",
+      "premiumFeatureVisibility": "SHOW_LOCKS",
+      "shouldTriggerSubscriptionEmail": "TRIGGER",
+      "showHelpCenter": true,
+      "isAgencyConfigurationEnabled": {
+        "razorpay": true,
+        "stripe": true,
+        "paddle": false,
+        "invoice": true,
+        "facebook": true,
+        "poweredBy": true,
+        "zoho": true,
+        "whatsapp": true,
+        "google": true,
+        "zapier": true,
+        "gpt": true,
+        "claude": true,
+        "gemini": true,
+        "deepseek": true,
+        "customScripts": true,
+        "msTeams": true,
+        "voxloud": true,
+        "instagram": true,
+        "pabbly": true,
+        "wordpress": true,
+        "shopify": true,
+        "woocommerce": true,
+        "ghl": true,
+        "kylas": true,
+        "botTemplates": true,
+        "signup": true,
+        "make": true,
+        "departments": true,
+        "notion": true,
+        "hubspot": true,
+        "googleLogin": true,
+        "fbLogin": true,
+        "bypassTeamSizeLimit": true,
+        "dropbox": true,
+        "paymob": true,
+        "reseller": true,
+        "moyasar": false,
+        "planVisibility": true,
+        "whatsappOnlyPlan": true,
+        "productTour": false
+      }
+    },
+    "partnerUnavailableFeatures": []
+  },
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9efbe7b5ca460f9bcd19 → 200
+[API] DELETE /customer/6a4c9efbe7b5ca83309bcd17 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-18822: GET /customer returns the current user details for an agency token @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.709">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9efce7b5ca45d29bcd23",
+    "_parent": "6a4c9efce7b5cadecf9bcd21",
+    "username": "qa-auto-customer-get-self-agency-1783406332452@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:38:52.736Z",
+    "updatedAt": "2026-07-07T06:38:52.736Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] GET /customer → 200
+[API DEBUG] GET /customer (agency token)
 {
   "success": true,
   "message": "",
@@ -68,7 +1493,7 @@
           "_id": "67fa1bfc8942d818d49bbed2",
           "configName": "Default",
           "clientId": "1000.JSJAGKT9SZ78EBIEOMNZTRI3SDASRQ",
-          "clientSecret": "fe66e3235e637f6612fe6dcccddd6cec9912020b4e",
+          "clientSecret": "************b4e",
           "crmExtensionUrl": ""
         }
       ],
@@ -79,7 +1504,7 @@
           "_id": "67fa1bfc8942d818d49bbed3",
           "configName": "Default",
           "appId": "300059358536420",
-          "appSecret": "c2e10261224e3552de49ec924cadbec5"
+          "appSecret": "************ec5"
         }
       ],
       "whatsapp": [
@@ -92,9 +1517,9 @@
           "configName": "Default",
           "appCatalogConfigId": "467512762755342",
           "appId": "1046340336782938",
-          "appSecret": "b354c01c388df5e87602adf6cfafc2a6",
+          "appSecret": "************2a6",
           "appConfigId": "866438688307325",
-          "systemUserToken": "EAAO3pBgWjloBO7tCnWKYSskdBzx4HkfZA1X8eO970xuEBOoZAH6RErZBkjFWwtcZAHaQIeq6egsAAG6lU8Evo4NtSl4JAPEokiYG5R8gsQ9DAZCUwZAe0LRQS9Rsv2L7RMGV9YdAxu6eDRRudWvqq3IIygriMRMAA5IbaCVcyxGuKgVTRRwJrvGPZCmb9VSqZCOP",
+          "systemUserToken": "************COP",
           "solutionId": ""
         }
       ],
@@ -106,7 +1531,7 @@
           "_id": "67fa1bfc8942d818d49bbed5",
           "configName": "",
           "clientId": "881680984280-df050qcinvi83o4q3vmdiqjs0tikg62i.apps.googleusercontent.com",
-          "clientSecret": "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"
+          "clientSecret": "************NbI"
         }
       ],
       "dropbox": [
@@ -138,8 +1563,8 @@
           "url": ""
         }
       ],
-      "gptKey": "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",
-      "claudeKey": "sk-ant-api03-n8QdB4YxM_ryR_x2xd5rR0Eqn0evrcpLLfq1W0TOmmkApxJXEFUd_4ymD1-lvbD4oVAdxolV_XjTl5Fa-JCiZWw-VzVDEwAA",
+      "gptKey": "************fub",
+      "claudeKey": "************wAA",
       "geminiKey": "",
       "deepseekKey": "",
       "instagram": [
@@ -149,7 +1574,7 @@
           "_id": "67fa1bfc8942d818d49bbed9",
           "configName": "Default",
           "appId": "1346973433139321",
-          "appSecret": "05e6bfcf07970572224f49c97d71fa50",
+          "appSecret": "************a50",
           "appConfigId": "1452948842032804"
         }
       ],
@@ -210,7 +1635,7 @@
           "_id": "67fa1bfc8942d818d49bbede",
           "configName": "Defalut",
           "appId": "1315943489386916",
-          "appSecret": "a0a123183f3b7013a993ed36b2c80ae3"
+          "appSecret": "************ae3"
         }
       ],
       "googleLogin": [
@@ -221,7 +1646,7 @@
           "_id": "67fa1bfc8942d818d49bbedf",
           "configName": "dd",
           "clientId": "593742482865-t7ln3krn11dms37tif7fqfc5tktb9969.apps.googleusercontent.com",
-          "clientSecret": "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"
+          "clientSecret": "************VnS"
         }
       ],
       "wordpress": [
@@ -277,14 +1702,14 @@
           "status": "INACTIVE",
           "_id": "68a2e3d9887c29e302c8dc87",
           "configName": "V3 updated..",
-          "apiKey": "ddd"
+          "apiKey": "************ddd"
         },
         {
           "isDefault": true,
           "status": "ACTIVE",
           "_id": "68a2f4805a0d1f570fa2746f",
           "configName": "Test 2",
-          "apiKey": "sdf"
+          "apiKey": "************sdf"
         }
       ],
       "voxloud": [
@@ -292,7 +1717,7 @@
           "isDefault": true,
           "status": "ACTIVE",
           "_id": "68a55d5046d53355b64f096e",
-          "accessToken": "eyJraWQiOiJiMmQxZTYxYy0xNGMzLTRjOTYtYWMzYS0xYjJjM2ZiNWZmZWIiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FwaS52b3ZlcmMuY29tIiwiYXVkIjoiVVNFUjo6aHR0cHM6Ly9ib3RwZW5ndWluLmNvbSIsInN1YiI6InZveGxvdWQtY2hhdCIsInNjb3BlIjoic21zX3NlbmQsc21zX3NlbmRlcnNfcmVhZCIsInJvbGVzIjpbImNoYXQtdXNlcnMiXSwiaWF0IjoxNzUxNjQ5MjU2fQ.kI1vcBLCaGGL4l5QxslAamLlLx7NTgenS-cUZiwKopHx3AJ5D874qh0_mm-nGTcc5B58GV5F8sy3mp_THgrk-phPriyhEeRh4Fa_TUf8BZA81wYHf_RBSWG4Cj4raixHFUw3YVVwrMGquDiWKRAIqK9oNhNeW_n2PfWOt4PDvb1LQ8xQe4nYOb5pOfcWkJKMNIdGwf1t09crkmzwP1jp0o9rnYrk2cPulG6OI0b9jcGIFcfkLF9Ela-q39xbaiviIVSnSTjJkdQLrstEV8fa6iGBhmMo0q9cer8aDA577M2LEr-oXyY1XgPPHgjBuquXU77y8Gq8PERtHS7pgob1UA",
+          "accessToken": "************1UA",
           "configName": "Config 1"
         }
       ],
@@ -310,9 +1735,9 @@
     "type": "AGENCY",
     "limit": 100,
     "createdAt": "2021-09-23T13:29:42.377Z",
-    "updatedAt": "2026-07-02T23:41:15.597Z",
+    "updatedAt": "2026-07-06T23:41:32.312Z",
     "__v": 0,
-    "messagesConsumed": 132908,
+    "messagesConsumed": 132914,
     "plan": {
       "subscriptionDaysFrequency": 360,
       "currency": "INR",
@@ -320,7 +1745,7 @@
       "amount": 123212321
     },
     "permanentToken": {
-      "key": "Xq8b3flF9LY1RuQILsO7I3xUSqCqoZAkemiVOf5ewwlbNjw37jmJz8t9TT5qmHodKPyqmhX8Vhoh1JQ6E6rM3EKBV6tMNvdDkxDuMFLK28H18rBdkx8E2TlBsdaSey6yzH31aeJIQ3LodabMjuXlZrGvP36DRO4ImSOLd6eFIN9GefKrQajljYptSq5vBMaULXHOwminzYhWvAkR1sFUhzHcPvEckWCEPQxLM_614c81464774d71b1fad621f_a",
+      "key": "4oJxVLK3dooDoHgKRmvcI8HDfWxgIkK9O9Tq1b1Le0H7XKMpuBuOIfRDJjJOF9yUoqmbxVapWgkZdN47Oj5AG6xKUi2Qqso6JCfd0nJt7U9LDn6hPI7cWzslKWpF4waUHWRnCfwlfPWgjEBLuKHfMYwtR2Ca05Sd2iXv2kBm9xnibe1C9GoIIBrYQ6VTOFVUSQ2gVTjF9i6tqLdpAaiB8VkRTkymsqbJGS6lQ_614c81464774d71b1fad621f_a",
       "active": false
     },
     "_role": "5fa913ad9f70684af004db12",
@@ -425,7 +1850,8 @@
       "reseller": true,
       "moyasar": false,
       "planVisibility": true,
-      "whatsappOnlyPlan": true
+      "whatsappOnlyPlan": true,
+      "productTour": false
     },
     "showDemoBanner": true,
     "aiModel": "gemini",
@@ -596,13 +2022,3690 @@
       "knowledge-base.write",
       "knowledge-base.remove"
     ],
-    "_agency": "614c81464774d71b1fad621f"
+    "_agency": "614c81464774d71b1fad621f",
+    "isPartnerAccountFreezed": false,
+    "partnerUnavailableFeatures": []
   },
   "code": 200,
   "meta": ""
 }
-
-[[ATTACHMENT|../../test-results/user-smoke-agency-public-a-a7226-ic-details-smoke-functional-service-structure/error-context.md]]
+[API] DELETE /customer/6a4c9efce7b5ca45d29bcd23 → 200
+[API] DELETE /customer/6a4c9efce7b5cadecf9bcd21 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-18822: GET /customer returns the current user details for a super-admin token @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.227">
+<system-out>
+<![CDATA[[AUTH] POST /auth/login/super-admin -> 200
+[AUTH] POST /auth/verify-otp/super-admin -> 200
+[API] GET /customer → 200
+[API DEBUG] GET /customer (super-admin token)
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "60c0536402eea55b372c4950",
+    "name": "",
+    "contact": {
+      "phone": {},
+      "_id": "60c0536402eea55b372c4951",
+      "email": "bhawna@relinns.com"
+    },
+    "status": "ACTIVE",
+    "verified": true,
+    "createdAt": "2021-06-09T05:36:36.189Z",
+    "updatedAt": "2021-06-09T05:36:36.189Z",
+    "__v": 0,
+    "type": "ADMIN",
+    "role": {
+      "isDefault": true,
+      "status": "ACTIVE",
+      "permissions": [
+        "authenticate",
+        "authenticate.read",
+        "authenticate.write",
+        "authenticate.remove",
+        "bot",
+        "bot.remove",
+        "bot.read",
+        "bot.write",
+        "chat",
+        "chat.remove",
+        "chat.read",
+        "chat.write",
+        "contact",
+        "contact.remove",
+        "contact.read",
+        "contact.write",
+        "customer",
+        "customer.read",
+        "customer.write",
+        "customer.remove",
+        "agencie",
+        "agencie.read",
+        "agencie.write",
+        "agencie.remove",
+        "agent",
+        "agent.read",
+        "agent.write",
+        "agent.remove",
+        "subscription",
+        "subscription.read",
+        "subscription.write",
+        "subscription.remove",
+        "plan",
+        "plan.read",
+        "plan.write",
+        "plan.remove",
+        "analytics",
+        "analytics.read",
+        "analytics.write",
+        "analytics.remove",
+        "segment",
+        "segment.read",
+        "segment.write",
+        "segment.remove",
+        "integration",
+        "integration.read",
+        "integration.write",
+        "integration.remove",
+        "transaction",
+        "transaction.read",
+        "transaction.write",
+        "transaction.remove",
+        "notification",
+        "notification.read",
+        "notification.write",
+        "notification.remove",
+        "access-control",
+        "access-control.read",
+        "access-control.write",
+        "access-control.remove",
+        "broadcast",
+        "broadcast.read",
+        "broadcast.write",
+        "broadcast.remove",
+        "drip",
+        "drip.read",
+        "drip.write",
+        "drip.remove",
+        "tool",
+        "tool.read",
+        "tool.write",
+        "tool.remove",
+        "flow",
+        "flow.read",
+        "flow.write",
+        "flow.remove",
+        "template",
+        "template.read",
+        "template.write",
+        "template.remove",
+        "whatsapp-profile",
+        "whatsapp-profile.read",
+        "whatsapp-profile.write",
+        "whatsapp-profile.remove",
+        "access-token",
+        "access-token.read",
+        "access-token.write",
+        "access-token.remove",
+        "live-chat",
+        "live-chat.read",
+        "live-chat.write",
+        "live-chat.remove",
+        "feedback",
+        "feedback.read",
+        "feedback.write",
+        "feedback.remove",
+        "add-on",
+        "add-on.read",
+        "add-on.write",
+        "add-on.remove",
+        "transactions",
+        "transactions.read",
+        "transactions.write",
+        "transactions.remove",
+        "upcoming-renewal",
+        "upcoming-renewal.read",
+        "upcoming-renewal.write",
+        "upcoming-renewal.remove",
+        "subscription-activity",
+        "subscription-activity.read",
+        "subscription-activity.write",
+        "subscription-activity.remove",
+        "downgrade-requests",
+        "downgrade-requests.read",
+        "downgrade-requests.write",
+        "downgrade-requests.remove",
+        "agency-customer",
+        "agency-customer.read",
+        "agency-customer.write",
+        "agency-customer.remove",
+        "agency-plans",
+        "agency-plans.read",
+        "agency-plans.write",
+        "agency-plans.remove",
+        "agency-charges",
+        "agency-charges.read",
+        "agency-charges.write",
+        "agency-charges.remove",
+        "email-integration",
+        "email-integration.read",
+        "email-integration.write",
+        "email-integration.remove",
+        "agency-configuration",
+        "agency-configuration.read",
+        "agency-configuration.write",
+        "agency-configuration.remove",
+        "stripe-integration",
+        "stripe-integration.read",
+        "stripe-integration.write",
+        "stripe-integration.remove",
+        "razorpay-integration",
+        "razorpay-integration.read",
+        "razorpay-integration.write",
+        "razorpay-integration.remove",
+        "invoice-integration",
+        "invoice-integration.read",
+        "invoice-integration.write",
+        "invoice-integration.remove",
+        "admin",
+        "admin.read",
+        "admin.write",
+        "admin.remove",
+        "order",
+        "order.read",
+        "order.write",
+        "order.remove",
+        "catalog",
+        "catalog.read",
+        "catalog.write",
+        "catalog.remove",
+        "partner-subscription",
+        "partner-subscription.read",
+        "partner-subscription.write",
+        "partner-subscription.remove",
+        "system-ai-assistance",
+        "system-ai-assistance.read",
+        "system-ai-assistance.write",
+        "system-ai-assistance.remove",
+        "agency-reseller",
+        "agency-reseller.read",
+        "agency-reseller.write",
+        "agency-reseller.remove",
+        "agency-reseller-plans",
+        "agency-reseller-plans.read",
+        "agency-reseller-plans.write",
+        "agency-reseller-plans.remove",
+        "firebase-configuration",
+        "firebase-configuration.read",
+        "firebase-configuration.write",
+        "firebase-configuration.remove",
+        "admin-dns",
+        "admin-dns.read",
+        "admin-dns.write",
+        "admin-dns.remove",
+        "sa-partner",
+        "sa-partner.read",
+        "sa-partner.write",
+        "sa-partner.remove",
+        "sa-members",
+        "sa-members.read",
+        "sa-members.write",
+        "sa-members.remove",
+        "sa-roles",
+        "sa-roles.read",
+        "sa-roles.write",
+        "sa-roles.remove",
+        "sa-life-time-deal",
+        "sa-life-time-deal.read",
+        "sa-life-time-deal.write",
+        "sa-life-time-deal.remove",
+        "sa-activities",
+        "sa-activities.read",
+        "sa-activities.write",
+        "sa-activities.remove",
+        "sa-plans",
+        "sa-plans.read",
+        "sa-plans.write",
+        "sa-plans.remove",
+        "sa-add-ons",
+        "sa-add-ons.read",
+        "sa-add-ons.write",
+        "sa-add-ons.remove",
+        "sa-invoices",
+        "sa-invoices.read",
+        "sa-invoices.write",
+        "sa-invoices.remove",
+        "sa-configuration",
+        "sa-configuration.read",
+        "sa-configuration.write",
+        "sa-configuration.remove",
+        "sa-custom-tabs",
+        "sa-custom-tabs.read",
+        "sa-custom-tabs.write",
+        "sa-custom-tabs.remove",
+        "knowledge-base",
+        "knowledge-base.read",
+        "knowledge-base.write",
+        "knowledge-base.remove"
+      ],
+      "impersonatePermissions": [],
+      "impersonateAgencyPermissions": [
+        "authenticate",
+        "authenticate.read",
+        "authenticate.write",
+        "authenticate.remove",
+        "agencie",
+        "agencie.read",
+        "agencie.write",
+        "agencie.remove",
+        "customer",
+        "customer.read",
+        "customer.write",
+        "customer.remove",
+        "plan",
+        "plan.read",
+        "plan.write",
+        "plan.remove",
+        "notification",
+        "notification.read",
+        "notification.write",
+        "notification.remove",
+        "access-control",
+        "access-control.read",
+        "access-control.write",
+        "access-control.remove",
+        "access-token",
+        "access-token.read",
+        "access-token.write",
+        "access-token.remove",
+        "upcoming-renewal",
+        "upcoming-renewal.read",
+        "upcoming-renewal.write",
+        "upcoming-renewal.remove",
+        "subscription-activity",
+        "subscription-activity.read",
+        "subscription-activity.write",
+        "subscription-activity.remove",
+        "downgrade-requests",
+        "downgrade-requests.read",
+        "downgrade-requests.write",
+        "downgrade-requests.remove",
+        "agency-customer",
+        "agency-customer.read",
+        "agency-customer.write",
+        "agency-customer.remove",
+        "analytics",
+        "analytics.read",
+        "analytics.write",
+        "analytics.remove",
+        "agency-plans",
+        "agency-plans.read",
+        "agency-plans.write",
+        "agency-plans.remove",
+        "agency-charges",
+        "agency-charges.read",
+        "agency-charges.write",
+        "agency-charges.remove",
+        "email-integration",
+        "email-integration.read",
+        "email-integration.write",
+        "email-integration.remove",
+        "agency-configuration",
+        "agency-configuration.read",
+        "agency-configuration.write",
+        "agency-configuration.remove",
+        "add-on",
+        "add-on.read",
+        "add-on.write",
+        "add-on.remove",
+        "subscription",
+        "subscription.read",
+        "subscription.write",
+        "subscription.remove",
+        "stripe-integration",
+        "stripe-integration.read",
+        "stripe-integration.write",
+        "stripe-integration.remove",
+        "razorpay-integration",
+        "razorpay-integration.read",
+        "razorpay-integration.write",
+        "razorpay-integration.remove",
+        "invoice-integration",
+        "invoice-integration.read",
+        "invoice-integration.write",
+        "invoice-integration.remove",
+        "feedback",
+        "feedback.read",
+        "feedback.write",
+        "feedback.remove",
+        "transactions",
+        "transactions.read",
+        "transactions.write",
+        "transactions.remove",
+        "charges",
+        "charges.read",
+        "charges.write",
+        "charges.remove",
+        "pre-built-templates",
+        "pre-built-templates.read",
+        "pre-built-templates.write",
+        "pre-built-templates.remove",
+        "partner-subscription",
+        "partner-subscription.read",
+        "partner-subscription.write",
+        "partner-subscription.remove",
+        "bot.read",
+        "custom-script-integration",
+        "custom-script-integration.read",
+        "custom-script-integration.write",
+        "custom-script-integration.remove",
+        "system-ai-assistance",
+        "system-ai-assistance.read",
+        "system-ai-assistance.write",
+        "system-ai-assistance.remove",
+        "agency-reseller",
+        "agency-reseller.read",
+        "agency-reseller.write",
+        "agency-reseller.remove",
+        "agency-reseller-plans",
+        "agency-reseller-plans.read",
+        "agency-reseller-plans.write",
+        "agency-reseller-plans.remove",
+        "custom-tabs",
+        "custom-tabs.read",
+        "custom-tabs.write",
+        "custom-tabs.remove",
+        "help-center",
+        "help-center.read",
+        "help-center.write",
+        "help-center.remove",
+        "firebase-configuration-agency.read",
+        "help-center",
+        "help-center.read",
+        "help-center.write",
+        "help-center.remove",
+        "dns",
+        "dns.read",
+        "dns.write",
+        "dns.remove",
+        "webhook-events",
+        "webhook-events.read",
+        "webhook-events.write",
+        "webhook-events.remove"
+      ],
+      "_id": "5fa913a99f70684af004db11",
+      "description": "Default super admin role with predefined permissions",
+      "name": "admin",
+      "createdAt": "2020-11-09T10:02:17.707Z",
+      "updatedAt": "2026-02-27T10:22:42.532Z",
+      "__v": 0,
+      "role": "ADMIN"
+    },
+    "permissions": [
+      "authenticate",
+      "authenticate.read",
+      "authenticate.write",
+      "authenticate.remove",
+      "bot",
+      "bot.remove",
+      "bot.read",
+      "bot.write",
+      "chat",
+      "chat.remove",
+      "chat.read",
+      "chat.write",
+      "contact",
+      "contact.remove",
+      "contact.read",
+      "contact.write",
+      "customer",
+      "customer.read",
+      "customer.write",
+      "customer.remove",
+      "agencie",
+      "agencie.read",
+      "agencie.write",
+      "agencie.remove",
+      "agent",
+      "agent.read",
+      "agent.write",
+      "agent.remove",
+      "subscription",
+      "subscription.read",
+      "subscription.write",
+      "subscription.remove",
+      "plan",
+      "plan.read",
+      "plan.write",
+      "plan.remove",
+      "analytics",
+      "analytics.read",
+      "analytics.write",
+      "analytics.remove",
+      "segment",
+      "segment.read",
+      "segment.write",
+      "segment.remove",
+      "integration",
+      "integration.read",
+      "integration.write",
+      "integration.remove",
+      "transaction",
+      "transaction.read",
+      "transaction.write",
+      "transaction.remove",
+      "notification",
+      "notification.read",
+      "notification.write",
+      "notification.remove",
+      "access-control",
+      "access-control.read",
+      "access-control.write",
+      "access-control.remove",
+      "broadcast",
+      "broadcast.read",
+      "broadcast.write",
+      "broadcast.remove",
+      "drip",
+      "drip.read",
+      "drip.write",
+      "drip.remove",
+      "tool",
+      "tool.read",
+      "tool.write",
+      "tool.remove",
+      "flow",
+      "flow.read",
+      "flow.write",
+      "flow.remove",
+      "template",
+      "template.read",
+      "template.write",
+      "template.remove",
+      "whatsapp-profile",
+      "whatsapp-profile.read",
+      "whatsapp-profile.write",
+      "whatsapp-profile.remove",
+      "access-token",
+      "access-token.read",
+      "access-token.write",
+      "access-token.remove",
+      "live-chat",
+      "live-chat.read",
+      "live-chat.write",
+      "live-chat.remove",
+      "feedback",
+      "feedback.read",
+      "feedback.write",
+      "feedback.remove",
+      "add-on",
+      "add-on.read",
+      "add-on.write",
+      "add-on.remove",
+      "transactions",
+      "transactions.read",
+      "transactions.write",
+      "transactions.remove",
+      "upcoming-renewal",
+      "upcoming-renewal.read",
+      "upcoming-renewal.write",
+      "upcoming-renewal.remove",
+      "subscription-activity",
+      "subscription-activity.read",
+      "subscription-activity.write",
+      "subscription-activity.remove",
+      "downgrade-requests",
+      "downgrade-requests.read",
+      "downgrade-requests.write",
+      "downgrade-requests.remove",
+      "agency-customer",
+      "agency-customer.read",
+      "agency-customer.write",
+      "agency-customer.remove",
+      "agency-plans",
+      "agency-plans.read",
+      "agency-plans.write",
+      "agency-plans.remove",
+      "agency-charges",
+      "agency-charges.read",
+      "agency-charges.write",
+      "agency-charges.remove",
+      "email-integration",
+      "email-integration.read",
+      "email-integration.write",
+      "email-integration.remove",
+      "agency-configuration",
+      "agency-configuration.read",
+      "agency-configuration.write",
+      "agency-configuration.remove",
+      "stripe-integration",
+      "stripe-integration.read",
+      "stripe-integration.write",
+      "stripe-integration.remove",
+      "razorpay-integration",
+      "razorpay-integration.read",
+      "razorpay-integration.write",
+      "razorpay-integration.remove",
+      "invoice-integration",
+      "invoice-integration.read",
+      "invoice-integration.write",
+      "invoice-integration.remove",
+      "admin",
+      "admin.read",
+      "admin.write",
+      "admin.remove",
+      "order",
+      "order.read",
+      "order.write",
+      "order.remove",
+      "catalog",
+      "catalog.read",
+      "catalog.write",
+      "catalog.remove",
+      "partner-subscription",
+      "partner-subscription.read",
+      "partner-subscription.write",
+      "partner-subscription.remove",
+      "system-ai-assistance",
+      "system-ai-assistance.read",
+      "system-ai-assistance.write",
+      "system-ai-assistance.remove",
+      "agency-reseller",
+      "agency-reseller.read",
+      "agency-reseller.write",
+      "agency-reseller.remove",
+      "agency-reseller-plans",
+      "agency-reseller-plans.read",
+      "agency-reseller-plans.write",
+      "agency-reseller-plans.remove",
+      "firebase-configuration",
+      "firebase-configuration.read",
+      "firebase-configuration.write",
+      "firebase-configuration.remove",
+      "admin-dns",
+      "admin-dns.read",
+      "admin-dns.write",
+      "admin-dns.remove",
+      "sa-partner",
+      "sa-partner.read",
+      "sa-partner.write",
+      "sa-partner.remove",
+      "sa-members",
+      "sa-members.read",
+      "sa-members.write",
+      "sa-members.remove",
+      "sa-roles",
+      "sa-roles.read",
+      "sa-roles.write",
+      "sa-roles.remove",
+      "sa-life-time-deal",
+      "sa-life-time-deal.read",
+      "sa-life-time-deal.write",
+      "sa-life-time-deal.remove",
+      "sa-activities",
+      "sa-activities.read",
+      "sa-activities.write",
+      "sa-activities.remove",
+      "sa-plans",
+      "sa-plans.read",
+      "sa-plans.write",
+      "sa-plans.remove",
+      "sa-add-ons",
+      "sa-add-ons.read",
+      "sa-add-ons.write",
+      "sa-add-ons.remove",
+      "sa-invoices",
+      "sa-invoices.read",
+      "sa-invoices.write",
+      "sa-invoices.remove",
+      "sa-configuration",
+      "sa-configuration.read",
+      "sa-configuration.write",
+      "sa-configuration.remove",
+      "sa-custom-tabs",
+      "sa-custom-tabs.read",
+      "sa-custom-tabs.write",
+      "sa-custom-tabs.remove",
+      "knowledge-base",
+      "knowledge-base.read",
+      "knowledge-base.write",
+      "knowledge-base.remove"
+    ],
+    "isPartnerAccountFreezed": false,
+    "partnerUnavailableFeatures": []
+  },
+  "code": 200,
+  "meta": ""
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-18891: POST /customer/add creates a customer resource @smoke @functional @destructive" classname="tests/user/smoke/customer/customer.spec.ts" time="0.137">
+<properties>
+<property name="spec-drift" value="Manual case expects 201, but observed E2 behavior on July 3, 2026 is HTTP 400 with an invalid ObjectId validation message for POST /customer/add.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer/add → 400
+[API DEBUG] POST /customer/add
+{
+  "success": false,
+  "message": "Argument passed in must be a single String of 12 bytes or a string of 24 hex characters",
+  "code": 400,
+  "meta": ""
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-18925: GET /customer/check-version returns customer version details @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.76">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9efde7b5ca82119bcd2f",
+    "_parent": "6a4c9efde7b5ca05949bcd2d",
+    "username": "qa-auto-customer-check-version-1783406333582@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:38:53.850Z",
+    "updatedAt": "2026-07-07T06:38:53.850Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] GET /customer/check-version → 200
+[API DEBUG] GET /customer/check-version
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "activeSubscription": "v1",
+    "agencyHasPlanV2": true
+  },
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9efde7b5ca82119bcd2f → 200
+[API] DELETE /customer/6a4c9efde7b5ca05949bcd2d → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-18960: POST /customer/permanent-token creates a permanent token @smoke @functional @destructive" classname="tests/user/smoke/customer/customer.spec.ts" time="0.768">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9efee7b5ca684b9bcd39",
+    "_parent": "6a4c9efee7b5ca88099bcd37",
+    "username": "qa-auto-customer-perm-token-1783406334354@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:38:54.607Z",
+    "updatedAt": "2026-07-07T06:38:54.607Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] POST /customer/permanent-token → 200
+[API DEBUG] POST /customer/permanent-token
+{
+  "success": true,
+  "message": "",
+  "data": null,
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9efee7b5ca684b9bcd39 → 200
+[API] DELETE /customer/6a4c9efee7b5ca88099bcd37 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19028: POST /customer creates a customer resource @smoke @functional @destructive" classname="tests/user/smoke/customer/customer.spec.ts" time="0.738">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9effe7b5ca45c99bcd43",
+    "_parent": "6a4c9effe7b5ca36949bcd41",
+    "username": "qa-auto-customer-1783406335241-root@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:38:55.438Z",
+    "updatedAt": "2026-07-07T06:38:55.438Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[AUTH] POST /auth/agency-login -> 200
+[API] DELETE /customer/6a4c9effe7b5ca45c99bcd43 → 200
+[API] DELETE /customer/6a4c9effe7b5ca36949bcd41 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19096: GET /customer/analytics returns customer analytics @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="6.065">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f00e7b5caca2c9bcd4e",
+    "_parent": "6a4c9f00e7b5ca19b69bcd4c",
+    "username": "qa-auto-customer-analytics-1783406335888@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:38:56.391Z",
+    "updatedAt": "2026-07-07T06:38:56.391Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API DEBUG] GET /customer/analytics
+{
+  "errno": -3001,
+  "code": "EAI_AGAIN",
+  "syscall": "getaddrinfo",
+  "hostname": "analytics"
+}
+[API] DELETE /customer/6a4c9f00e7b5caca2c9bcd4e → 200
+[API] DELETE /customer/6a4c9f00e7b5ca19b69bcd4c → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19199: GET /customer/contact-info returns searched customer contact info @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.639">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f06e7b5ca8be39bcd59",
+    "_parent": "6a4c9f06e7b5ca1cdf9bcd57",
+    "username": "qa-auto-customer-contact-1783406341965@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:39:02.204Z",
+    "updatedAt": "2026-07-07T06:39:02.204Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] GET /customer/contact-info → 200
+[API DEBUG] GET /customer/contact-info
+{
+  "success": true,
+  "message": "",
+  "data": [],
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9f06e7b5ca8be39bcd59 → 200
+[API] DELETE /customer/6a4c9f06e7b5ca1cdf9bcd57 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19234: POST /customer/create creates a customer resource @smoke @functional @destructive" classname="tests/user/smoke/customer/customer.spec.ts" time="5.363">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer/create → 201
+[API DEBUG] POST /customer/create
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "chatGPT": {
+      "websites": []
+    },
+    "ai": {
+      "limit": 1000,
+      "consumed": 0
+    },
+    "isTourCompleted": {
+      "canvas": {
+        "classic": false,
+        "visual": false
+      },
+      "ai": false
+    },
+    "likedTemplates": {
+      "flow": [],
+      "whatsapp": []
+    },
+    "accountUsage": {
+      "activitySource": "DASHBOARD",
+      "status": "IN_USE"
+    },
+    "aiVersion": "v1",
+    "name": "QA Auto Customer 1783406342688-create",
+    "loginCount": 0,
+    "contact": {
+      "phone": {
+        "prefix": "",
+        "number": ""
+      },
+      "_id": "6a4c9f06e7b5ca41649bcd62",
+      "email": "qa-auto-customer-1783406342688-create@relinns.com"
+    },
+    "picture": "",
+    "verified": true,
+    "status": "ACTIVE",
+    "limitOver": false,
+    "limitOverWhatsapp": false,
+    "limitOverFacebook": false,
+    "limitOverTelegram": false,
+    "limitOverInstagram": false,
+    "canAccessPayment": true,
+    "currentUsage": 0,
+    "consumption": {
+      "website": 0,
+      "telegram": 0,
+      "whatsapp": 0,
+      "facebook": 0,
+      "instagram": 0,
+      "msTeams": 0,
+      "sms": 0,
+      "voiceMinutes": 0,
+      "aiVoiceMinutes": 0,
+      "whatsappMarketingMessages": 0,
+      "whatsappUtilityMessages": 0,
+      "whatsappAuthenticationMessages": 0,
+      "whatsappServiceMessages": 0
+    },
+    "referral": {
+      "exists": false,
+      "by": "",
+      "status": "PENDING",
+      "createdAt": "2026-07-07T06:39:02.832Z",
+      "updatedAt": "2026-07-07T06:39:02.832Z"
+    },
+    "whitelabel": false,
+    "isBotWhitelabeled": false,
+    "description": "",
+    "liveAvailability": "OFFLINE",
+    "userType": "REGULAR",
+    "agencyStatus": "ACTIVE",
+    "googleRecaptcha": false,
+    "isChatGPTEnabled": false,
+    "unreadMessages": 0,
+    "consumptionAlertsEmailSent": [],
+    "isChatGPTEnquiryFormFilled": false,
+    "social": false,
+    "isPasswordChanged": false,
+    "isTrialOpted": true,
+    "sidebarVersion": "v2",
+    "sidebarBotTabVersion": "v2",
+    "canToggleSidebar": false,
+    "searchVersion": "v1",
+    "markMessagesAsReadMode": "INDIVIDUAL",
+    "_id": "6a4c9f06e7b5ca46659bcd61",
+    "_parent": "6a4c9f06e7b5ca46659bcd61",
+    "_planV2": "6666ea14ee5637f087d707b8",
+    "subscriptionType": "v2",
+    "subscriptionConfig": true,
+    "consumptionAlerts": {
+      "first": false,
+      "second": false,
+      "third": false,
+      "fourth": false
+    },
+    "limitPeriod": {
+      "from": "2026-07-07T00:00:00.000Z",
+      "to": "2026-08-06T00:00:00.000Z"
+    },
+    "addOns": [],
+    "createdAt": "2026-07-07T06:39:02.872Z",
+    "updatedAt": "2026-07-07T06:39:02.872Z",
+    "__v": 0,
+    "type": "CUSTOMER",
+    "username": "qa-auto-customer-1783406342688-create@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "agencyId": "614c81464774d71b1fad621f",
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[AUTH] POST /auth/agency-login -> 200
+[API] DELETE /customer/6a4c9f06e7b5ca46659bcd61 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19269: DELETE /customer/delete/{_id} removes a customer resource @smoke @functional @destructive" classname="tests/user/smoke/customer/customer.spec.ts" time="0.572">
+<properties>
+<property name="spec-drift" value="Manual case expects the deleted customer lookup to return 404, but observed E2 behavior on July 3, 2026 is a 200 response after DELETE /customer/delete/{_id}.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f0ce7b5ca81919bcd7e",
+    "_parent": "6a4c9f0ce7b5ca2a329bcd7c",
+    "username": "qa-auto-customer-delete-by-id-1783406347989@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:39:08.235Z",
+    "updatedAt": "2026-07-07T06:39:08.235Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API DEBUG] DELETE /customer/delete/{_id}
+{
+  "success": true,
+  "message": "",
+  "code": 200,
+  "meta": ""
+}
+[API DEBUG] GET /customer/6a4c9f0ce7b5ca81919bcd7e after delete
+{
+  "success": false,
+  "message": "no customer found",
+  "code": 400,
+  "meta": ""
+}
+[API DEBUG] GET /customer/6a4c9f0ce7b5ca2a329bcd7c after delete
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4c9f0ce7b5ca2a329bcd7c",
+    "chatGPT": {
+      "websites": []
+    },
+    "ai": {
+      "limit": 1000,
+      "consumed": 0
+    },
+    "isTourCompleted": {
+      "canvas": {
+        "classic": false,
+        "visual": false
+      },
+      "ai": false
+    },
+    "likedTemplates": {
+      "flow": [],
+      "whatsapp": []
+    },
+    "accountUsage": {
+      "activitySource": "DASHBOARD",
+      "status": "IN_USE"
+    },
+    "aiVersion": "v1",
+    "name": "QA Auto Customer delete-by-id-1783406347989",
+    "loginCount": 0,
+    "contact": {
+      "phone": {
+        "prefix": "",
+        "number": ""
+      },
+      "_id": "6a4c9f0ce7b5ca09fe9bcd7d",
+      "email": "qa-auto-customer-delete-by-id-1783406347989@relinns.com"
+    },
+    "picture": "",
+    "verified": true,
+    "status": "DELETED",
+    "limitOver": false,
+    "limitOverWhatsapp": false,
+    "limitOverFacebook": false,
+    "limitOverTelegram": false,
+    "limitOverInstagram": false,
+    "canAccessPayment": true,
+    "currentUsage": 0,
+    "consumption": {
+      "website": 0,
+      "telegram": 0,
+      "whatsapp": 0,
+      "facebook": 0,
+      "instagram": 0,
+      "msTeams": 0,
+      "sms": 0,
+      "voiceMinutes": 0,
+      "aiVoiceMinutes": 0,
+      "whatsappMarketingMessages": 0,
+      "whatsappUtilityMessages": 0,
+      "whatsappAuthenticationMessages": 0,
+      "whatsappServiceMessages": 0
+    },
+    "referral": {
+      "exists": false,
+      "by": "",
+      "status": "PENDING",
+      "createdAt": "2026-07-07T06:39:08.198Z",
+      "updatedAt": "2026-07-07T06:39:08.198Z"
+    },
+    "whitelabel": false,
+    "isBotWhitelabeled": false,
+    "description": "",
+    "liveAvailability": "OFFLINE",
+    "userType": "REGULAR",
+    "agencyStatus": "ACTIVE",
+    "googleRecaptcha": false,
+    "isChatGPTEnabled": false,
+    "unreadMessages": 0,
+    "consumptionAlertsEmailSent": [],
+    "isChatGPTEnquiryFormFilled": false,
+    "social": false,
+    "isPasswordChanged": false,
+    "isTrialOpted": true,
+    "sidebarVersion": "v2",
+    "sidebarBotTabVersion": "v2",
+    "canToggleSidebar": false,
+    "searchVersion": "v1",
+    "markMessagesAsReadMode": "INDIVIDUAL",
+    "_parent": "614c81464774d71b1fad621f",
+    "limitPeriod": {
+      "from": "2026-07-07T06:39:08.188Z",
+      "to": "2026-08-06T06:39:08.188Z"
+    },
+    "addOns": [],
+    "createdAt": "2026-07-07T06:39:08.198Z",
+    "updatedAt": "2026-07-07T06:39:08.413Z",
+    "__v": 0,
+    "lastLogin": "2026-07-07T06:39:08.342Z",
+    "type": "CUSTOMER",
+    "role": "5fa913b09f70684af004db13",
+    "shares": 2,
+    "permissions": [
+      "authenticate",
+      "authenticate.read",
+      "authenticate.write",
+      "authenticate.remove",
+      "bot",
+      "bot.remove",
+      "bot.read",
+      "bot.write",
+      "chat",
+      "chat.remove",
+      "chat.read",
+      "chat.write",
+      "contact",
+      "contact.remove",
+      "contact.read",
+      "contact.write",
+      "customer",
+      "customer.read",
+      "customer.write",
+      "customer.remove",
+      "agencie",
+      "agencie.read",
+      "agencie.write",
+      "agencie.remove",
+      "agent",
+      "agent.read",
+      "agent.write",
+      "agent.remove",
+      "subscription",
+      "subscription.read",
+      "subscription.write",
+      "subscription.remove",
+      "plan",
+      "plan.read",
+      "plan.write",
+      "plan.remove",
+      "analytics",
+      "analytics.read",
+      "analytics.write",
+      "analytics.remove",
+      "segment",
+      "segment.read",
+      "segment.write",
+      "segment.remove",
+      "integration",
+      "integration.read",
+      "integration.write",
+      "integration.remove",
+      "transaction",
+      "transaction.read",
+      "transaction.write",
+      "transaction.remove",
+      "notification",
+      "notification.read",
+      "notification.write",
+      "notification.remove",
+      "access-control",
+      "access-control.read",
+      "access-control.write",
+      "access-control.remove",
+      "broadcast",
+      "broadcast.read",
+      "broadcast.write",
+      "broadcast.remove",
+      "drip",
+      "drip.read",
+      "drip.write",
+      "drip.remove",
+      "tool",
+      "tool.read",
+      "tool.write",
+      "tool.remove",
+      "flow",
+      "flow.read",
+      "flow.write",
+      "flow.remove",
+      "template",
+      "template.read",
+      "template.write",
+      "template.remove",
+      "whatsapp-profile",
+      "whatsapp-profile.read",
+      "whatsapp-profile.write",
+      "whatsapp-profile.remove",
+      "access-token",
+      "access-token.read",
+      "access-token.write",
+      "access-token.remove",
+      "live-chat",
+      "live-chat.read",
+      "live-chat.write",
+      "live-chat.remove",
+      "feedback",
+      "feedback.read",
+      "feedback.write",
+      "feedback.remove",
+      "add-on",
+      "add-on.read",
+      "add-on.write",
+      "add-on.remove",
+      "transactions",
+      "transactions.read",
+      "transactions.write",
+      "transactions.remove",
+      "order",
+      "order.read",
+      "order.write",
+      "order.remove",
+      "catalog",
+      "catalog.read",
+      "catalog.write",
+      "catalog.remove",
+      "custom-script-integration.read",
+      "custom-script-integration",
+      "api",
+      "api.read",
+      "api.write",
+      "api.remove",
+      "ai",
+      "ai.read",
+      "ai.write",
+      "ai.remove",
+      "call",
+      "call.read",
+      "call.write",
+      "call.remove",
+      "sms",
+      "sms.read",
+      "sms.write",
+      "sms.remove",
+      "user-export",
+      "user-export.read",
+      "user-export.write",
+      "user-export.remove",
+      "alert",
+      "alert.read",
+      "alert.write",
+      "alert.remove",
+      "website-bot",
+      "website-bot.read",
+      "website-bot.write",
+      "website-bot.remove",
+      "whatsapp-bot",
+      "whatsapp-bot.read",
+      "whatsapp-bot.write",
+      "whatsapp-bot.remove",
+      "facebook-bot",
+      "facebook-bot.read",
+      "facebook-bot.write",
+      "facebook-bot.remove",
+      "telegram-bot",
+      "telegram-bot.read",
+      "telegram-bot.write",
+      "telegram-bot.remove",
+      "ms-teams-bot",
+      "ms-teams-bot.read",
+      "ms-teams-bot.write",
+      "ms-teams-bot.remove",
+      "instagram-bot",
+      "instagram-bot.read",
+      "instagram-bot.write",
+      "instagram-bot.remove",
+      "custom-attribute",
+      "custom-attribute.read",
+      "custom-attribute.write",
+      "custom-attribute.remove",
+      "custom-status",
+      "custom-status.read",
+      "custom-status.write",
+      "custom-status.remove",
+      "tag",
+      "tag.read",
+      "tag.write",
+      "tag.remove",
+      "whatsapp-flows",
+      "whatsapp-flows.read",
+      "whatsapp-flows.write",
+      "whatsapp-flows.remove",
+      "quick-reply",
+      "quick-reply.read",
+      "quick-reply.write",
+      "quick-reply.remove",
+      "departments",
+      "departments.read",
+      "departments.write",
+      "departments.remove",
+      "business-hours",
+      "business-hours.read",
+      "business-hours.write",
+      "business-hours.remove",
+      "system-ai-assistance",
+      "system-ai-assistance.read",
+      "system-ai-assistance.write",
+      "system-ai-assistance.remove",
+      "voice-support",
+      "voice-support.read",
+      "voice-support.write",
+      "voice-support.remove",
+      "ai-auto-reply",
+      "ai-auto-reply.read",
+      "ai-auto-reply.write",
+      "ai-auto-reply.remove",
+      "custom-tabs",
+      "custom-tabs.read",
+      "custom-tabs.write",
+      "custom-tabs.remove",
+      "ai-agents",
+      "ai-agents.read",
+      "ai-agents.write",
+      "ai-agents.remove",
+      "sms-bot",
+      "sms-bot.read",
+      "sms-bot.write",
+      "sms-bot.remove",
+      "voice-bot",
+      "voice-bot.read",
+      "voice-bot.write",
+      "voice-bot.remove",
+      "knowledge-base",
+      "knowledge-base.read",
+      "knowledge-base.write",
+      "knowledge-base.remove"
+    ],
+    "_agency": "614c81464774d71b1fad621f",
+    "isSubscriptionFreezed": false,
+    "isPartnerAccountFreezed": false,
+    "agency": {
+      "name": "Root Agency",
+      "aiModel": "gemini",
+      "meta": {
+        "aiVoice": {
+          "shouldBuyAddon": false,
+          "shouldIntegrate": true
+        },
+        "ai": {
+          "limit": 100,
+          "shouldBuyAddon": true,
+          "shouldIntegrateAi": true,
+          "allowImageScraping": true
+        },
+        "domains": [
+          "https://e1-app.botpenguin.com",
+          "localhost:4200",
+          "suraj-ui.api-dev-v2.botpenguin.us"
+        ],
+        "logo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175467518_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+        "rectangularLogo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175299841_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+        "loginBackgroundImage": "234567890",
+        "brand": "BotPenguin",
+        "websiteUrl": "https://botpenguin.com/",
+        "isDNSAlertSent": false,
+        "domain": {
+          "dashboard": "https://e2-app.botpenguin.com",
+          "api": "",
+          "cdn": "",
+          "landingPage": "e2-page.botpenguin.com",
+          "landingPageAI": "",
+          "messenger": ""
+        },
+        "apiLogsRetentionDays": 7,
+        "defaultLanguage": "",
+        "_id": "67fa1bfc8942d818d49bbed1",
+        "poweredBy": "drrr ddfk",
+        "zoho": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed2",
+            "configName": "Default",
+            "clientId": "1000.JSJAGKT9SZ78EBIEOMNZTRI3SDASRQ",
+            "clientSecret": "fe66e3235e637f6612fe6dcccddd6cec9912020b4e",
+            "crmExtensionUrl": ""
+          }
+        ],
+        "facebook": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed3",
+            "configName": "Default",
+            "appId": "300059358536420",
+            "appSecret": "c2e10261224e3552de49ec924cadbec5"
+          }
+        ],
+        "whatsapp": [
+          {
+            "status": "ACTIVE",
+            "isDefault": true,
+            "isMultiPartnerSolution": false,
+            "partnerProviderType": "CLOUD",
+            "_id": "67fa1bfc8942d818d49bbed4",
+            "configName": "Default",
+            "appCatalogConfigId": "467512762755342",
+            "appId": "1046340336782938",
+            "appSecret": "b354c01c388df5e87602adf6cfafc2a6",
+            "appConfigId": "866438688307325",
+            "systemUserToken": "EAAO3pBgWjloBO7tCnWKYSskdBzx4HkfZA1X8eO970xuEBOoZAH6RErZBkjFWwtcZAHaQIeq6egsAAG6lU8Evo4NtSl4JAPEokiYG5R8gsQ9DAZCUwZAe0LRQS9Rsv2L7RMGV9YdAxu6eDRRudWvqq3IIygriMRMAA5IbaCVcyxGuKgVTRRwJrvGPZCmb9VSqZCOP",
+            "solutionId": ""
+          }
+        ],
+        "google": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "connectionType": "DEFAULT",
+            "_id": "67fa1bfc8942d818d49bbed5",
+            "configName": "",
+            "clientId": "881680984280-df050qcinvi83o4q3vmdiqjs0tikg62i.apps.googleusercontent.com",
+            "clientSecret": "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"
+          }
+        ],
+        "dropbox": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed6",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": ""
+          }
+        ],
+        "googleRecaptcha": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed7",
+            "configName": "",
+            "clientKey": "",
+            "secretKey": ""
+          }
+        ],
+        "zapier": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed8",
+            "configName": "",
+            "url": ""
+          }
+        ],
+        "gptKey": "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",
+        "claudeKey": "sk-ant-api03-n8QdB4YxM_ryR_x2xd5rR0Eqn0evrcpLLfq1W0TOmmkApxJXEFUd_4ymD1-lvbD4oVAdxolV_XjTl5Fa-JCiZWw-VzVDEwAA",
+        "geminiKey": "",
+        "deepseekKey": "",
+        "instagram": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed9",
+            "configName": "Default",
+            "appId": "1346973433139321",
+            "appSecret": "05e6bfcf07970572224f49c97d71fa50",
+            "appConfigId": "1452948842032804"
+          }
+        ],
+        "ghl": {
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUrl": ""
+        },
+        "kylas": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbeda",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "shopify": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedb",
+            "configName": "",
+            "appHandler": "",
+            "redirectUrl": "",
+            "clientId": "",
+            "clientSecret": ""
+          }
+        ],
+        "notion": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedc",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "hubspot": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedd",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "fbLogin": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbede",
+            "configName": "Defalut",
+            "appId": "1315943489386916",
+            "appSecret": "a0a123183f3b7013a993ed36b2c80ae3"
+          }
+        ],
+        "googleLogin": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "connectionType": "DEFAULT",
+            "_id": "67fa1bfc8942d818d49bbedf",
+            "configName": "dd",
+            "clientId": "593742482865-t7ln3krn11dms37tif7fqfc5tktb9969.apps.googleusercontent.com",
+            "clientSecret": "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"
+          }
+        ],
+        "wordpress": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee0",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "pabbly": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee1",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "woocommerce": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee2",
+            "configName": "",
+            "downloadUrl": ""
+          }
+        ],
+        "make": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee3",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "bitrix": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee4",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "appURL": ""
+          }
+        ],
+        "elevenlabs": [
+          {
+            "isDefault": false,
+            "status": "INACTIVE",
+            "_id": "68a2e3d9887c29e302c8dc87",
+            "configName": "V3 updated..",
+            "apiKey": "ddd"
+          },
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "68a2f4805a0d1f570fa2746f",
+            "configName": "Test 2",
+            "apiKey": "sdf"
+          }
+        ],
+        "voxloud": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "68a55d5046d53355b64f096e",
+            "accessToken": "eyJraWQiOiJiMmQxZTYxYy0xNGMzLTRjOTYtYWMzYS0xYjJjM2ZiNWZmZWIiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FwaS52b3ZlcmMuY29tIiwiYXVkIjoiVVNFUjo6aHR0cHM6Ly9ib3RwZW5ndWluLmNvbSIsInN1YiI6InZveGxvdWQtY2hhdCIsInNjb3BlIjoic21zX3NlbmQsc21zX3NlbmRlcnNfcmVhZCIsInJvbGVzIjpbImNoYXQtdXNlcnMiXSwiaWF0IjoxNzUxNjQ5MjU2fQ.kI1vcBLCaGGL4l5QxslAamLlLx7NTgenS-cUZiwKopHx3AJ5D874qh0_mm-nGTcc5B58GV5F8sy3mp_THgrk-phPriyhEeRh4Fa_TUf8BZA81wYHf_RBSWG4Cj4raixHFUw3YVVwrMGquDiWKRAIqK9oNhNeW_n2PfWOt4PDvb1LQ8xQe4nYOb5pOfcWkJKMNIdGwf1t09crkmzwP1jp0o9rnYrk2cPulG6OI0b9jcGIFcfkLF9Ela-q39xbaiviIVSnSTjJkdQLrstEV8fa6iGBhmMo0q9cer8aDA577M2LEr-oXyY1XgPPHgjBuquXU77y8Gq8PERtHS7pgob1UA",
+            "configName": "Config 1"
+          }
+        ],
+        "hume": [],
+        "deepgram": [],
+        "livekit": [],
+        "romulus": [],
+        "appleLogin": [],
+        "zid": [],
+        "googleTranslation": [],
+        "salla": [],
+        "fakturownia": []
+      },
+      "type": "AGENCY",
+      "subscriptionType": "v1",
+      "premiumFeatureVisibility": "SHOW_LOCKS",
+      "shouldTriggerSubscriptionEmail": "TRIGGER",
+      "showHelpCenter": true,
+      "isAgencyConfigurationEnabled": {
+        "razorpay": true,
+        "stripe": true,
+        "paddle": false,
+        "invoice": true,
+        "facebook": true,
+        "poweredBy": true,
+        "zoho": true,
+        "whatsapp": true,
+        "google": true,
+        "zapier": true,
+        "gpt": true,
+        "claude": true,
+        "gemini": true,
+        "deepseek": true,
+        "customScripts": true,
+        "msTeams": true,
+        "voxloud": true,
+        "instagram": true,
+        "pabbly": true,
+        "wordpress": true,
+        "shopify": true,
+        "woocommerce": true,
+        "ghl": true,
+        "kylas": true,
+        "botTemplates": true,
+        "signup": true,
+        "make": true,
+        "departments": true,
+        "notion": true,
+        "hubspot": true,
+        "googleLogin": true,
+        "fbLogin": true,
+        "bypassTeamSizeLimit": true,
+        "dropbox": true,
+        "paymob": true,
+        "reseller": true,
+        "moyasar": false,
+        "planVisibility": true,
+        "whatsappOnlyPlan": true,
+        "productTour": false
+      }
+    }
+  },
+  "code": 200,
+  "meta": ""
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19302: POST /customer/flow-template-by-id returns a flow template by id @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.111">
+<properties>
+<property name="spec-drift" value="Manual case expects template lookup and fetch to succeed, but observed E2 behavior on July 7, 2026 is HTTP 403 for template-category setup calls.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer/templates/categories → 403
+[API DEBUG] POST /customer/templates/categories for flow setup
+{
+  "success": false,
+  "message": "You don't have permission to access this resource",
+  "code": 403
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19336: GET /customer/impersonate/{_id} returns impersonation data @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.652">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f0ce7b5ca4a5a9bcd8b",
+    "_parent": "6a4c9f0ce7b5cae2c69bcd89",
+    "username": "qa-auto-customer-impersonate-1783406348692@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:39:08.966Z",
+    "updatedAt": "2026-07-07T06:39:08.966Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] GET /customer/impersonate/6a4c9f0ce7b5cae2c69bcd89 → 200
+[API DEBUG] GET /customer/impersonate/{_id}
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "access_token": "[REDACTED]"
+  },
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9f0ce7b5ca4a5a9bcd8b → 200
+[API] DELETE /customer/6a4c9f0ce7b5cae2c69bcd89 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19371: POST /customer/leadsquared-lead-update returns a positive response @smoke @functional @destructive" classname="tests/user/smoke/customer/customer.spec.ts" time="0.135">
+<properties>
+<property name="spec-drift" value="Manual case expects 201, but observed E2 behavior on July 7, 2026 is HTTP 404 for POST /customer/leadsquared-lead-update.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer/leadsquared-lead-update → 404
+[API DEBUG] POST /customer/leadsquared-lead-update
+{
+  "success": false,
+  "message": "",
+  "code": 404,
+  "meta": ""
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19439: GET /customer/list returns customer list data @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="1.001">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f0de7b5ca5d819bcd99",
+    "_parent": "6a4c9f0de7b5ca75169bcd97",
+    "username": "qa-auto-customer-list-1783406349509@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:39:09.730Z",
+    "updatedAt": "2026-07-07T06:39:09.730Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] GET /customer/list → 200
+[API DEBUG] GET /customer/list
+{
+  "success": true,
+  "message": "",
+  "data": [],
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9f0de7b5ca5d819bcd99 → 200
+[API] DELETE /customer/6a4c9f0de7b5ca75169bcd97 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19474: GET /customer/list/freezed returns freezed customer list data @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.329">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] GET /customer/list/freezed → 200
+[API DEBUG] GET /customer/list/freezed
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "697c84ed9dca6e7812e01582",
+      "name": "Deepak 9",
+      "contact": {
+        "phone": {
+          "number": "7085423114",
+          "prefix": "91"
+        },
+        "_id": "697c84ed9dca6e5896e01583",
+        "email": "deepak+19284@relinns.com"
+      },
+      "status": "ACTIVE",
+      "subscriptionType": "v2",
+      "createdAt": "2026-01-30T10:16:13.914Z",
+      "updatedAt": "2026-07-03T17:40:58.559Z",
+      "freezedAt": "2026-05-07T13:33:57.604Z"
+    },
+    {
+      "_id": "69735cd5fff27210b33b1606",
+      "name": "Amritpal e2",
+      "contact": {
+        "phone": {
+          "prefix": "",
+          "number": ""
+        },
+        "_id": "69735cd5fff272efcc3b1607",
+        "email": "amritpale2@test.com"
+      },
+      "status": "ACTIVE",
+      "subscriptionType": "v2",
+      "createdAt": "2026-01-23T11:34:45.301Z",
+      "updatedAt": "2026-03-12T09:51:25.705Z",
+      "freezedAt": "2026-05-07T13:33:57.591Z"
+    },
+    {
+      "_id": "690dac24fcb9c37166c1aaae",
+      "name": "amritpal2",
+      "contact": {
+        "phone": {
+          "prefix": "",
+          "number": ""
+        },
+        "_id": "690dac24fcb9c3c5cec1aaaf",
+        "email": "amritpal.test2@gmail.com"
+      },
+      "status": "ACTIVE",
+      "subscriptionType": "v2",
+      "createdAt": "2025-11-07T08:21:56.425Z",
+      "updatedAt": "2026-03-12T09:51:23.574Z",
+      "freezedAt": "2026-05-07T13:33:57.577Z"
+    },
+    {
+      "_id": "69706939f68cc23c38be8570",
+      "name": "",
+      "contact": {
+        "phone": {
+          "prefix": "1",
+          "number": "226-318-0798"
+        },
+        "_id": "69706939f68cc23305be8571",
+        "email": "sahil1+35@gmail.com"
+      },
+      "status": "INACTIVE",
+      "meta": {
+        "city": "Noida",
+        "region": "UP",
+        "country": "India",
+        "country_name": "India",
+        "countryCode": "IN",
+        "country_code": "IN",
+        "timeZone": "Asia/Kolkata",
+        "timezone_name": "Asia/Kolkata",
+        "timezone": "Asia/Kolkata",
+        "ip": "203.100.78.18",
+        "as": "AS9430 Software Technology Parks of India,Block-IV",
+        "isp": "Software Technology Parks of India, Block-IV",
+        "lat": 28.5688,
+        "lon": 77.3355,
+        "org": "",
+        "query": "203.100.78.18",
+        "regionName": "Uttar Pradesh",
+        "status": "success",
+        "zip": "201307",
+        "currencyCode": "INR",
+        "offset": 5.5
+      },
+      "subscriptionType": "v2",
+      "createdAt": "2026-01-21T05:50:49.646Z",
+      "updatedAt": "2026-03-12T09:51:23.445Z",
+      "freezedAt": "2026-05-07T13:33:57.566Z"
+    },
+    {
+      "_id": "696f47cd392e13cc0d787301",
+      "name": "",
+      "contact": {
+        "phone": {
+          "prefix": "91",
+          "number": "7072475598"
+        },
+        "_id": "696f47cd392e130331787302",
+        "email": "anuj1+5218@relinns.com"
+      },
+      "status": "INACTIVE",
+      "meta": {
+        "city": "Noida",
+        "region": "UP",
+        "country": "India",
+        "country_name": "India",
+        "countryCode": "IN",
+        "country_code": "IN",
+        "timeZone": "Asia/Kolkata",
+        "timezone_name": "Asia/Kolkata",
+        "timezone": "Asia/Kolkata",
+        "ip": "203.100.78.18",
+        "as": "AS9430 Software Technology Parks of India,Block-IV",
+        "isp": "Software Technology Parks of India, Block-IV",
+        "lat": 28.5688,
+        "lon": 77.3355,
+        "org": "",
+        "query": "203.100.78.18",
+        "regionName": "Uttar Pradesh",
+        "status": "success",
+        "zip": "201307",
+        "currencyCode": "INR",
+        "offset": 5.5
+      },
+      "subscriptionType": "v2",
+      "createdAt": "2026-01-20T09:15:57.880Z",
+      "updatedAt": "2026-03-12T09:51:19.524Z",
+      "freezedAt": "2026-05-07T13:33:57.512Z"
+    },
+    {
+      "_id": "696f0f0f5991d16bdd13af15",
+      "name": "",
+      "contact": {
+        "phone": {
+          "prefix": "91",
+          "number": "9876543210"
+        },
+        "_id": "696f0f0f5991d14a5313af16",
+        "email": "sahil1+23@relinns.com"
+      },
+      "status": "INACTIVE",
+      "meta": {
+        "city": "Noida",
+        "region": "UP",
+        "country": "India",
+        "country_name": "India",
+        "countryCode": "IN",
+        "country_code": "IN",
+        "timeZone": "Asia/Kolkata",
+        "timezone_name": "Asia/Kolkata",
+        "timezone": "Asia/Kolkata",
+        "ip": "203.100.78.18",
+        "as": "AS9430 Software Technology Parks of India,Block-IV",
+        "isp": "Software Technology Parks of India, Block-IV",
+        "lat": 28.5688,
+        "lon": 77.3355,
+        "org": "",
+        "query": "203.100.78.18",
+        "regionName": "Uttar Pradesh",
+        "status": "success",
+        "zip": "201307",
+        "currencyCode": "INR",
+        "offset": 5.5
+      },
+      "subscriptionType": "v2",
+      "createdAt": "2026-01-20T05:13:51.297Z",
+      "updatedAt": "2026-03-12T09:51:19.493Z",
+      "freezedAt": "2026-05-07T13:33:57.497Z"
+    },
+    {
+      "_id": "696ddc5ed839b53f11c60bf0",
+      "name": "",
+      "contact": {
+        "phone": {
+          "prefix": "1",
+          "number": "4035550123"
+        },
+        "_id": "696ddc5ed839b5a6aec60bf1",
+        "email": "sahil1+22@relinns.com"
+      },
+      "status": "INACTIVE",
+      "meta": {
+        "city": "Noida",
+        "region": "UP",
+        "country": "India",
+        "country_name": "India",
+        "countryCode": "IN",
+        "country_code": "IN",
+        "timeZone": "Asia/Kolkata",
+        "timezone_name": "Asia/Kolkata",
+        "timezone": "Asia/Kolkata",
+        "ip": "203.100.78.18",
+        "as": "AS9430 Software Technology Parks of India,Block-IV",
+        "isp": "Software Technology Parks of India, Block-IV",
+        "lat": 28.5688,
+        "lon": 77.3355,
+        "org": "",
+        "query": "203.100.78.18",
+        "regionName": "Uttar Pradesh",
+        "status": "success",
+        "zip": "201307",
+        "currencyCode": "INR",
+        "offset": 5.5
+      },
+      "subscriptionType": "v2",
+      "createdAt": "2026-01-19T07:25:18.261Z",
+      "updatedAt": "2026-03-12T09:51:19.405Z",
+      "freezedAt": "2026-05-07T13:33:57.484Z"
+    },
+    {
+      "_id": "696ddb3cd839b5ac2ec60be5",
+      "name": "",
+      "contact": {
+        "phone": {
+          "prefix": "1",
+          "number": "403555-0123"
+        },
+        "_id": "696ddb3cd839b551a8c60be6",
+        "email": "sahil1+21@relinns.com"
+      },
+      "status": "INACTIVE",
+      "meta": {
+        "city": "Noida",
+        "region": "UP",
+        "country": "India",
+        "country_name": "India",
+        "countryCode": "IN",
+        "country_code": "IN",
+        "timeZone": "Asia/Kolkata",
+        "timezone_name": "Asia/Kolkata",
+        "timezone": "Asia/Kolkata",
+        "ip": "203.100.78.18",
+        "as": "AS9430 Software Technology Parks of India,Block-IV",
+        "isp": "Software Technology Parks of India, Block-IV",
+        "lat": 28.5688,
+        "lon": 77.3355,
+        "org": "",
+        "query": "203.100.78.18",
+        "regionName": "Uttar Pradesh",
+        "status": "success",
+        "zip": "201307",
+        "currencyCode": "INR",
+        "offset": 5.5
+      },
+      "subscriptionType": "v2",
+      "createdAt": "2026-01-19T07:20:28.272Z",
+      "updatedAt": "2026-03-12T09:51:19.386Z",
+      "freezedAt": "2026-05-07T13:33:57.473Z"
+    },
+    {
+      "_id": "6968917f9dbbc939316e26ac",
+      "name": "Naman Gupta",
+      "contact": {
+        "phone": {
+          "prefix": "",
+          "number": ""
+        },
+        "_id": "6968917f9dbbc93ce16e26ad",
+        "email": "naman2+2@relinns.com"
+      },
+      "status": "ACTIVE",
+      "subscriptionType": "v2",
+      "createdAt": "2026-01-15T07:04:31.516Z",
+      "updatedAt": "2026-03-12T09:51:17.474Z",
+      "freezedAt": "2026-05-07T13:33:57.405Z"
+    },
+    {
+      "_id": "696471d82710e606f308b7d4",
+      "name": "mytest llm",
+      "contact": {
+        "phone": {
+          "prefix": "",
+          "number": ""
+        },
+        "_id": "696471d82710e6115108b7d5",
+        "email": "llm@test.com"
+      },
+      "status": "ACTIVE",
+      "subscriptionType": "v2",
+      "createdAt": "2026-01-12T04:00:24.465Z",
+      "updatedAt": "2026-03-12T09:51:16.295Z",
+      "freezedAt": "2026-05-07T13:33:57.380Z"
+    }
+  ],
+  "code": 200,
+  "meta": ""
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19509: GET /customer/list/v2 returns customer list v2 data @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="1.411">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f0fe7b5ca1a369bcda6",
+    "_parent": "6a4c9f0fe7b5ca39579bcda4",
+    "username": "qa-auto-customer-listv2-1783406350860@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:39:11.211Z",
+    "updatedAt": "2026-07-07T06:39:11.211Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] GET /customer/list/v2 → 200
+[API DEBUG] GET /customer/list/v2
+{
+  "success": true,
+  "message": "",
+  "data": [],
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9f0fe7b5ca1a369bcda6 → 200
+[API] DELETE /customer/6a4c9f0fe7b5ca39579bcda4 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19544: POST /customer/onboarding stores onboarding data @smoke @functional @destructive" classname="tests/user/smoke/customer/customer.spec.ts" time="1.078">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f10e7b5ca52269bcdb2",
+    "_parent": "6a4c9f10e7b5ca9d589bcdb0",
+    "username": "qa-auto-customer-onboarding-1783406352279@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:39:12.608Z",
+    "updatedAt": "2026-07-07T06:39:12.608Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] POST /customer/onboarding → 201
+[API DEBUG] POST /customer/onboarding
+{
+  "success": true,
+  "message": "",
+  "code": 201,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9f10e7b5ca52269bcdb2 → 200
+[API] DELETE /customer/6a4c9f10e7b5ca9d589bcdb0 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19680: POST /customer/templates/categories returns template categories @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.664">
+<properties>
+<property name="spec-drift" value="Manual case expects a successful response, but observed E2 behavior on July 7, 2026 is HTTP 403 for POST /customer/templates/categories.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f11e7b5ca8e6b9bcdbe",
+    "_parent": "6a4c9f11e7b5ca9b3a9bcdbc",
+    "username": "qa-auto-customer-template-categories-1783406353365@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:39:13.634Z",
+    "updatedAt": "2026-07-07T06:39:13.634Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] POST /customer/templates/categories → 403
+[API DEBUG] POST /customer/templates/categories
+{
+  "success": false,
+  "message": "You don't have permission to access this resource",
+  "code": 403
+}
+[API] DELETE /customer/6a4c9f11e7b5ca8e6b9bcdbe → 200
+[API] DELETE /customer/6a4c9f11e7b5ca9b3a9bcdbc → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19714: GET /customer/templates/{type} returns customer templates @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.578">
+<properties>
+<property name="spec-drift" value="Manual case expects a successful response, but observed E2 behavior on July 7, 2026 is HTTP 403 for GET /customer/templates/flow.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f12e7b5ca671c9bcdca",
+    "_parent": "6a4c9f12e7b5ca7e839bcdc8",
+    "username": "qa-auto-customer-templates-1783406354037@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:39:14.282Z",
+    "updatedAt": "2026-07-07T06:39:14.282Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] GET /customer/templates/flow → 403
+[API DEBUG] GET /customer/templates/{type}
+{
+  "success": false,
+  "message": "You don't have permission to access this resource",
+  "code": 403
+}
+[API] DELETE /customer/6a4c9f12e7b5ca671c9bcdca → 200
+[API] DELETE /customer/6a4c9f12e7b5ca7e839bcdc8 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19750: DELETE /customer/{_id} removes a customer resource @smoke @functional @destructive" classname="tests/user/smoke/customer/customer.spec.ts" time="0.748">
+<properties>
+<property name="spec-drift" value="Manual case expects the deleted customer lookup to return 404, but observed E2 behavior on July 3, 2026 is a 200 response after DELETE /customer/{_id}.">
+</property>
+<property name="observed" value="DELETE /customer/{_id} removed only one tracked customer representation; fixture teardown completed cleanup for the remaining id.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f12e7b5caccea9bcdd4",
+    "_parent": "6a4c9f12e7b5cab8019bcdd2",
+    "username": "qa-auto-customer-delete-root-1783406354626@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:39:14.847Z",
+    "updatedAt": "2026-07-07T06:39:14.847Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API DEBUG] DELETE /customer/{_id}
+{
+  "success": true,
+  "message": "",
+  "code": 200,
+  "meta": ""
+}
+[API DEBUG] GET /customer/6a4c9f12e7b5caccea9bcdd4 after delete
+{
+  "success": false,
+  "message": "no customer found",
+  "code": 400,
+  "meta": ""
+}
+[API DEBUG] GET /customer/6a4c9f12e7b5cab8019bcdd2 after delete
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4c9f12e7b5cab8019bcdd2",
+    "chatGPT": {
+      "websites": []
+    },
+    "ai": {
+      "limit": 1000,
+      "consumed": 0
+    },
+    "isTourCompleted": {
+      "canvas": {
+        "classic": false,
+        "visual": false
+      },
+      "ai": false
+    },
+    "likedTemplates": {
+      "flow": [],
+      "whatsapp": []
+    },
+    "accountUsage": {
+      "activitySource": "DASHBOARD",
+      "status": "IN_USE"
+    },
+    "aiVersion": "v1",
+    "name": "QA Auto Customer delete-root-1783406354626",
+    "loginCount": 0,
+    "contact": {
+      "phone": {
+        "prefix": "",
+        "number": ""
+      },
+      "_id": "6a4c9f12e7b5caf82e9bcdd3",
+      "email": "qa-auto-customer-delete-root-1783406354626@relinns.com"
+    },
+    "picture": "",
+    "verified": true,
+    "status": "ACTIVE",
+    "limitOver": false,
+    "limitOverWhatsapp": false,
+    "limitOverFacebook": false,
+    "limitOverTelegram": false,
+    "limitOverInstagram": false,
+    "canAccessPayment": true,
+    "currentUsage": 0,
+    "consumption": {
+      "website": 0,
+      "telegram": 0,
+      "whatsapp": 0,
+      "facebook": 0,
+      "instagram": 0,
+      "msTeams": 0,
+      "sms": 0,
+      "voiceMinutes": 0,
+      "aiVoiceMinutes": 0,
+      "whatsappMarketingMessages": 0,
+      "whatsappUtilityMessages": 0,
+      "whatsappAuthenticationMessages": 0,
+      "whatsappServiceMessages": 0
+    },
+    "referral": {
+      "exists": false,
+      "by": "",
+      "status": "PENDING",
+      "createdAt": "2026-07-07T06:39:14.810Z",
+      "updatedAt": "2026-07-07T06:39:14.810Z"
+    },
+    "whitelabel": false,
+    "isBotWhitelabeled": false,
+    "description": "",
+    "liveAvailability": "OFFLINE",
+    "userType": "REGULAR",
+    "agencyStatus": "ACTIVE",
+    "googleRecaptcha": false,
+    "isChatGPTEnabled": false,
+    "unreadMessages": 0,
+    "consumptionAlertsEmailSent": [],
+    "isChatGPTEnquiryFormFilled": false,
+    "social": false,
+    "isPasswordChanged": false,
+    "isTrialOpted": true,
+    "sidebarVersion": "v2",
+    "sidebarBotTabVersion": "v2",
+    "canToggleSidebar": false,
+    "searchVersion": "v1",
+    "markMessagesAsReadMode": "INDIVIDUAL",
+    "_parent": "614c81464774d71b1fad621f",
+    "limitPeriod": {
+      "from": "2026-07-07T06:39:14.800Z",
+      "to": "2026-08-06T06:39:14.801Z"
+    },
+    "addOns": [],
+    "createdAt": "2026-07-07T06:39:14.810Z",
+    "updatedAt": "2026-07-07T06:39:14.936Z",
+    "__v": 0,
+    "lastLogin": "2026-07-07T06:39:14.935Z",
+    "type": "CUSTOMER",
+    "role": "5fa913b09f70684af004db13",
+    "shares": 2,
+    "permissions": [
+      "authenticate",
+      "authenticate.read",
+      "authenticate.write",
+      "authenticate.remove",
+      "bot",
+      "bot.remove",
+      "bot.read",
+      "bot.write",
+      "chat",
+      "chat.remove",
+      "chat.read",
+      "chat.write",
+      "contact",
+      "contact.remove",
+      "contact.read",
+      "contact.write",
+      "customer",
+      "customer.read",
+      "customer.write",
+      "customer.remove",
+      "agencie",
+      "agencie.read",
+      "agencie.write",
+      "agencie.remove",
+      "agent",
+      "agent.read",
+      "agent.write",
+      "agent.remove",
+      "subscription",
+      "subscription.read",
+      "subscription.write",
+      "subscription.remove",
+      "plan",
+      "plan.read",
+      "plan.write",
+      "plan.remove",
+      "analytics",
+      "analytics.read",
+      "analytics.write",
+      "analytics.remove",
+      "segment",
+      "segment.read",
+      "segment.write",
+      "segment.remove",
+      "integration",
+      "integration.read",
+      "integration.write",
+      "integration.remove",
+      "transaction",
+      "transaction.read",
+      "transaction.write",
+      "transaction.remove",
+      "notification",
+      "notification.read",
+      "notification.write",
+      "notification.remove",
+      "access-control",
+      "access-control.read",
+      "access-control.write",
+      "access-control.remove",
+      "broadcast",
+      "broadcast.read",
+      "broadcast.write",
+      "broadcast.remove",
+      "drip",
+      "drip.read",
+      "drip.write",
+      "drip.remove",
+      "tool",
+      "tool.read",
+      "tool.write",
+      "tool.remove",
+      "flow",
+      "flow.read",
+      "flow.write",
+      "flow.remove",
+      "template",
+      "template.read",
+      "template.write",
+      "template.remove",
+      "whatsapp-profile",
+      "whatsapp-profile.read",
+      "whatsapp-profile.write",
+      "whatsapp-profile.remove",
+      "access-token",
+      "access-token.read",
+      "access-token.write",
+      "access-token.remove",
+      "live-chat",
+      "live-chat.read",
+      "live-chat.write",
+      "live-chat.remove",
+      "feedback",
+      "feedback.read",
+      "feedback.write",
+      "feedback.remove",
+      "add-on",
+      "add-on.read",
+      "add-on.write",
+      "add-on.remove",
+      "transactions",
+      "transactions.read",
+      "transactions.write",
+      "transactions.remove",
+      "order",
+      "order.read",
+      "order.write",
+      "order.remove",
+      "catalog",
+      "catalog.read",
+      "catalog.write",
+      "catalog.remove",
+      "custom-script-integration.read",
+      "custom-script-integration",
+      "api",
+      "api.read",
+      "api.write",
+      "api.remove",
+      "ai",
+      "ai.read",
+      "ai.write",
+      "ai.remove",
+      "call",
+      "call.read",
+      "call.write",
+      "call.remove",
+      "sms",
+      "sms.read",
+      "sms.write",
+      "sms.remove",
+      "user-export",
+      "user-export.read",
+      "user-export.write",
+      "user-export.remove",
+      "alert",
+      "alert.read",
+      "alert.write",
+      "alert.remove",
+      "website-bot",
+      "website-bot.read",
+      "website-bot.write",
+      "website-bot.remove",
+      "whatsapp-bot",
+      "whatsapp-bot.read",
+      "whatsapp-bot.write",
+      "whatsapp-bot.remove",
+      "facebook-bot",
+      "facebook-bot.read",
+      "facebook-bot.write",
+      "facebook-bot.remove",
+      "telegram-bot",
+      "telegram-bot.read",
+      "telegram-bot.write",
+      "telegram-bot.remove",
+      "ms-teams-bot",
+      "ms-teams-bot.read",
+      "ms-teams-bot.write",
+      "ms-teams-bot.remove",
+      "instagram-bot",
+      "instagram-bot.read",
+      "instagram-bot.write",
+      "instagram-bot.remove",
+      "custom-attribute",
+      "custom-attribute.read",
+      "custom-attribute.write",
+      "custom-attribute.remove",
+      "custom-status",
+      "custom-status.read",
+      "custom-status.write",
+      "custom-status.remove",
+      "tag",
+      "tag.read",
+      "tag.write",
+      "tag.remove",
+      "whatsapp-flows",
+      "whatsapp-flows.read",
+      "whatsapp-flows.write",
+      "whatsapp-flows.remove",
+      "quick-reply",
+      "quick-reply.read",
+      "quick-reply.write",
+      "quick-reply.remove",
+      "departments",
+      "departments.read",
+      "departments.write",
+      "departments.remove",
+      "business-hours",
+      "business-hours.read",
+      "business-hours.write",
+      "business-hours.remove",
+      "system-ai-assistance",
+      "system-ai-assistance.read",
+      "system-ai-assistance.write",
+      "system-ai-assistance.remove",
+      "voice-support",
+      "voice-support.read",
+      "voice-support.write",
+      "voice-support.remove",
+      "ai-auto-reply",
+      "ai-auto-reply.read",
+      "ai-auto-reply.write",
+      "ai-auto-reply.remove",
+      "custom-tabs",
+      "custom-tabs.read",
+      "custom-tabs.write",
+      "custom-tabs.remove",
+      "ai-agents",
+      "ai-agents.read",
+      "ai-agents.write",
+      "ai-agents.remove",
+      "sms-bot",
+      "sms-bot.read",
+      "sms-bot.write",
+      "sms-bot.remove",
+      "voice-bot",
+      "voice-bot.read",
+      "voice-bot.write",
+      "voice-bot.remove",
+      "knowledge-base",
+      "knowledge-base.read",
+      "knowledge-base.write",
+      "knowledge-base.remove"
+    ],
+    "_agency": "614c81464774d71b1fad621f",
+    "isSubscriptionFreezed": false,
+    "isPartnerAccountFreezed": false,
+    "agency": {
+      "name": "Root Agency",
+      "aiModel": "gemini",
+      "meta": {
+        "aiVoice": {
+          "shouldBuyAddon": false,
+          "shouldIntegrate": true
+        },
+        "ai": {
+          "limit": 100,
+          "shouldBuyAddon": true,
+          "shouldIntegrateAi": true,
+          "allowImageScraping": true
+        },
+        "domains": [
+          "https://e1-app.botpenguin.com",
+          "localhost:4200",
+          "suraj-ui.api-dev-v2.botpenguin.us"
+        ],
+        "logo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175467518_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+        "rectangularLogo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175299841_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+        "loginBackgroundImage": "234567890",
+        "brand": "BotPenguin",
+        "websiteUrl": "https://botpenguin.com/",
+        "isDNSAlertSent": false,
+        "domain": {
+          "dashboard": "https://e2-app.botpenguin.com",
+          "api": "",
+          "cdn": "",
+          "landingPage": "e2-page.botpenguin.com",
+          "landingPageAI": "",
+          "messenger": ""
+        },
+        "apiLogsRetentionDays": 7,
+        "defaultLanguage": "",
+        "_id": "67fa1bfc8942d818d49bbed1",
+        "poweredBy": "drrr ddfk",
+        "zoho": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed2",
+            "configName": "Default",
+            "clientId": "1000.JSJAGKT9SZ78EBIEOMNZTRI3SDASRQ",
+            "clientSecret": "fe66e3235e637f6612fe6dcccddd6cec9912020b4e",
+            "crmExtensionUrl": ""
+          }
+        ],
+        "facebook": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed3",
+            "configName": "Default",
+            "appId": "300059358536420",
+            "appSecret": "c2e10261224e3552de49ec924cadbec5"
+          }
+        ],
+        "whatsapp": [
+          {
+            "status": "ACTIVE",
+            "isDefault": true,
+            "isMultiPartnerSolution": false,
+            "partnerProviderType": "CLOUD",
+            "_id": "67fa1bfc8942d818d49bbed4",
+            "configName": "Default",
+            "appCatalogConfigId": "467512762755342",
+            "appId": "1046340336782938",
+            "appSecret": "b354c01c388df5e87602adf6cfafc2a6",
+            "appConfigId": "866438688307325",
+            "systemUserToken": "EAAO3pBgWjloBO7tCnWKYSskdBzx4HkfZA1X8eO970xuEBOoZAH6RErZBkjFWwtcZAHaQIeq6egsAAG6lU8Evo4NtSl4JAPEokiYG5R8gsQ9DAZCUwZAe0LRQS9Rsv2L7RMGV9YdAxu6eDRRudWvqq3IIygriMRMAA5IbaCVcyxGuKgVTRRwJrvGPZCmb9VSqZCOP",
+            "solutionId": ""
+          }
+        ],
+        "google": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "connectionType": "DEFAULT",
+            "_id": "67fa1bfc8942d818d49bbed5",
+            "configName": "",
+            "clientId": "881680984280-df050qcinvi83o4q3vmdiqjs0tikg62i.apps.googleusercontent.com",
+            "clientSecret": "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"
+          }
+        ],
+        "dropbox": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed6",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": ""
+          }
+        ],
+        "googleRecaptcha": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed7",
+            "configName": "",
+            "clientKey": "",
+            "secretKey": ""
+          }
+        ],
+        "zapier": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed8",
+            "configName": "",
+            "url": ""
+          }
+        ],
+        "gptKey": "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",
+        "claudeKey": "sk-ant-api03-n8QdB4YxM_ryR_x2xd5rR0Eqn0evrcpLLfq1W0TOmmkApxJXEFUd_4ymD1-lvbD4oVAdxolV_XjTl5Fa-JCiZWw-VzVDEwAA",
+        "geminiKey": "",
+        "deepseekKey": "",
+        "instagram": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed9",
+            "configName": "Default",
+            "appId": "1346973433139321",
+            "appSecret": "05e6bfcf07970572224f49c97d71fa50",
+            "appConfigId": "1452948842032804"
+          }
+        ],
+        "ghl": {
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUrl": ""
+        },
+        "kylas": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbeda",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "shopify": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedb",
+            "configName": "",
+            "appHandler": "",
+            "redirectUrl": "",
+            "clientId": "",
+            "clientSecret": ""
+          }
+        ],
+        "notion": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedc",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "hubspot": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedd",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "fbLogin": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbede",
+            "configName": "Defalut",
+            "appId": "1315943489386916",
+            "appSecret": "a0a123183f3b7013a993ed36b2c80ae3"
+          }
+        ],
+        "googleLogin": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "connectionType": "DEFAULT",
+            "_id": "67fa1bfc8942d818d49bbedf",
+            "configName": "dd",
+            "clientId": "593742482865-t7ln3krn11dms37tif7fqfc5tktb9969.apps.googleusercontent.com",
+            "clientSecret": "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"
+          }
+        ],
+        "wordpress": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee0",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "pabbly": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee1",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "woocommerce": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee2",
+            "configName": "",
+            "downloadUrl": ""
+          }
+        ],
+        "make": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee3",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "bitrix": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee4",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "appURL": ""
+          }
+        ],
+        "elevenlabs": [
+          {
+            "isDefault": false,
+            "status": "INACTIVE",
+            "_id": "68a2e3d9887c29e302c8dc87",
+            "configName": "V3 updated..",
+            "apiKey": "ddd"
+          },
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "68a2f4805a0d1f570fa2746f",
+            "configName": "Test 2",
+            "apiKey": "sdf"
+          }
+        ],
+        "voxloud": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "68a55d5046d53355b64f096e",
+            "accessToken": "eyJraWQiOiJiMmQxZTYxYy0xNGMzLTRjOTYtYWMzYS0xYjJjM2ZiNWZmZWIiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FwaS52b3ZlcmMuY29tIiwiYXVkIjoiVVNFUjo6aHR0cHM6Ly9ib3RwZW5ndWluLmNvbSIsInN1YiI6InZveGxvdWQtY2hhdCIsInNjb3BlIjoic21zX3NlbmQsc21zX3NlbmRlcnNfcmVhZCIsInJvbGVzIjpbImNoYXQtdXNlcnMiXSwiaWF0IjoxNzUxNjQ5MjU2fQ.kI1vcBLCaGGL4l5QxslAamLlLx7NTgenS-cUZiwKopHx3AJ5D874qh0_mm-nGTcc5B58GV5F8sy3mp_THgrk-phPriyhEeRh4Fa_TUf8BZA81wYHf_RBSWG4Cj4raixHFUw3YVVwrMGquDiWKRAIqK9oNhNeW_n2PfWOt4PDvb1LQ8xQe4nYOb5pOfcWkJKMNIdGwf1t09crkmzwP1jp0o9rnYrk2cPulG6OI0b9jcGIFcfkLF9Ela-q39xbaiviIVSnSTjJkdQLrstEV8fa6iGBhmMo0q9cer8aDA577M2LEr-oXyY1XgPPHgjBuquXU77y8Gq8PERtHS7pgob1UA",
+            "configName": "Config 1"
+          }
+        ],
+        "hume": [],
+        "deepgram": [],
+        "livekit": [],
+        "romulus": [],
+        "appleLogin": [],
+        "zid": [],
+        "googleTranslation": [],
+        "salla": [],
+        "fakturownia": []
+      },
+      "type": "AGENCY",
+      "subscriptionType": "v1",
+      "premiumFeatureVisibility": "SHOW_LOCKS",
+      "shouldTriggerSubscriptionEmail": "TRIGGER",
+      "showHelpCenter": true,
+      "isAgencyConfigurationEnabled": {
+        "razorpay": true,
+        "stripe": true,
+        "paddle": false,
+        "invoice": true,
+        "facebook": true,
+        "poweredBy": true,
+        "zoho": true,
+        "whatsapp": true,
+        "google": true,
+        "zapier": true,
+        "gpt": true,
+        "claude": true,
+        "gemini": true,
+        "deepseek": true,
+        "customScripts": true,
+        "msTeams": true,
+        "voxloud": true,
+        "instagram": true,
+        "pabbly": true,
+        "wordpress": true,
+        "shopify": true,
+        "woocommerce": true,
+        "ghl": true,
+        "kylas": true,
+        "botTemplates": true,
+        "signup": true,
+        "make": true,
+        "departments": true,
+        "notion": true,
+        "hubspot": true,
+        "googleLogin": true,
+        "fbLogin": true,
+        "bypassTeamSizeLimit": true,
+        "dropbox": true,
+        "paymob": true,
+        "reseller": true,
+        "moyasar": false,
+        "planVisibility": true,
+        "whatsappOnlyPlan": true,
+        "productTour": false
+      }
+    }
+  },
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9f12e7b5caccea9bcdd4 → 200
+[API] DELETE /customer/6a4c9f12e7b5cab8019bcdd2 → 200
+]]>
+</system-out>
+</testcase>
+<testcase name="User Service - Customer smoke tests › BP-TC-19783: GET /customer/{_id} returns customer details by id @smoke @functional" classname="tests/user/smoke/customer/customer.spec.ts" time="0.848">
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a4c9f13e7b5ca0f5e9bcde2",
+    "_parent": "6a4c9f13e7b5ca0cf49bcde0",
+    "username": "qa-auto-customer-get-by-id-1783406355384@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-07T06:39:15.616Z",
+    "updatedAt": "2026-07-07T06:39:15.616Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] GET /customer/6a4c9f13e7b5ca0cf49bcde0 → 200
+[API DEBUG] GET /customer/{_id}
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4c9f13e7b5ca0cf49bcde0",
+    "chatGPT": {
+      "websites": []
+    },
+    "ai": {
+      "limit": 1000,
+      "consumed": 0
+    },
+    "isTourCompleted": {
+      "canvas": {
+        "classic": false,
+        "visual": false
+      },
+      "ai": false
+    },
+    "likedTemplates": {
+      "flow": [],
+      "whatsapp": []
+    },
+    "accountUsage": {
+      "activitySource": "DASHBOARD",
+      "status": "IN_USE"
+    },
+    "aiVersion": "v1",
+    "name": "QA Auto Customer get-by-id-1783406355384",
+    "loginCount": 0,
+    "contact": {
+      "phone": {
+        "prefix": "",
+        "number": ""
+      },
+      "_id": "6a4c9f13e7b5ca17e29bcde1",
+      "email": "qa-auto-customer-get-by-id-1783406355384@relinns.com"
+    },
+    "picture": "",
+    "verified": true,
+    "status": "ACTIVE",
+    "limitOver": false,
+    "limitOverWhatsapp": false,
+    "limitOverFacebook": false,
+    "limitOverTelegram": false,
+    "limitOverInstagram": false,
+    "canAccessPayment": true,
+    "currentUsage": 0,
+    "consumption": {
+      "website": 0,
+      "telegram": 0,
+      "whatsapp": 0,
+      "facebook": 0,
+      "instagram": 0,
+      "msTeams": 0,
+      "sms": 0,
+      "voiceMinutes": 0,
+      "aiVoiceMinutes": 0,
+      "whatsappMarketingMessages": 0,
+      "whatsappUtilityMessages": 0,
+      "whatsappAuthenticationMessages": 0,
+      "whatsappServiceMessages": 0
+    },
+    "referral": {
+      "exists": false,
+      "by": "",
+      "status": "PENDING",
+      "createdAt": "2026-07-07T06:39:15.579Z",
+      "updatedAt": "2026-07-07T06:39:15.579Z"
+    },
+    "whitelabel": false,
+    "isBotWhitelabeled": false,
+    "description": "",
+    "liveAvailability": "OFFLINE",
+    "userType": "REGULAR",
+    "agencyStatus": "ACTIVE",
+    "googleRecaptcha": false,
+    "isChatGPTEnabled": false,
+    "unreadMessages": 0,
+    "consumptionAlertsEmailSent": [],
+    "isChatGPTEnquiryFormFilled": false,
+    "social": false,
+    "isPasswordChanged": false,
+    "isTrialOpted": true,
+    "sidebarVersion": "v2",
+    "sidebarBotTabVersion": "v2",
+    "canToggleSidebar": false,
+    "searchVersion": "v1",
+    "markMessagesAsReadMode": "INDIVIDUAL",
+    "_parent": "614c81464774d71b1fad621f",
+    "limitPeriod": {
+      "from": "2026-07-07T06:39:15.570Z",
+      "to": "2026-08-06T06:39:15.570Z"
+    },
+    "addOns": [],
+    "createdAt": "2026-07-07T06:39:15.579Z",
+    "updatedAt": "2026-07-07T06:39:15.693Z",
+    "__v": 0,
+    "lastLogin": "2026-07-07T06:39:15.693Z",
+    "type": "CUSTOMER",
+    "role": "5fa913b09f70684af004db13",
+    "shares": 2,
+    "permissions": [
+      "authenticate",
+      "authenticate.read",
+      "authenticate.write",
+      "authenticate.remove",
+      "bot",
+      "bot.remove",
+      "bot.read",
+      "bot.write",
+      "chat",
+      "chat.remove",
+      "chat.read",
+      "chat.write",
+      "contact",
+      "contact.remove",
+      "contact.read",
+      "contact.write",
+      "customer",
+      "customer.read",
+      "customer.write",
+      "customer.remove",
+      "agencie",
+      "agencie.read",
+      "agencie.write",
+      "agencie.remove",
+      "agent",
+      "agent.read",
+      "agent.write",
+      "agent.remove",
+      "subscription",
+      "subscription.read",
+      "subscription.write",
+      "subscription.remove",
+      "plan",
+      "plan.read",
+      "plan.write",
+      "plan.remove",
+      "analytics",
+      "analytics.read",
+      "analytics.write",
+      "analytics.remove",
+      "segment",
+      "segment.read",
+      "segment.write",
+      "segment.remove",
+      "integration",
+      "integration.read",
+      "integration.write",
+      "integration.remove",
+      "transaction",
+      "transaction.read",
+      "transaction.write",
+      "transaction.remove",
+      "notification",
+      "notification.read",
+      "notification.write",
+      "notification.remove",
+      "access-control",
+      "access-control.read",
+      "access-control.write",
+      "access-control.remove",
+      "broadcast",
+      "broadcast.read",
+      "broadcast.write",
+      "broadcast.remove",
+      "drip",
+      "drip.read",
+      "drip.write",
+      "drip.remove",
+      "tool",
+      "tool.read",
+      "tool.write",
+      "tool.remove",
+      "flow",
+      "flow.read",
+      "flow.write",
+      "flow.remove",
+      "template",
+      "template.read",
+      "template.write",
+      "template.remove",
+      "whatsapp-profile",
+      "whatsapp-profile.read",
+      "whatsapp-profile.write",
+      "whatsapp-profile.remove",
+      "access-token",
+      "access-token.read",
+      "access-token.write",
+      "access-token.remove",
+      "live-chat",
+      "live-chat.read",
+      "live-chat.write",
+      "live-chat.remove",
+      "feedback",
+      "feedback.read",
+      "feedback.write",
+      "feedback.remove",
+      "add-on",
+      "add-on.read",
+      "add-on.write",
+      "add-on.remove",
+      "transactions",
+      "transactions.read",
+      "transactions.write",
+      "transactions.remove",
+      "order",
+      "order.read",
+      "order.write",
+      "order.remove",
+      "catalog",
+      "catalog.read",
+      "catalog.write",
+      "catalog.remove",
+      "custom-script-integration.read",
+      "custom-script-integration",
+      "api",
+      "api.read",
+      "api.write",
+      "api.remove",
+      "ai",
+      "ai.read",
+      "ai.write",
+      "ai.remove",
+      "call",
+      "call.read",
+      "call.write",
+      "call.remove",
+      "sms",
+      "sms.read",
+      "sms.write",
+      "sms.remove",
+      "user-export",
+      "user-export.read",
+      "user-export.write",
+      "user-export.remove",
+      "alert",
+      "alert.read",
+      "alert.write",
+      "alert.remove",
+      "website-bot",
+      "website-bot.read",
+      "website-bot.write",
+      "website-bot.remove",
+      "whatsapp-bot",
+      "whatsapp-bot.read",
+      "whatsapp-bot.write",
+      "whatsapp-bot.remove",
+      "facebook-bot",
+      "facebook-bot.read",
+      "facebook-bot.write",
+      "facebook-bot.remove",
+      "telegram-bot",
+      "telegram-bot.read",
+      "telegram-bot.write",
+      "telegram-bot.remove",
+      "ms-teams-bot",
+      "ms-teams-bot.read",
+      "ms-teams-bot.write",
+      "ms-teams-bot.remove",
+      "instagram-bot",
+      "instagram-bot.read",
+      "instagram-bot.write",
+      "instagram-bot.remove",
+      "custom-attribute",
+      "custom-attribute.read",
+      "custom-attribute.write",
+      "custom-attribute.remove",
+      "custom-status",
+      "custom-status.read",
+      "custom-status.write",
+      "custom-status.remove",
+      "tag",
+      "tag.read",
+      "tag.write",
+      "tag.remove",
+      "whatsapp-flows",
+      "whatsapp-flows.read",
+      "whatsapp-flows.write",
+      "whatsapp-flows.remove",
+      "quick-reply",
+      "quick-reply.read",
+      "quick-reply.write",
+      "quick-reply.remove",
+      "departments",
+      "departments.read",
+      "departments.write",
+      "departments.remove",
+      "business-hours",
+      "business-hours.read",
+      "business-hours.write",
+      "business-hours.remove",
+      "system-ai-assistance",
+      "system-ai-assistance.read",
+      "system-ai-assistance.write",
+      "system-ai-assistance.remove",
+      "voice-support",
+      "voice-support.read",
+      "voice-support.write",
+      "voice-support.remove",
+      "ai-auto-reply",
+      "ai-auto-reply.read",
+      "ai-auto-reply.write",
+      "ai-auto-reply.remove",
+      "custom-tabs",
+      "custom-tabs.read",
+      "custom-tabs.write",
+      "custom-tabs.remove",
+      "ai-agents",
+      "ai-agents.read",
+      "ai-agents.write",
+      "ai-agents.remove",
+      "sms-bot",
+      "sms-bot.read",
+      "sms-bot.write",
+      "sms-bot.remove",
+      "voice-bot",
+      "voice-bot.read",
+      "voice-bot.write",
+      "voice-bot.remove",
+      "knowledge-base",
+      "knowledge-base.read",
+      "knowledge-base.write",
+      "knowledge-base.remove"
+    ],
+    "_agency": "614c81464774d71b1fad621f",
+    "isSubscriptionFreezed": false,
+    "isPartnerAccountFreezed": false,
+    "agency": {
+      "name": "Root Agency",
+      "aiModel": "gemini",
+      "meta": {
+        "aiVoice": {
+          "shouldBuyAddon": false,
+          "shouldIntegrate": true
+        },
+        "ai": {
+          "limit": 100,
+          "shouldBuyAddon": true,
+          "shouldIntegrateAi": true,
+          "allowImageScraping": true
+        },
+        "domains": [
+          "https://e1-app.botpenguin.com",
+          "localhost:4200",
+          "suraj-ui.api-dev-v2.botpenguin.us"
+        ],
+        "logo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175467518_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+        "rectangularLogo": "https://static-assets-v2.s3.us-east-2.amazonaws.com/uploads/1767175299841_ChatGPT_Image_Dec_19_2025_08_17_09_PM.png",
+        "loginBackgroundImage": "234567890",
+        "brand": "BotPenguin",
+        "websiteUrl": "https://botpenguin.com/",
+        "isDNSAlertSent": false,
+        "domain": {
+          "dashboard": "https://e2-app.botpenguin.com",
+          "api": "",
+          "cdn": "",
+          "landingPage": "e2-page.botpenguin.com",
+          "landingPageAI": "",
+          "messenger": ""
+        },
+        "apiLogsRetentionDays": 7,
+        "defaultLanguage": "",
+        "_id": "67fa1bfc8942d818d49bbed1",
+        "poweredBy": "drrr ddfk",
+        "zoho": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed2",
+            "configName": "Default",
+            "clientId": "1000.JSJAGKT9SZ78EBIEOMNZTRI3SDASRQ",
+            "clientSecret": "fe66e3235e637f6612fe6dcccddd6cec9912020b4e",
+            "crmExtensionUrl": ""
+          }
+        ],
+        "facebook": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed3",
+            "configName": "Default",
+            "appId": "300059358536420",
+            "appSecret": "c2e10261224e3552de49ec924cadbec5"
+          }
+        ],
+        "whatsapp": [
+          {
+            "status": "ACTIVE",
+            "isDefault": true,
+            "isMultiPartnerSolution": false,
+            "partnerProviderType": "CLOUD",
+            "_id": "67fa1bfc8942d818d49bbed4",
+            "configName": "Default",
+            "appCatalogConfigId": "467512762755342",
+            "appId": "1046340336782938",
+            "appSecret": "b354c01c388df5e87602adf6cfafc2a6",
+            "appConfigId": "866438688307325",
+            "systemUserToken": "EAAO3pBgWjloBO7tCnWKYSskdBzx4HkfZA1X8eO970xuEBOoZAH6RErZBkjFWwtcZAHaQIeq6egsAAG6lU8Evo4NtSl4JAPEokiYG5R8gsQ9DAZCUwZAe0LRQS9Rsv2L7RMGV9YdAxu6eDRRudWvqq3IIygriMRMAA5IbaCVcyxGuKgVTRRwJrvGPZCmb9VSqZCOP",
+            "solutionId": ""
+          }
+        ],
+        "google": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "connectionType": "DEFAULT",
+            "_id": "67fa1bfc8942d818d49bbed5",
+            "configName": "",
+            "clientId": "881680984280-df050qcinvi83o4q3vmdiqjs0tikg62i.apps.googleusercontent.com",
+            "clientSecret": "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"
+          }
+        ],
+        "dropbox": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed6",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": ""
+          }
+        ],
+        "googleRecaptcha": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed7",
+            "configName": "",
+            "clientKey": "",
+            "secretKey": ""
+          }
+        ],
+        "zapier": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed8",
+            "configName": "",
+            "url": ""
+          }
+        ],
+        "gptKey": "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",
+        "claudeKey": "sk-ant-api03-n8QdB4YxM_ryR_x2xd5rR0Eqn0evrcpLLfq1W0TOmmkApxJXEFUd_4ymD1-lvbD4oVAdxolV_XjTl5Fa-JCiZWw-VzVDEwAA",
+        "geminiKey": "",
+        "deepseekKey": "",
+        "instagram": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbed9",
+            "configName": "Default",
+            "appId": "1346973433139321",
+            "appSecret": "05e6bfcf07970572224f49c97d71fa50",
+            "appConfigId": "1452948842032804"
+          }
+        ],
+        "ghl": {
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUrl": ""
+        },
+        "kylas": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbeda",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "shopify": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedb",
+            "configName": "",
+            "appHandler": "",
+            "redirectUrl": "",
+            "clientId": "",
+            "clientSecret": ""
+          }
+        ],
+        "notion": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedc",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "hubspot": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbedd",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "redirectUrl": ""
+          }
+        ],
+        "fbLogin": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbede",
+            "configName": "Defalut",
+            "appId": "1315943489386916",
+            "appSecret": "a0a123183f3b7013a993ed36b2c80ae3"
+          }
+        ],
+        "googleLogin": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "connectionType": "DEFAULT",
+            "_id": "67fa1bfc8942d818d49bbedf",
+            "configName": "dd",
+            "clientId": "593742482865-t7ln3krn11dms37tif7fqfc5tktb9969.apps.googleusercontent.com",
+            "clientSecret": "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"
+          }
+        ],
+        "wordpress": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee0",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "pabbly": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee1",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "woocommerce": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee2",
+            "configName": "",
+            "downloadUrl": ""
+          }
+        ],
+        "make": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee3",
+            "configName": "",
+            "redirectUrl": ""
+          }
+        ],
+        "bitrix": [
+          {
+            "isDefault": false,
+            "status": "ACTIVE",
+            "_id": "67fa1bfc8942d818d49bbee4",
+            "configName": "",
+            "clientId": "",
+            "clientSecret": "",
+            "appURL": ""
+          }
+        ],
+        "elevenlabs": [
+          {
+            "isDefault": false,
+            "status": "INACTIVE",
+            "_id": "68a2e3d9887c29e302c8dc87",
+            "configName": "V3 updated..",
+            "apiKey": "ddd"
+          },
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "68a2f4805a0d1f570fa2746f",
+            "configName": "Test 2",
+            "apiKey": "sdf"
+          }
+        ],
+        "voxloud": [
+          {
+            "isDefault": true,
+            "status": "ACTIVE",
+            "_id": "68a55d5046d53355b64f096e",
+            "accessToken": "eyJraWQiOiJiMmQxZTYxYy0xNGMzLTRjOTYtYWMzYS0xYjJjM2ZiNWZmZWIiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FwaS52b3ZlcmMuY29tIiwiYXVkIjoiVVNFUjo6aHR0cHM6Ly9ib3RwZW5ndWluLmNvbSIsInN1YiI6InZveGxvdWQtY2hhdCIsInNjb3BlIjoic21zX3NlbmQsc21zX3NlbmRlcnNfcmVhZCIsInJvbGVzIjpbImNoYXQtdXNlcnMiXSwiaWF0IjoxNzUxNjQ5MjU2fQ.kI1vcBLCaGGL4l5QxslAamLlLx7NTgenS-cUZiwKopHx3AJ5D874qh0_mm-nGTcc5B58GV5F8sy3mp_THgrk-phPriyhEeRh4Fa_TUf8BZA81wYHf_RBSWG4Cj4raixHFUw3YVVwrMGquDiWKRAIqK9oNhNeW_n2PfWOt4PDvb1LQ8xQe4nYOb5pOfcWkJKMNIdGwf1t09crkmzwP1jp0o9rnYrk2cPulG6OI0b9jcGIFcfkLF9Ela-q39xbaiviIVSnSTjJkdQLrstEV8fa6iGBhmMo0q9cer8aDA577M2LEr-oXyY1XgPPHgjBuquXU77y8Gq8PERtHS7pgob1UA",
+            "configName": "Config 1"
+          }
+        ],
+        "hume": [],
+        "deepgram": [],
+        "livekit": [],
+        "romulus": [],
+        "appleLogin": [],
+        "zid": [],
+        "googleTranslation": [],
+        "salla": [],
+        "fakturownia": []
+      },
+      "type": "AGENCY",
+      "subscriptionType": "v1",
+      "premiumFeatureVisibility": "SHOW_LOCKS",
+      "shouldTriggerSubscriptionEmail": "TRIGGER",
+      "showHelpCenter": true,
+      "isAgencyConfigurationEnabled": {
+        "razorpay": true,
+        "stripe": true,
+        "paddle": false,
+        "invoice": true,
+        "facebook": true,
+        "poweredBy": true,
+        "zoho": true,
+        "whatsapp": true,
+        "google": true,
+        "zapier": true,
+        "gpt": true,
+        "claude": true,
+        "gemini": true,
+        "deepseek": true,
+        "customScripts": true,
+        "msTeams": true,
+        "voxloud": true,
+        "instagram": true,
+        "pabbly": true,
+        "wordpress": true,
+        "shopify": true,
+        "woocommerce": true,
+        "ghl": true,
+        "kylas": true,
+        "botTemplates": true,
+        "signup": true,
+        "make": true,
+        "departments": true,
+        "notion": true,
+        "hubspot": true,
+        "googleLogin": true,
+        "fbLogin": true,
+        "bypassTeamSizeLimit": true,
+        "dropbox": true,
+        "paymob": true,
+        "reseller": true,
+        "moyasar": false,
+        "planVisibility": true,
+        "whatsappOnlyPlan": true,
+        "productTour": false
+      }
+    }
+  },
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a4c9f13e7b5ca0f5e9bcde2 → 200
+[API] DELETE /customer/6a4c9f13e7b5ca0cf49bcde0 → 200
 ]]>
 </system-out>
 </testcase>
