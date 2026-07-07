@@ -178,6 +178,8 @@ The `docs/` folder is a required reference area for agents before implementing t
 
 When a user asks to add, update, or expand API coverage, use these folders as the primary documentation source of truth for deciding what to implement, while still validating behavior against the live framework conventions and existing helpers.
 
+Manual test-case tables under `docs/test-cases/` must include an `Is Automated` column. Whenever a test case is automated, update its manual test-case row to `Yes` in that column as part of the same change.
+
 ---
 
 
@@ -1022,6 +1024,7 @@ Before considering any task complete, verify all applicable items below.
 ### Documentation
 
 - Updated docs if the change materially affects framework usage or conventions
+- Updated `docs/test-cases/` so any newly automated test case has `Is Automated` set to `Yes`
 - Kept “current state” separate from “planned state”
 
 
