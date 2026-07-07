@@ -24,6 +24,7 @@ export interface LoginSession {
 interface LoginEnvelope {
   success?: boolean;
   message?: string;
+  code?: number;
   data?: {
     access_token?: string;
     accessToken?: string;
@@ -167,7 +168,7 @@ export class AuthHelper implements AuthTokenProvider {
       throw new Error(`AuthHelper: login failed. API message: ${envelope.message ?? 'unknown'}`);
     }
 
-    const token = this.extractToken(envelope);
+    const token = await this.extractOrResolveToken(envelope);
     this.session = {
       token,
       userId: envelope.data?.userId,
@@ -201,6 +202,55 @@ export class AuthHelper implements AuthTokenProvider {
     }
 
     return token;
+  }
+
+  private async extractOrResolveToken(envelope: LoginEnvelope): Promise<string> {
+    const directToken =
+      envelope.data?.access_token ??
+      envelope.data?.accessToken ??
+      envelope.data?.token ??
+      envelope.data?.jwt;
+
+    if (directToken) {
+      return directToken;
+    }
+
+    if (this.loginPath === '/auth/login/super-admin') {
+      return this.verifySuperAdminOtp();
+    }
+
+    throw new Error('AuthHelper: Login response did not include an auth token.');
+  }
+
+  private async verifySuperAdminOtp(): Promise<string> {
+    const otp = process.env.QA_SUPER_ADMIN_OTP;
+
+    if (!otp) {
+      throw new Error('AuthHelper: QA_SUPER_ADMIN_OTP must be set for super-admin OTP verification.');
+    }
+
+    const path = '/auth/verify-otp/super-admin';
+    const response = await this.context.post(this.url(path), {
+      data: {
+        username: this.credentials.username,
+        password: this.credentials.password,
+        otp,
+      },
+      headers: { 'Content-Type': 'application/json' },
+    });
+
+    console.log(`[AUTH] POST ${path} -> ${response.status()}`);
+
+    if (!response.ok()) {
+      throw new Error(`AuthHelper: super-admin OTP verification failed with HTTP ${response.status()}.`);
+    }
+
+    const envelope = await response.json() as LoginEnvelope;
+    if (envelope.success === false) {
+      throw new Error(`AuthHelper: super-admin OTP verification failed. API message: ${envelope.message ?? 'unknown'}`);
+    }
+
+    return this.extractToken(envelope);
   }
 
   private url(path: string): string {
