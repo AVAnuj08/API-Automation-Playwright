@@ -122,6 +122,19 @@ function renderDocument(cases) {
     return `${lines.join('\n')}\n`;
   }
 
+  lines.push('## Automated API Coverage Summary');
+  lines.push('');
+  lines.push('| Service | Automated APIs Count |');
+  lines.push('| --- | --- |');
+
+  for (const service of services) {
+    const serviceCases = groupedCases.get(service);
+    lines.push(`| ${escapeMarkdownCell(formatServiceHeading(service))} | ${serviceCases.length} |`);
+  }
+
+  lines.push(`| Total | ${cases.length} |`);
+  lines.push('');
+
   for (const service of services) {
     const serviceCases = groupedCases.get(service).sort(compareCases);
 

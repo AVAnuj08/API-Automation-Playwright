@@ -3,6 +3,13 @@
 > Auto-generated from automated Playwright API tests.
 > Run `npm run generate:api-automation-test-doc` to refresh this file after adding or updating test coverage.
 
+## Automated API Coverage Summary
+
+| Service | Automated APIs Count |
+| --- | --- |
+| User | 56 |
+| Total | 56 |
+
 ## User
 
 | Test Case ID | Test Case Description/Title | Tag | API Endpoint |
@@ -34,4 +41,33 @@
 | BP-TC-18378 | POST /auth/send-email-verification-code/{_id} smoke coverage | @smoke @functional | /auth/send-email-verification-code/{_id} |
 | BP-TC-18480 | POST /auth/verify-otp/super-admin smoke coverage | @smoke @functional | /auth/verify-otp/super-admin |
 | BP-TC-18548 | POST /auth/verify-reset-password-code smoke coverage | @smoke @functional | /auth/verify-reset-password-code |
+| BP-TC-18583 | DELETE /business-hours removes a business hour | @smoke @functional @destructive | /business-hours |
+| BP-TC-18616 | GET /business-hours returns business hours list | @smoke @functional @destructive | /business-hours |
+| BP-TC-18651 | POST /business-hours creates a business hour | @smoke @functional @destructive | /business-hours |
+| BP-TC-18719 | GET /chatGPT returns 200 for a customer token | @smoke @functional | /chatGPT |
+| BP-TC-18719 | GET /chatGPT returns 200 for a super-admin token | @smoke @functional | /chatGPT |
+| BP-TC-18719 | GET /chatGPT returns 200 for an agency token | @smoke @functional | /chatGPT |
+| BP-TC-18789 | DELETE /customer removes the current customer | @smoke @functional @destructive | /customer |
+| BP-TC-18822 | GET /customer returns the current user details for a customer token | @smoke @functional | /customer |
+| BP-TC-18822 | GET /customer returns the current user details for a super-admin token | @smoke @functional | /customer |
+| BP-TC-18822 | GET /customer returns the current user details for an agency token | @smoke @functional | /customer |
+| BP-TC-18891 | POST /customer/add creates a customer resource | @smoke @functional @destructive | /customer/add |
+| BP-TC-18925 | GET /customer/check-version returns customer version details | @smoke @functional | /customer/check-version |
+| BP-TC-18960 | POST /customer/permanent-token creates a permanent token | @smoke @functional @destructive | /customer/permanent-token |
+| BP-TC-19028 | POST /customer creates a customer resource | @smoke @functional @destructive | /customer |
+| BP-TC-19096 | GET /customer/analytics returns customer analytics | @smoke @functional | /customer/analytics |
+| BP-TC-19199 | GET /customer/contact-info returns searched customer contact info | @smoke @functional | /customer/contact-info |
+| BP-TC-19234 | POST /customer/create creates a customer resource | @smoke @functional @destructive | /customer/create |
+| BP-TC-19269 | DELETE /customer/delete/{_id} removes a customer resource | @smoke @functional @destructive | /customer/delete/{_id} |
+| BP-TC-19302 | POST /customer/flow-template-by-id returns a flow template by id | @smoke @functional | /customer/flow-template-by-id |
+| BP-TC-19336 | GET /customer/impersonate/{_id} returns impersonation data | @smoke @functional | /customer/impersonate/{_id} |
+| BP-TC-19371 | POST /customer/leadsquared-lead-update returns a positive response | @smoke @functional @destructive | /customer/leadsquared-lead-update |
+| BP-TC-19439 | GET /customer/list returns customer list data | @smoke @functional | /customer/list |
+| BP-TC-19474 | GET /customer/list/freezed returns freezed customer list data | @smoke @functional | /customer/list/freezed |
+| BP-TC-19509 | GET /customer/list/v2 returns customer list v2 data | @smoke @functional | /customer/list/v2 |
+| BP-TC-19544 | POST /customer/onboarding stores onboarding data | @smoke @functional @destructive | /customer/onboarding |
+| BP-TC-19680 | POST /customer/templates/categories returns template categories | @smoke @functional | /customer/templates/categories |
+| BP-TC-19714 | GET /customer/templates/{type} returns customer templates | @smoke @functional | /customer/templates/{type} |
+| BP-TC-19750 | DELETE /customer/{_id} removes a customer resource | @smoke @functional @destructive | /customer/{_id} |
+| BP-TC-19783 | GET /customer/{_id} returns customer details by id | @smoke @functional | /customer/{_id} |
 
