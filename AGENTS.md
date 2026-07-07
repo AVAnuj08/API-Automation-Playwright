@@ -6,6 +6,7 @@ Before executing any actions in this repository, also read and use these compani
 
 - `ARCHITECTURE.md` for the current framework structure and runtime boundaries
 - `CONVENTIONS.md` for coding, naming, and repository working conventions
+- `CLAUDE.md` for local repo guidance, including `graphify` usage and repository-specific workflow notes
 - `docs/test-cases/` for manual API test cases that should drive test implementation when relevant to the user query
 - `docs/api-documentation/` for API-level documentation that should be treated as the documentation source of truth when relevant to the user query
 
