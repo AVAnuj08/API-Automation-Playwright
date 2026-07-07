@@ -7,8 +7,8 @@
 
 | Service | Automated APIs Count |
 | --- | --- |
-| User | 56 |
-| Total | 56 |
+| User | 65 |
+| Total | 65 |
 
 ## User
 
@@ -70,4 +70,13 @@
 | BP-TC-19714 | GET /customer/templates/{type} returns customer templates | @smoke @functional | /customer/templates/{type} |
 | BP-TC-19750 | DELETE /customer/{_id} removes a customer resource | @smoke @functional @destructive | /customer/{_id} |
 | BP-TC-19783 | GET /customer/{_id} returns customer details by id | @smoke @functional | /customer/{_id} |
+| BP-TC-19954 | GET /domains returns the domain list for a super-admin token | @smoke @functional | /domains |
+| BP-TC-19989 | POST /domains returns the create-domain status for a super-admin token | @smoke @functional | /domains |
+| BP-TC-20023 | POST /domains/delete returns the delete-domain status for a super-admin token | @smoke @functional | /domains/delete |
+| BP-TC-20057 | POST /domains/fetch-domain returns the fetch-domain status for a super-admin token | @smoke @functional | /domains/fetch-domain |
+| BP-TC-20091 | POST /domains/renew returns the renew-domain status for a super-admin token | @smoke @functional | /domains/renew |
+| BP-TC-20125 | GET /ext/get-user-token returns a token for the configured QA customer | @smoke @functional | /ext/get-user-token |
+| BP-TC-20150 | GET /ext/get-user-token must not return another user token when authenticated as QA customer | @smoke @functional @security | /ext/get-user-token |
+| BP-TC-20160 | GET /feedback returns user feedback for the authenticated customer | @smoke @functional | /feedback |
+| BP-TC-20229 | GET /feedback/agency returns agency feedback page for an agency token | @smoke @functional | /feedback/agency |
 
