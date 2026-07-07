@@ -8,11 +8,13 @@
  *
  *  userFactory — Async factory: `userFactory(purpose)` creates a fresh disposable user
  *                (qa-auto-<purpose>-<timestamp>-<counter>@relinns.com) on each call.
- *                Returns { email, password, userId, token, client }.
- *                All factory-created users are deleted in fixture teardown (tolerate 401/404).
+ *                Returns { email, password, userId, customerId, createdParentId, token, client }.
+ *                All factory-created users are deleted in fixture teardown via an agency-admin client,
+ *                using the POST /customer `_id` with follow-up deletion verification.
  *
  *  testUser    — Creates a single fresh disposable user via userFactory("fixture");
- *                exposes { userId, email, api } for backwards compatibility with smoke.spec.ts.
+ *                exposes { userId, customerId, createdParentId, email, api } for backwards compatibility
+ *                with smoke.spec.ts.
  *                Teardown handled by userFactory.
  *
  * ENV VARS required:
@@ -28,9 +30,12 @@
  *   E2_BASE_URL     — (optional) defaults to https://e2-api.botpenguin.com
  */
 
+import type { APIRequestContext } from '@playwright/test';
 import { test as base, request as pwRequest } from '@playwright/test';
 import { AuthHelper } from '../auth/auth-helper';
+import type { AuthTokenProvider } from '../auth/auth-helper';
 import { BotPenguinClient } from './client';
+import type { Envelope } from './client';
 
 const DEFAULT_E2_AGENCY_ID = '614c81464774d71b1fad621f';
 
@@ -39,6 +44,10 @@ const DEFAULT_E2_AGENCY_ID = '614c81464774d71b1fad621f';
 export interface TestUserInfo {
   /** Canonical Mongo _id of the created test user (= login.data.userId) */
   userId: string;
+  /** Canonical Mongo _id returned by POST /customer; used for cleanup */
+  customerId: string;
+  /** Parent agency id returned by POST /customer */
+  createdParentId: string;
   /** Email address of the test user */
   email: string;
   /** Plain-text password used at creation */
@@ -72,13 +81,27 @@ export interface BotPenguinFixtures {
 
   /**
    * Convenience fixture that creates a single test user via userFactory("fixture").
-   * Exposes { userId, email, password, token, api, client }.
+   * Exposes { userId, customerId, createdParentId, email, password, token, api, client }.
    * Teardown handled by userFactory.
    */
   testUser: DisposableUser;
 }
 
 // ------------------------------------------------------------------ shared helpers
+
+interface CreatedCustomerRecord {
+  _id: string;
+  _parent: string;
+  username: string;
+  status: string;
+  type: string;
+}
+
+interface CleanupTrackedUser extends DisposableUser {
+  userCtx: APIRequestContext;
+}
+
+type AuthSource = string | AuthTokenProvider;
 
 function resolveAgencyId(agencyToken?: string): string {
   const envId = process.env.QA_AGENCY_ID;
@@ -94,6 +117,166 @@ function resolveAgencyId(agencyToken?: string): string {
   } catch {
     return DEFAULT_E2_AGENCY_ID;
   }
+}
+
+function getRequiredStringField(data: Record<string, unknown>, fieldName: string): string {
+  const value = data[fieldName];
+  if (typeof value !== 'string' || value.trim().length === 0) {
+    throw new Error(`userFactory: create response missing required field data.${fieldName}.`);
+  }
+  return value;
+}
+
+export function validateCreatedCustomerEnvelope(
+  envelope: Envelope<Record<string, unknown>>,
+  expectedEmail: string,
+): CreatedCustomerRecord {
+  if (envelope.success !== true) {
+    throw new Error(
+      `userFactory: POST /customer returned success=${String(envelope.success)} for "${expectedEmail}".`
+    );
+  }
+
+  if (envelope.code !== 201) {
+    throw new Error(
+      `userFactory: POST /customer expected code 201 for "${expectedEmail}" but got ${String(envelope.code)}.`
+    );
+  }
+
+  if (!envelope.data || typeof envelope.data !== 'object') {
+    throw new Error(`userFactory: POST /customer response missing object data for "${expectedEmail}".`);
+  }
+
+  const data = envelope.data as Record<string, unknown>;
+  const customerId = getRequiredStringField(data, '_id');
+  const parentId = getRequiredStringField(data, '_parent');
+  const username = getRequiredStringField(data, 'username');
+  const status = getRequiredStringField(data, 'status');
+  const type = getRequiredStringField(data, 'type');
+
+  if (status !== 'ACTIVE') {
+    throw new Error(`userFactory: expected data.status=ACTIVE for "${expectedEmail}" but got "${status}".`);
+  }
+
+  if (type !== 'CUSTOMER') {
+    throw new Error(`userFactory: expected data.type=CUSTOMER for "${expectedEmail}" but got "${type}".`);
+  }
+
+  if (username !== expectedEmail) {
+    throw new Error(
+      `userFactory: expected data.username="${expectedEmail}" but got "${username}".`
+    );
+  }
+
+  return {
+    _id: customerId,
+    _parent: parentId,
+    username,
+    status,
+    type,
+  };
+}
+
+export function isCustomerLookupDeleted(status: number, envelope?: Envelope<unknown> | null): boolean {
+  if (status === 404) {
+    return true;
+  }
+
+  if (envelope?.code === 404) {
+    return true;
+  }
+
+  if (status === 400 && envelope?.message?.trim().toLowerCase() === 'no customer found') {
+    return true;
+  }
+
+  return hasDeletedStatus(envelope);
+}
+
+export function areAllCustomerLookupsDeleted(
+  lookups: Array<{ status: number; envelope?: Envelope<unknown> | null }>,
+): boolean {
+  return lookups.every((lookup) => isCustomerLookupDeleted(lookup.status, lookup.envelope));
+}
+
+export function resolveCustomerCleanupIds(customerId: string, userId?: string): string[] {
+  const ids = [customerId, userId].filter((value): value is string => typeof value === 'string' && value.length > 0);
+  return [...new Set(ids)];
+}
+
+function hasDeletedStatus(envelope?: Envelope<unknown> | null): boolean {
+  if (!envelope?.data || typeof envelope.data !== 'object') {
+    return false;
+  }
+
+  const status = (envelope.data as Record<string, unknown>).status;
+  return typeof status === 'string' && status.toUpperCase() === 'DELETED';
+}
+
+async function getTokenFromSource(authSource: AuthSource): Promise<string> {
+  if (typeof authSource === 'string') {
+    return authSource;
+  }
+
+  return authSource.getAuthToken();
+}
+
+async function rawGetWithAuth(
+  ctx: APIRequestContext,
+  authSource: AuthSource,
+  baseURL: string,
+  path: string,
+): Promise<{ status: number; envelope?: Envelope<unknown> }> {
+  const token = await getTokenFromSource(authSource);
+  let response = await ctx.get(`${baseURL}${path}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+  });
+
+  if (response.status() === 401 && typeof authSource !== 'string') {
+    const refreshedToken = await authSource.refreshAuthToken();
+    response = await ctx.get(`${baseURL}${path}`, {
+      headers: {
+        Authorization: `Bearer ${refreshedToken}`,
+        'Content-Type': 'application/json',
+      },
+    });
+  }
+
+  let envelope: Envelope<unknown> | undefined;
+  try {
+    envelope = await response.json() as Envelope<unknown>;
+  } catch {
+    envelope = undefined;
+  }
+
+  return { status: response.status(), envelope };
+}
+
+export async function deleteAndVerifyCustomer(
+  agencyClient: BotPenguinClient,
+  agencyCtx: APIRequestContext,
+  agencyAuth: AuthSource,
+  baseURL: string,
+  id: string,
+): Promise<{ deleteRes: Envelope<unknown>; deleted: boolean; verifyRes: { status: number; envelope?: Envelope<unknown> } }> {
+  let deleteRes = await agencyClient.delete(`/customer/${id}`);
+  let verifyRes = await rawGetWithAuth(agencyCtx, agencyAuth, baseURL, `/customer/${id}`);
+  let deleted = isCustomerLookupDeleted(verifyRes.status, verifyRes.envelope);
+
+  if (!deleted && hasDeletedStatus(verifyRes.envelope)) {
+    deleteRes = await agencyClient.delete(`/customer/delete/${id}`);
+    verifyRes = await rawGetWithAuth(agencyCtx, agencyAuth, baseURL, `/customer/${id}`);
+    deleted = isCustomerLookupDeleted(verifyRes.status, verifyRes.envelope);
+  }
+
+  return {
+    deleteRes,
+    deleted,
+    verifyRes,
+  };
 }
 
 // ------------------------------------------------------------------ fixture implementation
@@ -136,8 +319,14 @@ export const test = base.extend<BotPenguinFixtures, BotPenguinWorkerFixtures>({
       );
     }
 
+    const agencyCtx = await pwRequest.newContext({ baseURL });
+    const agencyAuth: AuthSource = agencyUsername && agencyPassword
+      ? AuthHelper.fromAgencyEnv(agencyCtx, baseURL)
+      : agencyToken as string;
+    const agencyClient = new BotPenguinClient(agencyCtx, agencyAuth, baseURL);
+
     // Track all created users for teardown
-    const createdUsers: DisposableUser[] = [];
+    const createdUsers: CleanupTrackedUser[] = [];
     let counter = 0;
     const timestamp = Date.now();
 
@@ -147,25 +336,11 @@ export const test = base.extend<BotPenguinFixtures, BotPenguinWorkerFixtures>({
       const password = `QaAuto#Pass123`;
       const name = `QA Auto ${purpose} ${timestamp}`;
 
-      // Step 1: Create via an authenticated agency session
-      const agencyCtx = await pwRequest.newContext({ baseURL });
-      const agencyAuth = agencyUsername && agencyPassword
-        ? AuthHelper.fromAgencyEnv(agencyCtx, baseURL)
-        : agencyToken as string;
-      const agencyClient = new BotPenguinClient(agencyCtx, agencyAuth, baseURL);
-
-      const createEnvelope = await agencyClient.post<{ _id: string; name: string; status: string }>(
+      const createEnvelope = await agencyClient.post<Record<string, unknown>>(
         '/customer',
         { data: { username: email, password, name } }
       );
-      await agencyCtx.dispose();
-
-      if (!createEnvelope.success) {
-        throw new Error(
-          `userFactory: failed to create user "${email}". ` +
-          `API message: ${createEnvelope.message} (code: ${createEnvelope.code})`
-        );
-      }
+      const createdCustomer = validateCreatedCustomerEnvelope(createEnvelope, email);
 
       // Step 2: Login through AuthHelper to get canonical userId and access token
       const userCtx = await pwRequest.newContext({ baseURL });
@@ -178,10 +353,20 @@ export const test = base.extend<BotPenguinFixtures, BotPenguinWorkerFixtures>({
       const loginSession = await auth.getLoginSession();
       const token = loginSession.token;
       // NOTE: canonical userId = login.data.userId (POST /customer _id differs — known bug TC-USR-CUST-005)
-      const userId = loginSession.userId ?? createEnvelope.data._id;
+      const userId = loginSession.userId ?? createdCustomer._id;
       const client = new BotPenguinClient(userCtx, auth, baseURL);
 
-      const user: DisposableUser = { email, password, userId, token, api: client, client };
+      const user: CleanupTrackedUser = {
+        userId,
+        customerId: createdCustomer._id,
+        createdParentId: createdCustomer._parent,
+        email,
+        password,
+        token,
+        api: client,
+        client,
+        userCtx,
+      };
       createdUsers.push(user);
       return user;
     };
@@ -189,23 +374,30 @@ export const test = base.extend<BotPenguinFixtures, BotPenguinWorkerFixtures>({
     // Provide factory to test
     await use(factory);
 
-    // Teardown: delete all created users
+    // Teardown: delete all created users using the agency-admin client
     for (const user of createdUsers) {
       try {
-        const res = await user.client.delete(`/customer/${user.userId}`);
-        if (!res.success) {
-          // 401 = user already deleted by the test; 404 = already gone — both fine
-          if (res.code !== 401 && res.code !== 404) {
+        for (const trackedId of resolveCustomerCleanupIds(user.customerId, user.userId)) {
+          const cleanup = await deleteAndVerifyCustomer(agencyClient, agencyCtx, agencyAuth, baseURL, trackedId);
+
+          if (!cleanup.deleted) {
             console.warn(
-              `[userFactory teardown] DELETE /customer/${user.userId} returned success=false for "${user.email}". ` +
-              `message: ${res.message} (code: ${res.code}) — resource may be stranded.`
+              `[userFactory teardown] Customer "${user.email}" still present after cleanup. ` +
+              `trackedId=${trackedId} customerId=${user.customerId} userId=${user.userId} ` +
+              `deleteCode=${String(cleanup.deleteRes.code)} verifyStatus=${cleanup.verifyRes.status} ` +
+              `deleteResponse=${JSON.stringify(agencyClient.redactForLogs(cleanup.deleteRes))} ` +
+              `verifyResponse=${JSON.stringify(agencyClient.redactForLogs(cleanup.verifyRes.envelope ?? null))}`
             );
           }
         }
       } catch (err) {
-        console.warn(`[userFactory teardown] Exception deleting "${user.email}":`, err);
+        console.warn(`[userFactory teardown] Exception deleting "${user.email}" (customerId=${user.customerId}):`, err);
+      } finally {
+        await user.userCtx.dispose();
       }
     }
+
+    await agencyCtx.dispose();
   },
 
   /**
