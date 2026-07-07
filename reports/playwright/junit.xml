@@ -1,145 +1,56 @@
-<testsuites id="" name="" tests="2" failures="1" skipped="0" errors="0" time="1.334532">
-<testsuite name="tests/user/smoke/external/external.spec.ts" timestamp="2026-07-07T10:23:39.423Z" hostname="service-structure" tests="2" failures="1" skipped="0" time="0.631" errors="0">
-<testcase name="User Service - External smoke tests › BP-TC-20125: GET /ext/get-user-token returns a token for the configured QA customer @smoke @functional" classname="tests/user/smoke/external/external.spec.ts" time="0.24">
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] GET /ext/get-user-token -> 200
-[API DEBUG] GET /ext/get-user-token
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "permanentToken": {
-      "key": {
-        "value": "4Xx5WE...acda_c",
-        "present": true,
-        "length": 256
-      },
-      "active": true
-    }
-  },
-  "code": 200,
-  "meta": ""
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="User Service - External smoke tests › BP-TC-20150: GET /ext/get-user-token must not return another user token when authenticated as QA customer @smoke @functional @security" classname="tests/user/smoke/external/external.spec.ts" time="0.391">
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="0.39190600000000003">
+<testsuite name="tests/user/smoke/partner-onboarding/partner-onboarding.spec.ts" timestamp="2026-07-07T11:11:19.851Z" hostname="service-structure" tests="1" failures="0" skipped="0" time="0.081" errors="0">
+<testcase name="User Service - Partner Onboarding smoke tests › BP-TC-20332: GET /auth/partner-onboarding/onboarding-does-exist checks onboarding record without authentication @smoke @functional" classname="tests/user/smoke/partner-onboarding/partner-onboarding.spec.ts" time="0.081">
 <properties>
-<property name="security-finding" value="Security issue: authenticated QA customer can request /ext/get-user-token with email=suraj@relinns.com and receive another user&apos;s token.">
+<property name="observed" value="Public onboarding response includes a masked password field.">
 </property>
 </properties>
 <system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] GET /ext/get-user-token -> 200
-[API DEBUG] GET /ext/get-user-token
+<![CDATA[[API] GET /auth/partner-onboarding/onboarding-does-exist -> 200
+[API DEBUG] GET /auth/partner-onboarding/onboarding-does-exist
 {
   "success": true,
-  "message": "",
+  "message": "success",
   "data": {
-    "permanentToken": {
-      "key": {
-        "value": "GCnvzv...5af9_c",
-        "present": true,
-        "length": 256
+    "_id": "65a9350f4ffd39c6f23d8472",
+    "portalConfigurations": {
+      "name": "BotPenguin",
+      "loginUrl": "https://amot.partner.botpenguin.com",
+      "websiteUrl": "https://botpenguin.com/",
+      "logo": "https://app.botpenguin.com/assets/images/logo-v2.svg",
+      "supportEmail": "https://app.botpenguin.com/assets/images/logo-v2.svg",
+      "supportPhone": {
+        "prefix": "91",
+        "number": "7508079590"
       },
-      "active": true
-    }
+      "language": "en"
+    },
+    "phone": {
+      "number": "9876543211",
+      "prefix": "91"
+    },
+    "invitationLinkSent": true,
+    "emailVerified": true,
+    "partnerType": "RESELLER",
+    "isPaymentVerified": false,
+    "isAgencyCreated": true,
+    "businessName": "AMot",
+    "businessAddress": "sdfsa",
+    "name": "Ami",
+    "email": "amitkumar+21@relinns.com",
+    "password": "********",
+    "status": "completed",
+    "currentStep": "completed",
+    "nextStep": "completed",
+    "createdAt": "2024-01-18T14:26:23.101Z",
+    "updatedAt": "2024-01-18T14:26:55.441Z",
+    "__v": 0
   },
   "code": 200,
   "meta": ""
 }
-Status: [33m200[39m
-Envelope: {
-  "success": true,
-  "message": "",
-  "data": {
-    "permanentToken": {
-      "key": "GCnvzvtVBzPxp2k9z1JzaVK3aEboi5KG3ZGSvVApPNFrueSIz2nnXPHy7mtQO3CnGSkKl3t2n6Lsnft4uDei4T55yFHMBHDVgN0V56L3pAPySb5J9pcZNDpz9DIxvXiIQIktH5kGM1qjw9oeYbKKo0ScfrwfpqN9o5AfhkS2pwG5nfgt7PqqUOPKxJknwT5emJ6fhl0fqwooPiXyNWPHuzGmHoEpyY28yLIOL_64b6b799ffb824ac92fb5af9_c",
-      "active": true
-    }
-  },
-  "code": 200,
-  "meta": ""
-}
-Extracted token: GCnvzvtVBzPxp2k9z1JzaVK3aEboi5KG3ZGSvVApPNFrueSIz2nnXPHy7mtQO3CnGSkKl3t2n6Lsnft4uDei4T55yFHMBHDVgN0V56L3pAPySb5J9pcZNDpz9DIxvXiIQIktH5kGM1qjw9oeYbKKo0ScfrwfpqN9o5AfhkS2pwG5nfgt7PqqUOPKxJknwT5emJ6fhl0fqwooPiXyNWPHuzGmHoEpyY28yLIOL_64b6b799ffb824ac92fb5af9_c
-
-[[ATTACHMENT|../../test-results/user-smoke-external-extern-ff293-r-smoke-functional-security-service-structure/error-context.md]]
-[AUTH] POST /auth/login -> 200
-[API] GET /ext/get-user-token -> 200
-[API DEBUG] GET /ext/get-user-token
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "permanentToken": {
-      "key": {
-        "value": "GCnvzv...5af9_c",
-        "present": true,
-        "length": 256
-      },
-      "active": true
-    }
-  },
-  "code": 200,
-  "meta": ""
-}
-Status: [33m200[39m
-Envelope: {
-  "success": true,
-  "message": "",
-  "data": {
-    "permanentToken": {
-      "key": "GCnvzvtVBzPxp2k9z1JzaVK3aEboi5KG3ZGSvVApPNFrueSIz2nnXPHy7mtQO3CnGSkKl3t2n6Lsnft4uDei4T55yFHMBHDVgN0V56L3pAPySb5J9pcZNDpz9DIxvXiIQIktH5kGM1qjw9oeYbKKo0ScfrwfpqN9o5AfhkS2pwG5nfgt7PqqUOPKxJknwT5emJ6fhl0fqwooPiXyNWPHuzGmHoEpyY28yLIOL_64b6b799ffb824ac92fb5af9_c",
-      "active": true
-    }
-  },
-  "code": 200,
-  "meta": ""
-}
-Extracted token: GCnvzvtVBzPxp2k9z1JzaVK3aEboi5KG3ZGSvVApPNFrueSIz2nnXPHy7mtQO3CnGSkKl3t2n6Lsnft4uDei4T55yFHMBHDVgN0V56L3pAPySb5J9pcZNDpz9DIxvXiIQIktH5kGM1qjw9oeYbKKo0ScfrwfpqN9o5AfhkS2pwG5nfgt7PqqUOPKxJknwT5emJ6fhl0fqwooPiXyNWPHuzGmHoEpyY28yLIOL_64b6b799ffb824ac92fb5af9_c
-
-[[ATTACHMENT|../../test-results/user-smoke-external-extern-ff293-r-smoke-functional-security-service-structure-retry1/error-context.md]]
 ]]>
 </system-out>
-<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
-<![CDATA[  [service-structure] › tests/user/smoke/external/external.spec.ts:192:7 › User Service - External smoke tests › BP-TC-20150: GET /ext/get-user-token must not return another user token when authenticated as QA customer @smoke @functional @security 
-
-    Error: expect(received).toBe(expected) // Object.is equality
-
-    Expected: 403
-    Received: 200
-
-      212 |
-      213 |       // Secure expected behavior
-    > 214 |       expect(response.status()).toBe(403);
-          |                                 ^
-      215 |       expect(envelope.success).toBe(false);
-      216 |       expect(token).toBeUndefined();
-      217 |     } finally {
-        at /Users/relinns/Desktop/Automation Testing/Playwright API Automation/api-automation-playwright/tests/user/smoke/external/external.spec.ts:214:33
-
-    Error Context: test-results/user-smoke-external-extern-ff293-r-smoke-functional-security-service-structure/error-context.md
-
-    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
-
-    Error: expect(received).toBe(expected) // Object.is equality
-
-    Expected: 403
-    Received: 200
-
-      212 |
-      213 |       // Secure expected behavior
-    > 214 |       expect(response.status()).toBe(403);
-          |                                 ^
-      215 |       expect(envelope.success).toBe(false);
-      216 |       expect(token).toBeUndefined();
-      217 |     } finally {
-        at /Users/relinns/Desktop/Automation Testing/Playwright API Automation/api-automation-playwright/tests/user/smoke/external/external.spec.ts:214:33
-
-    Error Context: test-results/user-smoke-external-extern-ff293-r-smoke-functional-security-service-structure-retry1/error-context.md
-]]>
-</failure>
 </testcase>
 </testsuite>
 </testsuites>
