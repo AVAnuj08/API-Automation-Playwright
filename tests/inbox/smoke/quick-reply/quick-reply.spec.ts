@@ -8,6 +8,9 @@
  * Spec/test-case source:
  * - docs/test-cases/inbox-service_test_cases.md
  *   - BP-TC-05441
+ *   - BP-TC-05510
+ *   - BP-TC-05544
+ *   - BP-TC-05577
  */
 
 import { expect, request as pwRequest, test } from '@playwright/test';
@@ -40,6 +43,7 @@ interface QaSession {
 
 const BASE_URL = process.env.E2_BASE_URL ?? 'https://e2-api.botpenguin.com';
 const QUICK_REPLY_PATH = '/inbox/quick-reply';
+const QUICK_REPLY_BULK_DELETE_PATH = '/inbox/quick-reply/bulk-delete';
 
 function quickReplyCreateBody(suffix: string): Record<string, unknown> {
   return {
@@ -97,9 +101,32 @@ async function listQuickReplies(session: QaSession): Promise<QuickReply[]> {
   return res.data;
 }
 
+async function findQuickReplyById(
+  session: QaSession,
+  quickReplyId: string,
+): Promise<QuickReply | undefined> {
+  const quickReplies = await listQuickReplies(session);
+  return quickReplies.find((quickReply) => quickReply._id === quickReplyId);
+}
+
 async function deleteQuickReplyById(session: QaSession, quickReplyId: string): Promise<QuickReply | Record<string, unknown>> {
   const res = await session.client.delete<QuickReply | Record<string, unknown>>(`${QUICK_REPLY_PATH}/${quickReplyId}`);
   session.client.debugResponse('DELETE /inbox/quick-reply/{id} response', res);
+
+  expect(res.success).toBe(true);
+  expect(res.code).toBe(200);
+
+  return res.data;
+}
+
+async function bulkDeleteQuickReplies(
+  session: QaSession,
+  quickReplyIds: string[],
+): Promise<Record<string, unknown>> {
+  const res = await session.client.delete<Record<string, unknown>>(QUICK_REPLY_BULK_DELETE_PATH, {
+    data: { quickReplyIds },
+  });
+  session.client.debugResponse('DELETE /inbox/quick-reply/bulk-delete response', res);
 
   expect(res.success).toBe(true);
   expect(res.code).toBe(200);
@@ -112,8 +139,7 @@ async function cleanupQuickReply(session: QaSession, tracked: QuickReply | undef
     return;
   }
 
-  const quickReplies = await listQuickReplies(session);
-  const liveRecord = quickReplies.find((quickReply) => quickReply._id === tracked._id);
+  const liveRecord = await findQuickReplyById(session, tracked._id);
   if (!liveRecord) {
     return;
   }
@@ -122,7 +148,7 @@ async function cleanupQuickReply(session: QaSession, tracked: QuickReply | undef
 }
 
 test.describe('Inbox quick-reply smoke', () => {
-  test('BP-TC-05441: POST /quick-reply creates a new quick reply for the QA user @smoke @functional @destructive', async ({}, testInfo) => {
+  test('BP-TC-05441: POST /quick-reply creates a new quick reply for the QA user @smoke @functional @destructive', async ({ }, testInfo) => {
     testInfo.annotations.push({
       type: 'observed',
       description: 'Observed on July 9, 2026: the live E2 route is POST /inbox/quick-reply and it returns HTTP/envelope code 200, not the documented 201.',
@@ -142,6 +168,62 @@ test.describe('Inbox quick-reply smoke', () => {
       expect(created.medias?.[0]?.fileType).toBe('image');
     } finally {
       await cleanupQuickReply(session, created).catch(() => undefined);
+      await session.ctx.dispose();
+    }
+  });
+
+  test('BP-TC-05510: DELETE /quick-reply/bulk-delete removes a quick reply for the QA user @smoke @functional @destructive', async ({ }, testInfo) => {
+    testInfo.annotations.push({
+      type: 'observed',
+      description: 'Observed on July 9, 2026: the live E2 route is DELETE /inbox/quick-reply/bulk-delete and it returns HTTP/envelope code 200 for successful bulk deletion.',
+    });
+
+    const session = await newQaSession();
+    let created: QuickReply | undefined;
+
+    try {
+      created = await createQuickReply(session, `${Date.now()}-bulk`);
+      await bulkDeleteQuickReplies(session, [created._id]);
+      await expect.poll(async () => findQuickReplyById(session, created!._id)).toBeUndefined();
+      created = undefined;
+    } finally {
+      await cleanupQuickReply(session, created).catch(() => undefined);
+      await session.ctx.dispose();
+    }
+  });
+
+  test('BP-TC-05544: DELETE /quick-reply/{id} removes a quick reply for the QA user @smoke @functional @destructive', async ({ }, testInfo) => {
+    testInfo.annotations.push({
+      type: 'observed',
+      description: 'Observed on July 9, 2026: the live E2 route is DELETE /inbox/quick-reply/{id} and it returns HTTP/envelope code 200 with a success envelope body.',
+    });
+
+    const session = await newQaSession();
+    let created: QuickReply | undefined;
+
+    try {
+      created = await createQuickReply(session, `${Date.now()}-delete`);
+      await deleteQuickReplyById(session, created._id);
+      await expect.poll(async () => findQuickReplyById(session, created!._id)).toBeUndefined();
+      created = undefined;
+    } finally {
+      await cleanupQuickReply(session, created).catch(() => undefined);
+      await session.ctx.dispose();
+    }
+  });
+
+  test('BP-TC-05577: GET /quick-reply returns quick replies for the QA user @smoke @functional', async ({ }) => {
+    const session = await newQaSession();
+
+    try {
+      const quickReplies = await listQuickReplies(session);
+
+      expect(quickReplies.length).toBeGreaterThan(0);
+      expect(quickReplies[0]).toMatchObject({
+        _id: expect.any(String),
+        title: expect.any(String),
+      });
+    } finally {
       await session.ctx.dispose();
     }
   });
