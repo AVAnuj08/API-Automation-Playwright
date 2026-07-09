@@ -10,6 +10,7 @@
     "generate:api-automation-test-doc": "node scripts/generate-api-automation-test-doc.js",
     "test": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test",
     "test:smoke": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --grep @smoke",
+    "test:smoke:service": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=smoke",
     "test:functional": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=functional",
     "test:e2e": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=e2e",
     "test:service-structure": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=service-structure"

@@ -49,6 +49,12 @@ export default defineConfig({
       use: {},
     },
     {
+      name: 'smoke',
+      testDir: 'tests',
+      testMatch: ['**/smoke/**/*.{spec.ts,js}'],
+      use: {},
+    },
+    {
       name: 'service-structure',
       testDir: 'tests',
       testMatch: ['**/user/**/*.js', '**/user/**/*.spec.ts', '**/inbox/**/*.js'],

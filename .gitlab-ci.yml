@@ -1,0 +1,58 @@
+stages:
+  - test
+
+smoke-tests:
+  stage: test
+  tags:
+    - bp-pw-qa
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "pipeline"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: manual
+    - when: never
+  variables:
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+  before_script:
+    - npm ci
+  script:
+    - |
+      if [ -z "$SERVICE_NAME" ]; then
+        echo "SERVICE_NAME is required. Example: SERVICE_NAME=user-service"
+        exit 1
+      fi
+
+      case "$SERVICE_NAME" in
+        user-service)
+          SERVICE_DIR="user"
+          ;;
+        inbox-service)
+          SERVICE_DIR="inbox"
+          ;;
+        *)
+          SERVICE_DIR="${SERVICE_NAME%-service}"
+          ;;
+      esac
+
+      SMOKE_TEST_PATH="tests/$SERVICE_DIR/smoke"
+
+      if [ ! -d "$SMOKE_TEST_PATH" ]; then
+        echo "Smoke test folder not found for SERVICE_NAME=$SERVICE_NAME"
+        echo "Expected path: $SMOKE_TEST_PATH"
+        exit 1
+      fi
+
+      echo "Running smoke tests for SERVICE_NAME=$SERVICE_NAME at $SMOKE_TEST_PATH"
+      node scripts/generate-api-automation-test-doc.js
+      npx playwright test --project=smoke "$SMOKE_TEST_PATH"
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - playwright-report/
+      - reports/playwright/junit.xml
+      - test-results/
+    reports:
+      junit: reports/playwright/junit.xml
