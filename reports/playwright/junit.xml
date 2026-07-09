@@ -1,6 +1,6 @@
-<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="0.9078809999999999">
-<testsuite name="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" timestamp="2026-07-09T08:19:13.404Z" hostname="smoke" tests="1" failures="0" skipped="0" time="0.591" errors="0">
-<testcase name="Inbox quick-reply smoke › BP-TC-05441: POST /quick-reply creates a new quick reply for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" time="0.591">
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="1.9784000000000002">
+<testsuite name="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" timestamp="2026-07-09T09:49:53.974Z" hostname="smoke" tests="4" failures="0" skipped="0" time="1.561" errors="0">
+<testcase name="Inbox quick-reply smoke › BP-TC-05441: POST /quick-reply creates a new quick reply for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" time="0.505">
 <properties>
 <property name="observed" value="Observed on July 9, 2026: the live E2 route is POST /inbox/quick-reply and it returns HTTP/envelope code 200, not the documented 201.">
 </property>
@@ -14,7 +14,7 @@
   "message": "",
   "data": {
     "_user": "69ea1b1a2e9543624c12acda",
-    "title": "Quick Reply 1783585153956",
+    "title": "Quick Reply 1783590594467",
     "description": "Create and manage all your quick replies for faster message responses",
     "status": "ACTIVE",
     "medias": [
@@ -26,9 +26,9 @@
       }
     ],
     "messageType": "IMAGE",
-    "_id": "6a4f5982ca796a4c9617d7ba",
-    "createdAt": "2026-07-09T08:19:14.046Z",
-    "updatedAt": "2026-07-09T08:19:14.046Z",
+    "_id": "6a4f6ec2ca796a4c9617d81e",
+    "createdAt": "2026-07-09T09:49:54.546Z",
+    "updatedAt": "2026-07-09T09:49:54.546Z",
     "__v": 0
   },
   "code": 200
@@ -59,9 +59,9 @@
       "__v": 0
     },
     {
-      "_id": "6a4f5982ca796a4c9617d7ba",
+      "_id": "6a4f6ec2ca796a4c9617d81e",
       "_user": "69ea1b1a2e9543624c12acda",
-      "title": "Quick Reply 1783585153956",
+      "title": "Quick Reply 1783590594467",
       "description": "Create and manage all your quick replies for faster message responses",
       "status": "ACTIVE",
       "medias": [
@@ -73,8 +73,8 @@
         }
       ],
       "messageType": "IMAGE",
-      "createdAt": "2026-07-09T08:19:14.046Z",
-      "updatedAt": "2026-07-09T08:19:14.046Z",
+      "createdAt": "2026-07-09T09:49:54.546Z",
+      "updatedAt": "2026-07-09T09:49:54.546Z",
       "__v": 0
     }
   ],
@@ -106,9 +106,9 @@
       "__v": 0
     },
     {
-      "_id": "6a4f5982ca796a4c9617d7ba",
+      "_id": "6a4f6ec2ca796a4c9617d81e",
       "_user": "69ea1b1a2e9543624c12acda",
-      "title": "Quick Reply 1783585153956",
+      "title": "Quick Reply 1783590594467",
       "description": "Create and manage all your quick replies for faster message responses",
       "status": "ACTIVE",
       "medias": [
@@ -120,18 +120,194 @@
         }
       ],
       "messageType": "IMAGE",
-      "createdAt": "2026-07-09T08:19:14.046Z",
-      "updatedAt": "2026-07-09T08:19:14.046Z",
+      "createdAt": "2026-07-09T09:49:54.546Z",
+      "updatedAt": "2026-07-09T09:49:54.546Z",
       "__v": 0
     }
   ],
   "code": 200
 }
-[API] DELETE /inbox/quick-reply/6a4f5982ca796a4c9617d7ba → 200
+[API] DELETE /inbox/quick-reply/6a4f6ec2ca796a4c9617d81e → 200
 [API DEBUG] DELETE /inbox/quick-reply/{id} response
 {
   "success": true,
   "message": "",
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox quick-reply smoke › BP-TC-05510: DELETE /quick-reply/bulk-delete removes a quick reply for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" time="0.343">
+<properties>
+<property name="observed" value="Observed on July 9, 2026: the live E2 route is DELETE /inbox/quick-reply/bulk-delete and it returns HTTP/envelope code 200 for successful bulk deletion.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/quick-reply → 200
+[API DEBUG] POST /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "title": "Quick Reply 1783590594878-bulk",
+    "description": "Create and manage all your quick replies for faster message responses",
+    "status": "ACTIVE",
+    "medias": [
+      {
+        "caption": "Create and manage all your quick replies for faster message responses",
+        "fileName": "manual-testing-sprint.png",
+        "fileType": "image",
+        "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+      }
+    ],
+    "messageType": "IMAGE",
+    "_id": "6a4f6ec2ca796a4c9617d824",
+    "createdAt": "2026-07-09T09:49:54.957Z",
+    "updatedAt": "2026-07-09T09:49:54.957Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] DELETE /inbox/quick-reply/bulk-delete → 200
+[API DEBUG] DELETE /inbox/quick-reply/bulk-delete response
+{
+  "success": true,
+  "message": "",
+  "code": 200
+}
+[API] GET /inbox/quick-reply → 200
+[API DEBUG] GET /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f5457ca796a4c9617d7aa",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "title": "Quick Reply",
+      "description": "Create and manage all your quick replies for faster message responses",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+        }
+      ],
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T07:57:11.785Z",
+      "updatedAt": "2026-07-09T07:57:11.785Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox quick-reply smoke › BP-TC-05544: DELETE /quick-reply/{id} removes a quick reply for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" time="0.431">
+<properties>
+<property name="observed" value="Observed on July 9, 2026: the live E2 route is DELETE /inbox/quick-reply/{id} and it returns HTTP/envelope code 200 with a success envelope body.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/quick-reply → 200
+[API DEBUG] POST /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "title": "Quick Reply 1783590595235-delete",
+    "description": "Create and manage all your quick replies for faster message responses",
+    "status": "ACTIVE",
+    "medias": [
+      {
+        "caption": "Create and manage all your quick replies for faster message responses",
+        "fileName": "manual-testing-sprint.png",
+        "fileType": "image",
+        "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+      }
+    ],
+    "messageType": "IMAGE",
+    "_id": "6a4f6ec3ca796a4c9617d829",
+    "createdAt": "2026-07-09T09:49:55.302Z",
+    "updatedAt": "2026-07-09T09:49:55.302Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] DELETE /inbox/quick-reply/6a4f6ec3ca796a4c9617d829 → 200
+[API DEBUG] DELETE /inbox/quick-reply/{id} response
+{
+  "success": true,
+  "message": "",
+  "code": 200
+}
+[API] GET /inbox/quick-reply → 200
+[API DEBUG] GET /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f5457ca796a4c9617d7aa",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "title": "Quick Reply",
+      "description": "Create and manage all your quick replies for faster message responses",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+        }
+      ],
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T07:57:11.785Z",
+      "updatedAt": "2026-07-09T07:57:11.785Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox quick-reply smoke › BP-TC-05577: GET /quick-reply returns quick replies for the QA user @smoke @functional" classname="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" time="0.282">
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] GET /inbox/quick-reply → 200
+[API DEBUG] GET /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f5457ca796a4c9617d7aa",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "title": "Quick Reply",
+      "description": "Create and manage all your quick replies for faster message responses",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+        }
+      ],
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T07:57:11.785Z",
+      "updatedAt": "2026-07-09T07:57:11.785Z",
+      "__v": 0
+    }
+  ],
   "code": 200
 }
 ]]>
