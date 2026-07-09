@@ -173,7 +173,7 @@ async function cleanupAttribute(
 }
 
 test.describe('Inbox attributes smoke', () => {
-  test('BP-TC-05166: POST /attributes creates a new inbox attribute for the QA user @smoke @functional @destructive', async ({}, testInfo) => {
+  test('BP-TC-05166: POST /attributes creates a new inbox attribute for the QA user @smoke @functional @destructive', async ({ }, testInfo) => {
     testInfo.annotations.push({
       type: 'observed',
       description: 'Observed on July 9, 2026: the live E2 route is POST /inbox/attributes and it returns HTTP/envelope code 200, not the documented 201.',
@@ -195,7 +195,7 @@ test.describe('Inbox attributes smoke', () => {
     }
   });
 
-  test('BP-TC-05133: DELETE /attributes bulk-removes inbox attributes for the QA user @smoke @functional @destructive', async ({}) => {
+  test('BP-TC-05133: DELETE /attributes bulk-removes inbox attributes for the QA user @smoke @functional @destructive', async ({ }) => {
     const session = await newQaSession();
     let created: InboxAttribute | undefined;
 
@@ -214,7 +214,7 @@ test.describe('Inbox attributes smoke', () => {
     }
   });
 
-  test('BP-TC-05235: DELETE /attributes/{id} removes an inbox attribute for the QA user @smoke @functional @destructive', async ({}, testInfo) => {
+  test('BP-TC-05235: DELETE /attributes/{id} removes an inbox attribute for the QA user @smoke @functional @destructive', async ({ }, testInfo) => {
     testInfo.annotations.push({
       type: 'spec-drift',
       description: 'Observed on July 9, 2026: the live route is DELETE /inbox/attributes/{id}; deletion can be verified by status=DELETED in the response and absence from GET /inbox/attributes because there is no documented GET by id route for attributes.',
@@ -236,7 +236,7 @@ test.describe('Inbox attributes smoke', () => {
     }
   });
 
-  test('BP-TC-05302: GET /attributes returns inbox attributes for the QA user @smoke @functional @destructive', async ({}, testInfo) => {
+  test('BP-TC-05302: GET /attributes returns inbox attributes for the QA user @smoke @functional @destructive', async ({ }, testInfo) => {
     testInfo.annotations.push({
       type: 'spec-drift',
       description: 'Observed on July 9, 2026: the live E2 route is GET /inbox/attributes instead of the unprefixed route in the manual table.',
@@ -260,7 +260,7 @@ test.describe('Inbox attributes smoke', () => {
     }
   });
 
-  test('BP-TC-05337: GET /attributes/default-attributes returns default inbox attributes for the QA user @smoke @functional', async ({}, testInfo) => {
+  test('BP-TC-05337: GET /attributes/default-attributes returns default inbox attributes for the QA user @smoke @functional', async ({ }, testInfo) => {
     testInfo.annotations.push({
       type: 'spec-drift',
       description: 'Observed on July 9, 2026: the live E2 route is GET /inbox/attributes/default-attributes instead of the unprefixed route in the manual table.',
