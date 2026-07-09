@@ -1,5 +1,791 @@
-<testsuites id="" name="" tests="3" failures="0" skipped="2" errors="0" time="1.5757619999999999">
-<testsuite name="tests/inbox/smoke/import/import.spec.ts" timestamp="2026-07-09T12:35:18.274Z" hostname="smoke" tests="3" failures="0" skipped="2" time="1.222" errors="0">
+<testsuites id="" name="" tests="29" failures="1" skipped="5" errors="0" time="4.975103">
+<testsuite name="tests/inbox/smoke/attributes/attributes.spec.ts" timestamp="2026-07-09T12:52:06.616Z" hostname="smoke" tests="5" failures="0" skipped="0" time="3.548" errors="0">
+<testcase name="Inbox attributes smoke › BP-TC-05166: POST /attributes creates a new inbox attribute for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/attributes/attributes.spec.ts" time="1.2">
+<properties>
+<property name="observed" value="Observed on July 9, 2026: the live E2 route is POST /inbox/attributes and it returns HTTP/envelope code 200, not the documented 201.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/attributes → 200
+[API DEBUG] POST /inbox/attributes response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "key": "qa_auto_attr_1783601527452-create",
+    "displayName": "QA Auto Attr 1783601527452-create",
+    "status": "ACTIVE",
+    "questionMapping": [],
+    "hide": false,
+    "isOrder": false,
+    "attributeType": "CUSTOMER",
+    "dataType": "STRING",
+    "agentAttributeMapping": {
+      "options": [],
+      "description": "Automation attribute",
+      "inputType": "SINGLE_LINE_TEXT"
+    },
+    "_id": "6a4f9977ca796a4c9617db24",
+    "createdAt": "2026-07-09T12:52:07.690Z",
+    "updatedAt": "2026-07-09T12:52:07.690Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] GET /inbox/attributes → 200
+[API DEBUG] GET /inbox/attributes response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f9977ca796a4c9617db24",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "qa_auto_attr_1783601527452-create",
+      "displayName": "QA Auto Attr 1783601527452-create",
+      "status": "ACTIVE",
+      "questionMapping": [],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Automation attribute",
+        "inputType": "SINGLE_LINE_TEXT"
+      },
+      "createdAt": "2026-07-09T12:52:07.690Z",
+      "updatedAt": "2026-07-09T12:52:07.690Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f4e31ca796a4c9617d71d",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "test",
+      "displayName": "sample",
+      "status": "ACTIVE",
+      "questionMapping": [
+        {
+          "_bot": "6a4f4de8ff10fc78bcfea61a",
+          "_flow": "6a4f4debff10fc850bfea626",
+          "questionId": "721887ba-8794-4fc4-878d-4fcc384697f8",
+          "botType": "WEBSITE"
+        }
+      ],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "createdAt": "2026-07-09T07:30:57.387Z",
+      "updatedAt": "2026-07-09T07:30:57.387Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f4cf8ca796a4c9617d712",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "key",
+      "displayName": "value",
+      "status": "ACTIVE",
+      "questionMapping": [],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "createdAt": "2026-07-09T07:25:44.262Z",
+      "updatedAt": "2026-07-09T07:25:44.262Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+[API] DELETE /inbox/attributes/6a4f9977ca796a4c9617db24 → 200
+[API DEBUG] DELETE /inbox/attributes/{id} response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4f9977ca796a4c9617db24",
+    "_user": "69ea1b1a2e9543624c12acda",
+    "key": "qa_auto_attr_1783601527452-create",
+    "displayName": "QA Auto Attr 1783601527452-create",
+    "status": "DELETED",
+    "questionMapping": [],
+    "hide": false,
+    "isOrder": false,
+    "attributeType": "CUSTOMER",
+    "dataType": "STRING",
+    "agentAttributeMapping": {
+      "options": [],
+      "description": "Automation attribute",
+      "inputType": "SINGLE_LINE_TEXT"
+    },
+    "createdAt": "2026-07-09T12:52:07.690Z",
+    "updatedAt": "2026-07-09T12:52:08.096Z",
+    "__v": 0
+  },
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox attributes smoke › BP-TC-05133: DELETE /attributes bulk-removes inbox attributes for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/attributes/attributes.spec.ts" time="0.859">
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/attributes → 200
+[API DEBUG] POST /inbox/attributes response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "key": "qa_auto_attr_1783601528494-bulk",
+    "displayName": "QA Auto Attr 1783601528494-bulk",
+    "status": "ACTIVE",
+    "questionMapping": [],
+    "hide": false,
+    "isOrder": false,
+    "attributeType": "CUSTOMER",
+    "dataType": "STRING",
+    "agentAttributeMapping": {
+      "options": [],
+      "description": "Automation attribute",
+      "inputType": "SINGLE_LINE_TEXT"
+    },
+    "_id": "6a4f9978ca796a4c9617db32",
+    "createdAt": "2026-07-09T12:52:08.614Z",
+    "updatedAt": "2026-07-09T12:52:08.614Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] DELETE /inbox/attributes → 200
+[API DEBUG] DELETE /inbox/attributes response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "acknowledged": true,
+    "modifiedCount": 1,
+    "upsertedId": null,
+    "upsertedCount": 0,
+    "matchedCount": 1
+  },
+  "code": 200
+}
+[API] GET /inbox/attributes → 200
+[API DEBUG] GET /inbox/attributes response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f4e31ca796a4c9617d71d",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "test",
+      "displayName": "sample",
+      "status": "ACTIVE",
+      "questionMapping": [
+        {
+          "_bot": "6a4f4de8ff10fc78bcfea61a",
+          "_flow": "6a4f4debff10fc850bfea626",
+          "questionId": "721887ba-8794-4fc4-878d-4fcc384697f8",
+          "botType": "WEBSITE"
+        }
+      ],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "createdAt": "2026-07-09T07:30:57.387Z",
+      "updatedAt": "2026-07-09T07:30:57.387Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f4cf8ca796a4c9617d712",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "key",
+      "displayName": "value",
+      "status": "ACTIVE",
+      "questionMapping": [],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "createdAt": "2026-07-09T07:25:44.262Z",
+      "updatedAt": "2026-07-09T07:25:44.262Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox attributes smoke › BP-TC-05235: DELETE /attributes/{id} removes an inbox attribute for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/attributes/attributes.spec.ts" time="0.688">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live route is DELETE /inbox/attributes/{id}; deletion can be verified by status=DELETED in the response and absence from GET /inbox/attributes because there is no documented GET by id route for attributes.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/attributes → 200
+[API DEBUG] POST /inbox/attributes response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "key": "qa_auto_attr_1783601529199-delete",
+    "displayName": "QA Auto Attr 1783601529199-delete",
+    "status": "ACTIVE",
+    "questionMapping": [],
+    "hide": false,
+    "isOrder": false,
+    "attributeType": "CUSTOMER",
+    "dataType": "STRING",
+    "agentAttributeMapping": {
+      "options": [],
+      "description": "Automation attribute",
+      "inputType": "SINGLE_LINE_TEXT"
+    },
+    "_id": "6a4f9979ca796a4c9617db3d",
+    "createdAt": "2026-07-09T12:52:09.294Z",
+    "updatedAt": "2026-07-09T12:52:09.294Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] DELETE /inbox/attributes/6a4f9979ca796a4c9617db3d → 200
+[API DEBUG] DELETE /inbox/attributes/{id} response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4f9979ca796a4c9617db3d",
+    "_user": "69ea1b1a2e9543624c12acda",
+    "key": "qa_auto_attr_1783601529199-delete",
+    "displayName": "QA Auto Attr 1783601529199-delete",
+    "status": "DELETED",
+    "questionMapping": [],
+    "hide": false,
+    "isOrder": false,
+    "attributeType": "CUSTOMER",
+    "dataType": "STRING",
+    "agentAttributeMapping": {
+      "options": [],
+      "description": "Automation attribute",
+      "inputType": "SINGLE_LINE_TEXT"
+    },
+    "createdAt": "2026-07-09T12:52:09.294Z",
+    "updatedAt": "2026-07-09T12:52:09.501Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] GET /inbox/attributes → 200
+[API DEBUG] GET /inbox/attributes response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f4e31ca796a4c9617d71d",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "test",
+      "displayName": "sample",
+      "status": "ACTIVE",
+      "questionMapping": [
+        {
+          "_bot": "6a4f4de8ff10fc78bcfea61a",
+          "_flow": "6a4f4debff10fc850bfea626",
+          "questionId": "721887ba-8794-4fc4-878d-4fcc384697f8",
+          "botType": "WEBSITE"
+        }
+      ],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "createdAt": "2026-07-09T07:30:57.387Z",
+      "updatedAt": "2026-07-09T07:30:57.387Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f4cf8ca796a4c9617d712",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "key",
+      "displayName": "value",
+      "status": "ACTIVE",
+      "questionMapping": [],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "createdAt": "2026-07-09T07:25:44.262Z",
+      "updatedAt": "2026-07-09T07:25:44.262Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox attributes smoke › BP-TC-05302: GET /attributes returns inbox attributes for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/attributes/attributes.spec.ts" time="0.582">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is GET /inbox/attributes instead of the unprefixed route in the manual table.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/attributes → 200
+[API DEBUG] POST /inbox/attributes response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "key": "qa_auto_attr_1783601529927-list",
+    "displayName": "QA Auto Attr 1783601529927-list",
+    "status": "ACTIVE",
+    "questionMapping": [],
+    "hide": false,
+    "isOrder": false,
+    "attributeType": "CUSTOMER",
+    "dataType": "STRING",
+    "agentAttributeMapping": {
+      "options": [],
+      "description": "Automation attribute",
+      "inputType": "SINGLE_LINE_TEXT"
+    },
+    "_id": "6a4f997aca796a4c9617db68",
+    "createdAt": "2026-07-09T12:52:10.052Z",
+    "updatedAt": "2026-07-09T12:52:10.052Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] GET /inbox/attributes → 200
+[API DEBUG] GET /inbox/attributes response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f997aca796a4c9617db68",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "qa_auto_attr_1783601529927-list",
+      "displayName": "QA Auto Attr 1783601529927-list",
+      "status": "ACTIVE",
+      "questionMapping": [],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Automation attribute",
+        "inputType": "SINGLE_LINE_TEXT"
+      },
+      "createdAt": "2026-07-09T12:52:10.052Z",
+      "updatedAt": "2026-07-09T12:52:10.052Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f4e31ca796a4c9617d71d",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "test",
+      "displayName": "sample",
+      "status": "ACTIVE",
+      "questionMapping": [
+        {
+          "_bot": "6a4f4de8ff10fc78bcfea61a",
+          "_flow": "6a4f4debff10fc850bfea626",
+          "questionId": "721887ba-8794-4fc4-878d-4fcc384697f8",
+          "botType": "WEBSITE"
+        }
+      ],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "createdAt": "2026-07-09T07:30:57.387Z",
+      "updatedAt": "2026-07-09T07:30:57.387Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f4cf8ca796a4c9617d712",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "key",
+      "displayName": "value",
+      "status": "ACTIVE",
+      "questionMapping": [],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "createdAt": "2026-07-09T07:25:44.262Z",
+      "updatedAt": "2026-07-09T07:25:44.262Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+[API] GET /inbox/attributes → 200
+[API DEBUG] GET /inbox/attributes response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f997aca796a4c9617db68",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "qa_auto_attr_1783601529927-list",
+      "displayName": "QA Auto Attr 1783601529927-list",
+      "status": "ACTIVE",
+      "questionMapping": [],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Automation attribute",
+        "inputType": "SINGLE_LINE_TEXT"
+      },
+      "createdAt": "2026-07-09T12:52:10.052Z",
+      "updatedAt": "2026-07-09T12:52:10.052Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f4e31ca796a4c9617d71d",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "test",
+      "displayName": "sample",
+      "status": "ACTIVE",
+      "questionMapping": [
+        {
+          "_bot": "6a4f4de8ff10fc78bcfea61a",
+          "_flow": "6a4f4debff10fc850bfea626",
+          "questionId": "721887ba-8794-4fc4-878d-4fcc384697f8",
+          "botType": "WEBSITE"
+        }
+      ],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "createdAt": "2026-07-09T07:30:57.387Z",
+      "updatedAt": "2026-07-09T07:30:57.387Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f4cf8ca796a4c9617d712",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "key": "key",
+      "displayName": "value",
+      "status": "ACTIVE",
+      "questionMapping": [],
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "CUSTOMER",
+      "dataType": "STRING",
+      "createdAt": "2026-07-09T07:25:44.262Z",
+      "updatedAt": "2026-07-09T07:25:44.262Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+[API] DELETE /inbox/attributes/6a4f997aca796a4c9617db68 → 200
+[API DEBUG] DELETE /inbox/attributes/{id} response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4f997aca796a4c9617db68",
+    "_user": "69ea1b1a2e9543624c12acda",
+    "key": "qa_auto_attr_1783601529927-list",
+    "displayName": "QA Auto Attr 1783601529927-list",
+    "status": "DELETED",
+    "questionMapping": [],
+    "hide": false,
+    "isOrder": false,
+    "attributeType": "CUSTOMER",
+    "dataType": "STRING",
+    "agentAttributeMapping": {
+      "options": [],
+      "description": "Automation attribute",
+      "inputType": "SINGLE_LINE_TEXT"
+    },
+    "createdAt": "2026-07-09T12:52:10.052Z",
+    "updatedAt": "2026-07-09T12:52:10.331Z",
+    "__v": 0
+  },
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox attributes smoke › BP-TC-05337: GET /attributes/default-attributes returns default inbox attributes for the QA user @smoke @functional" classname="tests/inbox/smoke/attributes/attributes.spec.ts" time="0.219">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is GET /inbox/attributes/default-attributes instead of the unprefixed route in the manual table.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] GET /inbox/attributes/default-attributes → 200
+[API DEBUG] GET /inbox/attributes/default-attributes response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "68964d870ace6ad9ea82818a",
+      "key": "urlsvisited",
+      "displayName": "URLs Visited",
+      "status": "ACTIVE",
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "SYSTEM",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "",
+        "inputType": "TEXT"
+      },
+      "questionMapping": [],
+      "createdAt": "2025-08-08T19:18:31.393Z",
+      "updatedAt": "2025-08-08T19:18:31.393Z",
+      "__v": 0
+    },
+    {
+      "_id": "68964d870ace6ad9ea828187",
+      "key": "instagramusername",
+      "displayName": "Instagram User name",
+      "status": "ACTIVE",
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "SYSTEM",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Instagram User name of the user",
+        "inputType": "TEXT"
+      },
+      "questionMapping": [],
+      "createdAt": "2025-08-08T19:18:31.388Z",
+      "updatedAt": "2025-08-08T19:18:31.388Z",
+      "__v": 0
+    },
+    {
+      "_id": "68964d870ace6ad9ea828184",
+      "key": "instagramname",
+      "displayName": "Instagram Name",
+      "status": "ACTIVE",
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "SYSTEM",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Instagram Name of the user",
+        "inputType": "TEXT"
+      },
+      "questionMapping": [],
+      "createdAt": "2025-08-08T19:18:31.379Z",
+      "updatedAt": "2025-08-08T19:18:31.379Z",
+      "__v": 0
+    },
+    {
+      "_id": "68964d870ace6ad9ea828181",
+      "key": "msteamsemail",
+      "displayName": "Ms Teams Email",
+      "status": "ACTIVE",
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "SYSTEM",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Ms Teams Email of the user",
+        "inputType": "TEXT"
+      },
+      "questionMapping": [],
+      "createdAt": "2025-08-08T19:18:31.373Z",
+      "updatedAt": "2025-08-08T19:18:31.373Z",
+      "__v": 0
+    },
+    {
+      "_id": "68964d870ace6ad9ea82817e",
+      "key": "msteamsname",
+      "displayName": "Ms Teams Name",
+      "status": "ACTIVE",
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "SYSTEM",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Ms Teams Name of the user",
+        "inputType": "TEXT"
+      },
+      "questionMapping": [],
+      "createdAt": "2025-08-08T19:18:31.365Z",
+      "updatedAt": "2025-08-08T19:18:31.365Z",
+      "__v": 0
+    },
+    {
+      "_id": "68964d870ace6ad9ea82817b",
+      "key": "whatsappnumber",
+      "displayName": "Whatsapp Number",
+      "status": "ACTIVE",
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "SYSTEM",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Whatsapp Number of the user",
+        "inputType": "TEXT"
+      },
+      "questionMapping": [],
+      "createdAt": "2025-08-08T19:18:31.360Z",
+      "updatedAt": "2025-08-08T19:18:31.360Z",
+      "__v": 0
+    },
+    {
+      "_id": "68964d870ace6ad9ea828178",
+      "key": "whatsappname",
+      "displayName": "Whatsapp Name",
+      "status": "ACTIVE",
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "SYSTEM",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Whatsapp Name of the user",
+        "inputType": "TEXT"
+      },
+      "questionMapping": [],
+      "createdAt": "2025-08-08T19:18:31.354Z",
+      "updatedAt": "2025-08-08T19:18:31.354Z",
+      "__v": 0
+    },
+    {
+      "_id": "68964d870ace6ad9ea828175",
+      "key": "phone",
+      "displayName": "phone",
+      "status": "ACTIVE",
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "SYSTEM",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Phone number of the user",
+        "inputType": "TEXT"
+      },
+      "questionMapping": [],
+      "createdAt": "2025-08-08T19:18:31.349Z",
+      "updatedAt": "2025-08-08T19:18:31.349Z",
+      "__v": 0
+    },
+    {
+      "_id": "68964d870ace6ad9ea828170",
+      "key": "email",
+      "displayName": "email",
+      "status": "ACTIVE",
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "SYSTEM",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Email of the user",
+        "inputType": "TEXT"
+      },
+      "questionMapping": [],
+      "createdAt": "2025-08-08T19:18:31.336Z",
+      "updatedAt": "2025-08-08T19:18:31.336Z",
+      "__v": 0
+    },
+    {
+      "_id": "68964d870ace6ad9ea82816a",
+      "key": "name",
+      "displayName": "name",
+      "status": "ACTIVE",
+      "hide": false,
+      "isOrder": false,
+      "attributeType": "SYSTEM",
+      "agentAttributeMapping": {
+        "options": [],
+        "description": "Name of the user",
+        "inputType": "TEXT"
+      },
+      "questionMapping": [],
+      "createdAt": "2025-08-08T19:18:31.285Z",
+      "updatedAt": "2025-08-08T19:18:31.285Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/inbox/smoke/export/export.spec.ts" timestamp="2026-07-09T12:52:06.616Z" hostname="smoke" tests="3" failures="0" skipped="1" time="1.703" errors="0">
+<testcase name="Inbox export smoke › BP-TC-05954: GET /users/export returns export records for the QA user @smoke @functional" classname="tests/inbox/smoke/export/export.spec.ts" time="0.847">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is GET /inbox/users/export instead of the unprefixed route in the manual table.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] GET /inbox/users/export → 200
+[API DEBUG] GET /inbox/users/export response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4f7d98ca796a4c9617d95e",
+    "_user": "69ea1b1a2e9543624c12acda",
+    "_agency": "614c81464774d71b1fad621f",
+    "status": "AVAILABLE",
+    "createdAt": "2026-07-09T10:53:12.270Z",
+    "updatedAt": "2026-07-09T10:53:20.346Z",
+    "__v": 0,
+    "exportSource": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783594392309_export-0.12601135033505706-1783594392268.csv"
+  },
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox export smoke › BP-TC-05989: POST /users/export creates an export job for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/export/export.spec.ts" time="0.354">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is POST /inbox/users/export, it accepts a payload derived from the inbox users-list filters contract, and successful submission returns code 202 because the export job is queued asynchronously.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/users/export → 202
+[API DEBUG] POST /inbox/users/export response
+{
+  "success": true,
+  "message": "ok",
+  "code": 202
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox export smoke › BP-TC-06057: POST /users/export/transcript requests an export transcript for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/export/export.spec.ts">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is POST /inbox/users/export/transcript, and the required uuid must be sourced from a real inbox user/session rather than from the asynchronous export-job record.">
+</property>
+<property name="skip" value="E2 currently returns no inbox users for the QA tenant, so no valid transcript uuid is available.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="tests/inbox/smoke/import/import.spec.ts" timestamp="2026-07-09T12:52:06.616Z" hostname="smoke" tests="3" failures="0" skipped="2" time="2.375" errors="0">
 <testcase name="Inbox import smoke › BP-TC-06091: POST /users/import imports contacts for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/import/import.spec.ts">
 <properties>
 <property name="observed" value="Observed on July 9, 2026: the live E2 route is POST /inbox/users/import; the exact success envelope shape is validated from the live response rather than assumed from the manual 201 template.">
@@ -20,7 +806,7 @@
 <skipped>
 </skipped>
 </testcase>
-<testcase name="Inbox import smoke › BP-TC-06159: POST /users/import/zoho-contact imports Zoho contacts for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/import/import.spec.ts" time="0.179">
+<testcase name="Inbox import smoke › BP-TC-06159: POST /users/import/zoho-contact imports Zoho contacts for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/import/import.spec.ts" time="0.343">
 <properties>
 <property name="observed" value="Observed on July 9, 2026: the live E2 route is POST /inbox/users/import/zoho-contact; the exact payload and success envelope are confirmed against the live response.">
 </property>
@@ -59,7 +845,7 @@
     "isUserBlocked": false,
     "lastMessage": {
       "by": "user",
-      "at": "2026-07-09T12:35:19.817Z"
+      "at": "2026-07-09T12:52:09.299Z"
     },
     "isContact": true,
     "isImported": false,
@@ -86,13 +872,3800 @@
       },
       "summary": ""
     },
-    "_id": "6a4f9587ca796a4c9617da21",
-    "lastSeenAt": "2026-07-09T12:35:19.817Z",
+    "_id": "6a4f9979ca796a4c9617db3f",
+    "lastSeenAt": "2026-07-09T12:52:09.299Z",
     "unreadMessage": [],
-    "createdAt": "2026-07-09T12:35:19.819Z",
-    "updatedAt": "2026-07-09T12:35:19.819Z",
+    "createdAt": "2026-07-09T12:52:09.301Z",
+    "updatedAt": "2026-07-09T12:52:09.301Z",
     "__v": 0
   },
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/inbox/smoke/inbox-user/inbox-user.spec.ts" timestamp="2026-07-09T12:52:06.616Z" hostname="smoke" tests="7" failures="0" skipped="2" time="3.088" errors="0">
+<testcase name="Inbox user smoke › BP-TC-06193: POST /users returns inbox users for the QA user @smoke @functional" classname="tests/inbox/smoke/inbox-user/inbox-user.spec.ts" time="0.663">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is POST /inbox/users and it behaves like a filtered list/search operation using the inbox users-list body rather than a documented 201-style create endpoint.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/users → 200
+[API DEBUG] POST /inbox/users response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f996aca796a4c9617db1c",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:51:54.740Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:51:54.740Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:51:54.741Z",
+      "updatedAt": "2026-07-09T12:51:54.741Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9967ca796a4c9617da8e",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:51:51.475Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:51:51.475Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:51:51.476Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9890ca796a4c9617da5f",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:48:16.534Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:48:16.534Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:48:16.536Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9870ca796a4c9617da57",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:47:44.424Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:47:44.424Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:47:44.427Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f97e2ca796a4c9617da4b",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:45:22.437Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:45:22.437Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:45:22.440Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f97a9ca796a4c9617da43",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:44:25.353Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:44:25.353Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:44:25.355Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f973aca796a4c9617da37",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:42:34.527Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:42:34.527Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:42:34.531Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9724ca796a4c9617da32",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:42:12.112Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:42:12.112Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:42:12.114Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f96f4ca796a4c9617da28",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:41:24.849Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:41:24.849Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:41:24.851Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9587ca796a4c9617da21",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:35:19.817Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:35:19.817Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:35:19.819Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9523ca796a4c9617da16",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:33:39.097Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:33:39.097Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:33:39.099Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9505ca796a4c9617da13",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:33:09.092Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:33:09.092Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:33:09.094Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f94beca796a4c9617da10",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:31:58.243Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:31:58.243Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:31:58.245Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9492ca796a4c9617da0d",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:31:14.281Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:31:14.281Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:31:14.284Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox user smoke › BP-TC-06329: POST /users/atlas-search returns atlas-search results for the QA user @smoke @functional" classname="tests/inbox/smoke/inbox-user/inbox-user.spec.ts" time="0.528">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is POST /inbox/users/atlas-search and it reuses the inbox users-list filter shape without a separate query field.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/users/atlas-search → 200
+[API DEBUG] POST /inbox/users/atlas-search response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f996aca796a4c9617db1c",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:51:54.740Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:51:54.740Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:51:54.741Z",
+      "updatedAt": "2026-07-09T12:51:54.741Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9967ca796a4c9617da8e",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:51:51.475Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:51:51.475Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:51:51.476Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9890ca796a4c9617da5f",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:48:16.534Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:48:16.534Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:48:16.536Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9870ca796a4c9617da57",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:47:44.424Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:47:44.424Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:47:44.427Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f97e2ca796a4c9617da4b",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:45:22.437Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:45:22.437Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:45:22.440Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f97a9ca796a4c9617da43",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:44:25.353Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:44:25.353Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:44:25.355Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f973aca796a4c9617da37",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:42:34.527Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:42:34.527Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:42:34.531Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9724ca796a4c9617da32",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:42:12.112Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:42:12.112Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:42:12.114Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f96f4ca796a4c9617da28",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:41:24.849Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:41:24.849Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:41:24.851Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9587ca796a4c9617da21",
+      "_agency": "614c81464774d71b1fad621f",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "platform": [
+        "WEBSITE"
+      ],
+      "secondaryPlatform": [
+        "website"
+      ],
+      "isSubscriber": true,
+      "websiteVisits": 0,
+      "isOnline": true,
+      "userInteracted": false,
+      "profile": {
+        "userDetails": {
+          "tags": [],
+          "attributes": []
+        },
+        "marketing": {
+          "urlsVisited": []
+        },
+        "notes": []
+      },
+      "status": "OPEN",
+      "isUserBlocked": false,
+      "lastMessage": {
+        "by": "user",
+        "at": "2026-07-09T12:35:19.817Z"
+      },
+      "isContact": true,
+      "isImported": false,
+      "isMigrated": false,
+      "segments": [
+        "6a4f9967ca796a4c9617da9b",
+        "6a4f9968ca796a4c9617dad5",
+        "6a4f996aca796a4c9617dafb"
+      ],
+      "isLiveChatActive": false,
+      "isPaid": true,
+      "hasOrdered": {
+        "status": false
+      },
+      "unreadMessages": 0,
+      "integrations": {
+        "zoho": {
+          "isTemplateSent": false
+        }
+      },
+      "chatBotType": "FLOW_BASED",
+      "conversationSummary": {
+        "errorStatus": {
+          "isError": false,
+          "code": 200,
+          "messageKey": "",
+          "fallbackMessage": ""
+        },
+        "summary": ""
+      },
+      "lastSeenAt": "2026-07-09T12:35:19.817Z",
+      "unreadMessage": [],
+      "createdAt": "2026-07-09T12:35:19.819Z",
+      "updatedAt": "2026-07-09T12:51:54.209Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox user smoke › BP-TC-06397: GET /users/bitrix-user returns a valid response for the QA user @smoke @functional" classname="tests/inbox/smoke/inbox-user/inbox-user.spec.ts" time="0.502">
+<properties>
+<property name="observed" value="Observed on July 9, 2026: the live GET /inbox/users/bitrix-user contract depends on seeded Bitrix-linked data in E2; this smoke test only asserts the happy path when such data is available.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] GET /inbox/users/bitrix-user → 200
+[API DEBUG] GET /inbox/users/bitrix-user response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4f9492ca796a4c9617da0d",
+    "_agency": "614c81464774d71b1fad621f",
+    "_customer": "69ea1b1a2e9543624c12acda",
+    "platform": [
+      "WEBSITE"
+    ],
+    "secondaryPlatform": [
+      "website"
+    ],
+    "isSubscriber": true,
+    "websiteVisits": 0,
+    "isOnline": true,
+    "userInteracted": false,
+    "profile": {
+      "userDetails": {
+        "tags": [],
+        "attributes": []
+      },
+      "marketing": {
+        "urlsVisited": []
+      },
+      "notes": []
+    },
+    "status": "OPEN",
+    "isUserBlocked": false,
+    "lastMessage": {
+      "by": "user",
+      "at": "2026-07-09T12:31:14.281Z"
+    },
+    "isContact": true,
+    "isImported": false,
+    "isMigrated": false,
+    "segments": [
+      "6a4f9967ca796a4c9617da9b",
+      "6a4f9968ca796a4c9617dad5",
+      "6a4f996aca796a4c9617dafb"
+    ],
+    "isLiveChatActive": false,
+    "isPaid": true,
+    "hasOrdered": {
+      "status": false
+    },
+    "unreadMessages": 0,
+    "integrations": {
+      "zoho": {
+        "isTemplateSent": false
+      }
+    },
+    "chatBotType": "FLOW_BASED",
+    "conversationSummary": {
+      "errorStatus": {
+        "isError": false,
+        "code": 200,
+        "messageKey": "",
+        "fallbackMessage": ""
+      },
+      "summary": ""
+    },
+    "lastSeenAt": "2026-07-09T12:31:14.281Z",
+    "unreadMessage": [],
+    "createdAt": "2026-07-09T12:31:14.284Z",
+    "updatedAt": "2026-07-09T12:51:54.209Z",
+    "__v": 0
+  },
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox user smoke › BP-TC-06500: GET /users/retention-status returns a valid response for the QA user @smoke @functional" classname="tests/inbox/smoke/inbox-user/inbox-user.spec.ts" time="0.344">
+<properties>
+<property name="observed" value="Observed on July 9, 2026: the live E2 route is GET /inbox/users/retention-status; response shape is taken from the live service rather than the generic paginated manual template.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] GET /inbox/users/retention-status → 200
+[API DEBUG] GET /inbox/users/retention-status response
+{
+  "success": true,
+  "message": "",
+  "data": false,
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox user smoke › BP-TC-06637: POST /users/v2 creates or upserts an inbox user for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/inbox-user/inbox-user.spec.ts">
+<properties>
+<property name="observed" value="Observed on July 9, 2026: the live POST /inbox/users/v2 contract is validated from E2 rather than assumed from the generic manual payload template.">
+</property>
+<property name="skip" value="E2 rejected the /users/v2 payload for the QA tenant: &quot;applicableFilters&quot; is required">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Inbox user smoke › BP-TC-06705: GET /users/whatsapp-user returns a valid response for the QA user @smoke @functional" classname="tests/inbox/smoke/inbox-user/inbox-user.spec.ts" time="0.337">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live GET /inbox/users/whatsapp-user happy path on E2 returns 200 for the QA tenant without requiring the documented _aiAgent/_bot/whatsAppNumber query tuple.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] GET /inbox/users/whatsapp-user → 200
+[API DEBUG] GET /inbox/users/whatsapp-user response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4f9492ca796a4c9617da0d",
+    "_agency": "614c81464774d71b1fad621f",
+    "_customer": "69ea1b1a2e9543624c12acda",
+    "platform": [
+      "WEBSITE"
+    ],
+    "secondaryPlatform": [
+      "website"
+    ],
+    "isSubscriber": true,
+    "websiteVisits": 0,
+    "isOnline": true,
+    "userInteracted": false,
+    "profile": {
+      "userDetails": {
+        "tags": [],
+        "attributes": []
+      },
+      "marketing": {
+        "urlsVisited": []
+      },
+      "notes": []
+    },
+    "status": "OPEN",
+    "isUserBlocked": false,
+    "lastMessage": {
+      "by": "user",
+      "at": "2026-07-09T12:31:14.281Z"
+    },
+    "isContact": true,
+    "isImported": false,
+    "isMigrated": false,
+    "segments": [
+      "6a4f9967ca796a4c9617da9b",
+      "6a4f9968ca796a4c9617dad5",
+      "6a4f996aca796a4c9617dafb"
+    ],
+    "isLiveChatActive": false,
+    "isPaid": true,
+    "hasOrdered": {
+      "status": false
+    },
+    "unreadMessages": 0,
+    "integrations": {
+      "zoho": {
+        "isTemplateSent": false
+      }
+    },
+    "chatBotType": "FLOW_BASED",
+    "conversationSummary": {
+      "errorStatus": {
+        "isError": false,
+        "code": 200,
+        "messageKey": "",
+        "fallbackMessage": ""
+      },
+      "summary": ""
+    },
+    "lastSeenAt": "2026-07-09T12:31:14.281Z",
+    "unreadMessage": [],
+    "createdAt": "2026-07-09T12:31:14.284Z",
+    "updatedAt": "2026-07-09T12:51:54.209Z",
+    "__v": 0
+  },
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox user smoke › BP-TC-06774: GET /users/{uuid} returns an inbox user by uuid for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/inbox-user/inbox-user.spec.ts">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live GET /inbox/users/{uuid} happy path needs a real inbox user uuid, which this test resolves from a live Zoho-imported inbox user created during setup.">
+</property>
+<property name="skip" value="E2 created an inbox user record but did not expose a retrievable uuid through POST /inbox/users for the QA tenant.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" timestamp="2026-07-09T12:52:06.616Z" hostname="smoke" tests="4" failures="0" skipped="0" time="2.009" errors="0">
+<testcase name="Inbox quick-reply smoke › BP-TC-05441: POST /quick-reply creates a new quick reply for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" time="0.884">
+<properties>
+<property name="observed" value="Observed on July 9, 2026: the live E2 route is POST /inbox/quick-reply and it returns HTTP/envelope code 200, not the documented 201.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/quick-reply → 200
+[API DEBUG] POST /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "title": "Quick Reply 1783601528857",
+    "description": "Create and manage all your quick replies for faster message responses",
+    "status": "ACTIVE",
+    "medias": [
+      {
+        "caption": "Create and manage all your quick replies for faster message responses",
+        "fileName": "manual-testing-sprint.png",
+        "fileType": "image",
+        "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+      }
+    ],
+    "messageType": "IMAGE",
+    "_id": "6a4f9978ca796a4c9617db38",
+    "createdAt": "2026-07-09T12:52:08.983Z",
+    "updatedAt": "2026-07-09T12:52:08.983Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] GET /inbox/quick-reply → 200
+[API DEBUG] GET /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f5457ca796a4c9617d7aa",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "title": "Quick Reply",
+      "description": "Create and manage all your quick replies for faster message responses",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+        }
+      ],
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T07:57:11.785Z",
+      "updatedAt": "2026-07-09T07:57:11.785Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9978ca796a4c9617db38",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "title": "Quick Reply 1783601528857",
+      "description": "Create and manage all your quick replies for faster message responses",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+        }
+      ],
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T12:52:08.983Z",
+      "updatedAt": "2026-07-09T12:52:08.983Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+[API] GET /inbox/quick-reply → 200
+[API DEBUG] GET /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f5457ca796a4c9617d7aa",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "title": "Quick Reply",
+      "description": "Create and manage all your quick replies for faster message responses",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+        }
+      ],
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T07:57:11.785Z",
+      "updatedAt": "2026-07-09T07:57:11.785Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f9978ca796a4c9617db38",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "title": "Quick Reply 1783601528857",
+      "description": "Create and manage all your quick replies for faster message responses",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+        }
+      ],
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T12:52:08.983Z",
+      "updatedAt": "2026-07-09T12:52:08.983Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+[API] DELETE /inbox/quick-reply/6a4f9978ca796a4c9617db38 → 200
+[API DEBUG] DELETE /inbox/quick-reply/{id} response
+{
+  "success": true,
+  "message": "",
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox quick-reply smoke › BP-TC-05510: DELETE /quick-reply/bulk-delete removes a quick reply for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" time="0.541">
+<properties>
+<property name="observed" value="Observed on July 9, 2026: the live E2 route is DELETE /inbox/quick-reply/bulk-delete and it returns HTTP/envelope code 200 for successful bulk deletion.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/quick-reply → 200
+[API DEBUG] POST /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "title": "Quick Reply 1783601529827-bulk",
+    "description": "Create and manage all your quick replies for faster message responses",
+    "status": "ACTIVE",
+    "medias": [
+      {
+        "caption": "Create and manage all your quick replies for faster message responses",
+        "fileName": "manual-testing-sprint.png",
+        "fileType": "image",
+        "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+      }
+    ],
+    "messageType": "IMAGE",
+    "_id": "6a4f9979ca796a4c9617db62",
+    "createdAt": "2026-07-09T12:52:09.986Z",
+    "updatedAt": "2026-07-09T12:52:09.986Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] DELETE /inbox/quick-reply/bulk-delete → 200
+[API DEBUG] DELETE /inbox/quick-reply/bulk-delete response
+{
+  "success": true,
+  "message": "",
+  "code": 200
+}
+[API] GET /inbox/quick-reply → 200
+[API DEBUG] GET /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f5457ca796a4c9617d7aa",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "title": "Quick Reply",
+      "description": "Create and manage all your quick replies for faster message responses",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+        }
+      ],
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T07:57:11.785Z",
+      "updatedAt": "2026-07-09T07:57:11.785Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox quick-reply smoke › BP-TC-05544: DELETE /quick-reply/{id} removes a quick reply for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" time="0.419">
+<properties>
+<property name="observed" value="Observed on July 9, 2026: the live E2 route is DELETE /inbox/quick-reply/{id} and it returns HTTP/envelope code 200 with a success envelope body.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/quick-reply → 200
+[API DEBUG] POST /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "title": "Quick Reply 1783601530266-delete",
+    "description": "Create and manage all your quick replies for faster message responses",
+    "status": "ACTIVE",
+    "medias": [
+      {
+        "caption": "Create and manage all your quick replies for faster message responses",
+        "fileName": "manual-testing-sprint.png",
+        "fileType": "image",
+        "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+      }
+    ],
+    "messageType": "IMAGE",
+    "_id": "6a4f997aca796a4c9617db94",
+    "createdAt": "2026-07-09T12:52:10.363Z",
+    "updatedAt": "2026-07-09T12:52:10.363Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] DELETE /inbox/quick-reply/6a4f997aca796a4c9617db94 → 200
+[API DEBUG] DELETE /inbox/quick-reply/{id} response
+{
+  "success": true,
+  "message": "",
+  "code": 200
+}
+[API] GET /inbox/quick-reply → 200
+[API DEBUG] GET /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f5457ca796a4c9617d7aa",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "title": "Quick Reply",
+      "description": "Create and manage all your quick replies for faster message responses",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+        }
+      ],
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T07:57:11.785Z",
+      "updatedAt": "2026-07-09T07:57:11.785Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox quick-reply smoke › BP-TC-05577: GET /quick-reply returns quick replies for the QA user @smoke @functional" classname="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" time="0.165">
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] GET /inbox/quick-reply → 200
+[API DEBUG] GET /inbox/quick-reply response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f5457ca796a4c9617d7aa",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "title": "Quick Reply",
+      "description": "Create and manage all your quick replies for faster message responses",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+        }
+      ],
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T07:57:11.785Z",
+      "updatedAt": "2026-07-09T07:57:11.785Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/inbox/smoke/segments/segments.spec.ts" timestamp="2026-07-09T12:52:06.616Z" hostname="smoke" tests="3" failures="1" skipped="0" time="1.699" errors="0">
+<testcase name="Inbox segments smoke › BP-TC-05681: POST /segments creates a new segment for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/segments/segments.spec.ts" time="0.468">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is POST /inbox/segments, the request requires a full filters object, and the success envelope returns code 200 instead of the documented 201.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/segments → 200
+[API DEBUG] POST /inbox/segments response
+{
+  "success": true,
+  "message": "Segment creation is in progress",
+  "data": {
+    "_customer": "69ea1b1a2e9543624c12acda",
+    "segmentName": "QA Auto Segment 1783601529575-create",
+    "collectionName": "bp-seg-qa-auto-segment-1783601529575-create-69ea1b1a2e9543624c12acda",
+    "filters": {
+      "applicableFilters": [],
+      "_botWebsite": [],
+      "_botWhatsapp": [],
+      "_botTelegram": [],
+      "_botFacebook": [],
+      "_botAutomation": [],
+      "_agentAssigned": [],
+      "isOnline": false,
+      "status": [],
+      "lastSeenAt": {
+        "startAt": "",
+        "endsAt": ""
+      },
+      "createdAt": {
+        "startAt": "",
+        "endsAt": ""
+      },
+      "tags": [],
+      "tagsV2": [],
+      "userInteracted": false,
+      "lastMessageBy": [],
+      "isSubscriber": false,
+      "segments": [],
+      "isLiveChatActive": false,
+      "ctwaNewUsers": false,
+      "ctwaOldUsers": false
+    },
+    "status": "INITIATED",
+    "_id": "6a4f9979ca796a4c9617db48",
+    "createdAt": "2026-07-09T12:52:09.698Z",
+    "updatedAt": "2026-07-09T12:52:09.698Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] GET /inbox/segments → 200
+[API DEBUG] GET /inbox/segments response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f996aca796a4c9617dafb",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601514078-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:54.198Z",
+      "updatedAt": "2026-07-09T12:51:55.213Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dad5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512574-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.680Z",
+      "updatedAt": "2026-07-09T12:51:53.696Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dab5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512070-delete",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.197Z",
+      "updatedAt": "2026-07-09T12:51:53.213Z",
+      "__v": 0,
+      "totalContacts": 0
+    },
+    {
+      "_id": "6a4f9967ca796a4c9617da9b",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601511712-create",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:51.821Z",
+      "updatedAt": "2026-07-09T12:51:52.833Z",
+      "__v": 0,
+      "totalContacts": 13
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox segments smoke › BP-TC-05613: DELETE /segments bulk-removes a segment for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/segments/segments.spec.ts" time="0.457">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is DELETE /inbox/segments and deletion is verified by absence from GET /inbox/segments because there is no checked-in GET-by-id segment route.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/segments → 200
+[API DEBUG] POST /inbox/segments response
+{
+  "success": true,
+  "message": "Segment creation is in progress",
+  "data": {
+    "_customer": "69ea1b1a2e9543624c12acda",
+    "segmentName": "QA Auto Segment 1783601530006-delete",
+    "collectionName": "bp-seg-qa-auto-segment-1783601530006-delete-69ea1b1a2e9543624c12acda",
+    "filters": {
+      "applicableFilters": [],
+      "_botWebsite": [],
+      "_botWhatsapp": [],
+      "_botTelegram": [],
+      "_botFacebook": [],
+      "_botAutomation": [],
+      "_agentAssigned": [],
+      "isOnline": false,
+      "status": [],
+      "lastSeenAt": {
+        "startAt": "",
+        "endsAt": ""
+      },
+      "createdAt": {
+        "startAt": "",
+        "endsAt": ""
+      },
+      "tags": [],
+      "tagsV2": [],
+      "userInteracted": false,
+      "lastMessageBy": [],
+      "isSubscriber": false,
+      "segments": [],
+      "isLiveChatActive": false,
+      "ctwaNewUsers": false,
+      "ctwaOldUsers": false
+    },
+    "status": "INITIATED",
+    "_id": "6a4f997aca796a4c9617db6d",
+    "createdAt": "2026-07-09T12:52:10.103Z",
+    "updatedAt": "2026-07-09T12:52:10.103Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] DELETE /inbox/segments → 200
+[API DEBUG] DELETE /inbox/segments response
+{
+  "success": true,
+  "message": "",
+  "code": 200
+}
+[API] GET /inbox/segments → 200
+[API DEBUG] GET /inbox/segments response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f996aca796a4c9617dafb",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601514078-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:54.198Z",
+      "updatedAt": "2026-07-09T12:51:55.213Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dad5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512574-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.680Z",
+      "updatedAt": "2026-07-09T12:51:53.696Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dab5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512070-delete",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.197Z",
+      "updatedAt": "2026-07-09T12:51:53.213Z",
+      "__v": 0,
+      "totalContacts": 0
+    },
+    {
+      "_id": "6a4f9967ca796a4c9617da9b",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601511712-create",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:51.821Z",
+      "updatedAt": "2026-07-09T12:51:52.833Z",
+      "__v": 0,
+      "totalContacts": 13
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox segments smoke › BP-TC-05646: GET /segments returns segments for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/segments/segments.spec.ts" time="0.774">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is GET /inbox/segments instead of the unprefixed route in the manual table, and the success envelope returns the data array directly without pagination metadata.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/segments → 200
+[API DEBUG] POST /inbox/segments response
+{
+  "success": true,
+  "message": "Segment creation is in progress",
+  "data": {
+    "_customer": "69ea1b1a2e9543624c12acda",
+    "segmentName": "QA Auto Segment 1783601530493-list",
+    "collectionName": "bp-seg-qa-auto-segment-1783601530493-list-69ea1b1a2e9543624c12acda",
+    "filters": {
+      "applicableFilters": [],
+      "_botWebsite": [],
+      "_botWhatsapp": [],
+      "_botTelegram": [],
+      "_botFacebook": [],
+      "_botAutomation": [],
+      "_agentAssigned": [],
+      "isOnline": false,
+      "status": [],
+      "lastSeenAt": {
+        "startAt": "",
+        "endsAt": ""
+      },
+      "createdAt": {
+        "startAt": "",
+        "endsAt": ""
+      },
+      "tags": [],
+      "tagsV2": [],
+      "userInteracted": false,
+      "lastMessageBy": [],
+      "isSubscriber": false,
+      "segments": [],
+      "isLiveChatActive": false,
+      "ctwaNewUsers": false,
+      "ctwaOldUsers": false
+    },
+    "status": "INITIATED",
+    "_id": "6a4f997aca796a4c9617db9b",
+    "createdAt": "2026-07-09T12:52:10.585Z",
+    "updatedAt": "2026-07-09T12:52:10.585Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] GET /inbox/segments → 200
+[API DEBUG] GET /inbox/segments response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f996aca796a4c9617dafb",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601514078-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:54.198Z",
+      "updatedAt": "2026-07-09T12:51:55.213Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dad5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512574-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.680Z",
+      "updatedAt": "2026-07-09T12:51:53.696Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dab5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512070-delete",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.197Z",
+      "updatedAt": "2026-07-09T12:51:53.213Z",
+      "__v": 0,
+      "totalContacts": 0
+    },
+    {
+      "_id": "6a4f9967ca796a4c9617da9b",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601511712-create",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:51.821Z",
+      "updatedAt": "2026-07-09T12:51:52.833Z",
+      "__v": 0,
+      "totalContacts": 13
+    }
+  ],
+  "code": 200
+}
+[API] GET /inbox/segments → 200
+[API DEBUG] GET /inbox/segments response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f9979ca796a4c9617db48",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601529575-create",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:52:09.698Z",
+      "updatedAt": "2026-07-09T12:52:10.714Z",
+      "__v": 0,
+      "totalContacts": 15
+    },
+    {
+      "_id": "6a4f996aca796a4c9617dafb",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601514078-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:54.198Z",
+      "updatedAt": "2026-07-09T12:51:55.213Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dad5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512574-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.680Z",
+      "updatedAt": "2026-07-09T12:51:53.696Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dab5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512070-delete",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.197Z",
+      "updatedAt": "2026-07-09T12:51:53.213Z",
+      "__v": 0,
+      "totalContacts": 0
+    },
+    {
+      "_id": "6a4f9967ca796a4c9617da9b",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601511712-create",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:51.821Z",
+      "updatedAt": "2026-07-09T12:51:52.833Z",
+      "__v": 0,
+      "totalContacts": 13
+    }
+  ],
+  "code": 200
+}
+
+[[ATTACHMENT|../../test-results/inbox-smoke-segments-segme-3f06b-moke-functional-destructive-smoke/error-context.md]]
+[AUTH] POST /auth/login -> 200
+[API] POST /inbox/segments → 200
+[API DEBUG] POST /inbox/segments response
+{
+  "success": true,
+  "message": "Segment creation is in progress",
+  "data": {
+    "_customer": "69ea1b1a2e9543624c12acda",
+    "segmentName": "QA Auto Segment 1783601531202-list",
+    "collectionName": "bp-seg-qa-auto-segment-1783601531202-list-69ea1b1a2e9543624c12acda",
+    "filters": {
+      "applicableFilters": [],
+      "_botWebsite": [],
+      "_botWhatsapp": [],
+      "_botTelegram": [],
+      "_botFacebook": [],
+      "_botAutomation": [],
+      "_agentAssigned": [],
+      "isOnline": false,
+      "status": [],
+      "lastSeenAt": {
+        "startAt": "",
+        "endsAt": ""
+      },
+      "createdAt": {
+        "startAt": "",
+        "endsAt": ""
+      },
+      "tags": [],
+      "tagsV2": [],
+      "userInteracted": false,
+      "lastMessageBy": [],
+      "isSubscriber": false,
+      "segments": [],
+      "isLiveChatActive": false,
+      "ctwaNewUsers": false,
+      "ctwaOldUsers": false
+    },
+    "status": "INITIATED",
+    "_id": "6a4f997bca796a4c9617dbce",
+    "createdAt": "2026-07-09T12:52:11.278Z",
+    "updatedAt": "2026-07-09T12:52:11.278Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] GET /inbox/segments → 200
+[API DEBUG] GET /inbox/segments response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f997aca796a4c9617db6d",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601530006-delete",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:52:10.103Z",
+      "updatedAt": "2026-07-09T12:52:11.113Z",
+      "__v": 0,
+      "totalContacts": 0
+    },
+    {
+      "_id": "6a4f9979ca796a4c9617db48",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601529575-create",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:52:09.698Z",
+      "updatedAt": "2026-07-09T12:52:10.714Z",
+      "__v": 0,
+      "totalContacts": 15
+    },
+    {
+      "_id": "6a4f996aca796a4c9617dafb",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601514078-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:54.198Z",
+      "updatedAt": "2026-07-09T12:51:55.213Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dad5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512574-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.680Z",
+      "updatedAt": "2026-07-09T12:51:53.696Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dab5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512070-delete",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.197Z",
+      "updatedAt": "2026-07-09T12:51:53.213Z",
+      "__v": 0,
+      "totalContacts": 0
+    },
+    {
+      "_id": "6a4f9967ca796a4c9617da9b",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601511712-create",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:51.821Z",
+      "updatedAt": "2026-07-09T12:51:52.833Z",
+      "__v": 0,
+      "totalContacts": 13
+    }
+  ],
+  "code": 200
+}
+[API] GET /inbox/segments → 200
+[API DEBUG] GET /inbox/segments response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f997aca796a4c9617db6d",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601530006-delete",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:52:10.103Z",
+      "updatedAt": "2026-07-09T12:52:11.113Z",
+      "__v": 0,
+      "totalContacts": 0
+    },
+    {
+      "_id": "6a4f9979ca796a4c9617db48",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601529575-create",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:52:09.698Z",
+      "updatedAt": "2026-07-09T12:52:10.714Z",
+      "__v": 0,
+      "totalContacts": 15
+    },
+    {
+      "_id": "6a4f996aca796a4c9617dafb",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601514078-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:54.198Z",
+      "updatedAt": "2026-07-09T12:51:55.213Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dad5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512574-list",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.680Z",
+      "updatedAt": "2026-07-09T12:51:53.696Z",
+      "__v": 0,
+      "totalContacts": 13
+    },
+    {
+      "_id": "6a4f9968ca796a4c9617dab5",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601512070-delete",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:52.197Z",
+      "updatedAt": "2026-07-09T12:51:53.213Z",
+      "__v": 0,
+      "totalContacts": 0
+    },
+    {
+      "_id": "6a4f9967ca796a4c9617da9b",
+      "_customer": "69ea1b1a2e9543624c12acda",
+      "segmentName": "QA Auto Segment 1783601511712-create",
+      "filters": {
+        "applicableFilters": [],
+        "_botWebsite": [],
+        "_botWhatsapp": [],
+        "_botTelegram": [],
+        "_botFacebook": [],
+        "_botAutomation": [],
+        "_agentAssigned": [],
+        "isOnline": false,
+        "status": [],
+        "lastSeenAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "createdAt": {
+          "startAt": "",
+          "endsAt": ""
+        },
+        "tags": [],
+        "tagsV2": [],
+        "userInteracted": false,
+        "lastMessageBy": [],
+        "isSubscriber": false,
+        "segments": [],
+        "isLiveChatActive": false,
+        "ctwaNewUsers": false,
+        "ctwaOldUsers": false
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:51:51.821Z",
+      "updatedAt": "2026-07-09T12:51:52.833Z",
+      "__v": 0,
+      "totalContacts": 13
+    }
+  ],
+  "code": 200
+}
+
+[[ATTACHMENT|../../test-results/inbox-smoke-segments-segme-3f06b-moke-functional-destructive-smoke-retry1/error-context.md]]
+]]>
+</system-out>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [smoke] › tests/inbox/smoke/segments/segments.spec.ts:171:7 › Inbox segments smoke › BP-TC-05646: GET /segments returns segments for the QA user @smoke @functional @destructive 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      183 |
+      184 |       expect(res.data.length).toBeGreaterThan(0);
+    > 185 |       expect(res.data.some((segment) => segment._id === created!._id)).toBe(true);
+          |                                                                        ^
+      186 |
+      187 |       const matched = res.data.find((segment) => segment._id === created!._id);
+      188 |       expect(matched?.segmentName).toBe(created.segmentName);
+        at /Users/relinns/Desktop/Automation Testing/Playwright API Automation/api-automation-playwright/tests/inbox/smoke/segments/segments.spec.ts:185:72
+
+    Error Context: test-results/inbox-smoke-segments-segme-3f06b-moke-functional-destructive-smoke/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      183 |
+      184 |       expect(res.data.length).toBeGreaterThan(0);
+    > 185 |       expect(res.data.some((segment) => segment._id === created!._id)).toBe(true);
+          |                                                                        ^
+      186 |
+      187 |       const matched = res.data.find((segment) => segment._id === created!._id);
+      188 |       expect(matched?.segmentName).toBe(created.segmentName);
+        at /Users/relinns/Desktop/Automation Testing/Playwright API Automation/api-automation-playwright/tests/inbox/smoke/segments/segments.spec.ts:185:72
+
+    Error Context: test-results/inbox-smoke-segments-segme-3f06b-moke-functional-destructive-smoke-retry1/error-context.md
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="tests/inbox/smoke/tags/tags.spec.ts" timestamp="2026-07-09T12:52:06.616Z" hostname="smoke" tests="4" failures="0" skipped="0" time="1.402" errors="0">
+<testcase name="Inbox tags smoke › BP-TC-05818: POST /tags creates a new tag for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/tags/tags.spec.ts" time="0.445">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is POST /inbox/tags and the success envelope returns code 200 instead of the documented 201.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/tags → 200
+[API DEBUG] POST /inbox/tags response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "tag": "qa-auto-tag-1783601530202-create",
+    "status": "ACTIVE",
+    "_id": "6a4f997aca796a4c9617db92",
+    "createdAt": "2026-07-09T12:52:10.360Z",
+    "updatedAt": "2026-07-09T12:52:10.360Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] GET /inbox/tags → 200
+[API DEBUG] GET /inbox/tags response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f7412ca796a4c9617d8d2",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "tag": "Leads",
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T10:12:34.188Z",
+      "updatedAt": "2026-07-09T10:12:34.188Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f997aca796a4c9617db92",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "tag": "qa-auto-tag-1783601530202-create",
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:52:10.360Z",
+      "updatedAt": "2026-07-09T12:52:10.360Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+[API] DELETE /inbox/tags/v2 → 200
+[API DEBUG] DELETE /inbox/tags/v2 response
+{
+  "success": true,
+  "message": "Tags deleted successfully",
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox tags smoke › BP-TC-05750: DELETE /tags removes a tag for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/tags/tags.spec.ts" time="0.326">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is DELETE /inbox/tags and deletion is verified by absence from GET /inbox/tags because the manual case does not map to a checked-in GET-by-id route.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/tags → 200
+[API DEBUG] POST /inbox/tags response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "tag": "qa-auto-tag-1783601530706-delete",
+    "status": "ACTIVE",
+    "_id": "6a4f997aca796a4c9617dbc1",
+    "createdAt": "2026-07-09T12:52:10.788Z",
+    "updatedAt": "2026-07-09T12:52:10.788Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] DELETE /inbox/tags → 200
+[API DEBUG] DELETE /inbox/tags response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_id": "6a4f997aca796a4c9617dbc1",
+    "_user": "69ea1b1a2e9543624c12acda",
+    "tag": "qa-auto-tag-1783601530706-delete",
+    "status": "DELETED",
+    "createdAt": "2026-07-09T12:52:10.788Z",
+    "updatedAt": "2026-07-09T12:52:10.849Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] GET /inbox/tags → 200
+[API DEBUG] GET /inbox/tags response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f7412ca796a4c9617d8d2",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "tag": "Leads",
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T10:12:34.188Z",
+      "updatedAt": "2026-07-09T10:12:34.188Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox tags smoke › BP-TC-05783: GET /tags returns tags for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/tags/tags.spec.ts" time="0.354">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is GET /inbox/tags instead of the unprefixed route in the manual table.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/tags → 200
+[API DEBUG] POST /inbox/tags response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "tag": "qa-auto-tag-1783601531010-list",
+    "status": "ACTIVE",
+    "_id": "6a4f997bca796a4c9617dbc7",
+    "createdAt": "2026-07-09T12:52:11.075Z",
+    "updatedAt": "2026-07-09T12:52:11.075Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] GET /inbox/tags → 200
+[API DEBUG] GET /inbox/tags response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f7412ca796a4c9617d8d2",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "tag": "Leads",
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T10:12:34.188Z",
+      "updatedAt": "2026-07-09T10:12:34.188Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f997bca796a4c9617dbc7",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "tag": "qa-auto-tag-1783601531010-list",
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:52:11.075Z",
+      "updatedAt": "2026-07-09T12:52:11.075Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+[API] GET /inbox/tags → 200
+[API DEBUG] GET /inbox/tags response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f7412ca796a4c9617d8d2",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "tag": "Leads",
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T10:12:34.188Z",
+      "updatedAt": "2026-07-09T10:12:34.188Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a4f997bca796a4c9617dbc7",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "tag": "qa-auto-tag-1783601531010-list",
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T12:52:11.075Z",
+      "updatedAt": "2026-07-09T12:52:11.075Z",
+      "__v": 0
+    }
+  ],
+  "code": 200
+}
+[API] DELETE /inbox/tags/v2 → 200
+[API DEBUG] DELETE /inbox/tags/v2 response
+{
+  "success": true,
+  "message": "Tags deleted successfully",
+  "code": 200
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Inbox tags smoke › BP-TC-05887: DELETE /tags/v2 removes a tag for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/tags/tags.spec.ts" time="0.277">
+<properties>
+<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is DELETE /inbox/tags/v2 and the bulk-delete payload uses a tags array.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /inbox/tags → 200
+[API DEBUG] POST /inbox/tags response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_user": "69ea1b1a2e9543624c12acda",
+    "tag": "qa-auto-tag-1783601531366-bulk",
+    "status": "ACTIVE",
+    "_id": "6a4f997bca796a4c9617dbf4",
+    "createdAt": "2026-07-09T12:52:11.437Z",
+    "updatedAt": "2026-07-09T12:52:11.437Z",
+    "__v": 0
+  },
+  "code": 200
+}
+[API] DELETE /inbox/tags/v2 → 200
+[API DEBUG] DELETE /inbox/tags/v2 response
+{
+  "success": true,
+  "message": "Tags deleted successfully",
+  "code": 200
+}
+[API] GET /inbox/tags → 200
+[API DEBUG] GET /inbox/tags response
+{
+  "success": true,
+  "message": "",
+  "data": [
+    {
+      "_id": "6a4f7412ca796a4c9617d8d2",
+      "_user": "69ea1b1a2e9543624c12acda",
+      "tag": "Leads",
+      "status": "ACTIVE",
+      "createdAt": "2026-07-09T10:12:34.188Z",
+      "updatedAt": "2026-07-09T10:12:34.188Z",
+      "__v": 0
+    }
+  ],
   "code": 200
 }
 ]]>
