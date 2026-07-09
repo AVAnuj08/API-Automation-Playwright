@@ -1,728 +1,137 @@
-<testsuites id="" name="" tests="5" failures="0" skipped="0" errors="0" time="2.606366">
-<testsuite name="tests/inbox/smoke/attributes/attributes.spec.ts" timestamp="2026-07-09T07:42:18.918Z" hostname="smoke" tests="5" failures="0" skipped="0" time="2.231" errors="0">
-<testcase name="Inbox attributes smoke › BP-TC-05166: POST /attributes creates a new inbox attribute for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/attributes/attributes.spec.ts" time="0.927">
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="0.9078809999999999">
+<testsuite name="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" timestamp="2026-07-09T08:19:13.404Z" hostname="smoke" tests="1" failures="0" skipped="0" time="0.591" errors="0">
+<testcase name="Inbox quick-reply smoke › BP-TC-05441: POST /quick-reply creates a new quick reply for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/quick-reply/quick-reply.spec.ts" time="0.591">
 <properties>
-<property name="observed" value="Observed on July 9, 2026: the live E2 route is POST /inbox/attributes and it returns HTTP/envelope code 200, not the documented 201.">
+<property name="observed" value="Observed on July 9, 2026: the live E2 route is POST /inbox/quick-reply and it returns HTTP/envelope code 200, not the documented 201.">
 </property>
 </properties>
 <system-out>
 <![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /inbox/attributes → 200
-[API DEBUG] POST /inbox/attributes response
+[API] POST /inbox/quick-reply → 200
+[API DEBUG] POST /inbox/quick-reply response
 {
   "success": true,
   "message": "",
   "data": {
     "_user": "69ea1b1a2e9543624c12acda",
-    "key": "qa_auto_attr_1783582939604-create",
-    "displayName": "QA Auto Attr 1783582939604-create",
+    "title": "Quick Reply 1783585153956",
+    "description": "Create and manage all your quick replies for faster message responses",
     "status": "ACTIVE",
-    "questionMapping": [],
-    "hide": false,
-    "isOrder": false,
-    "attributeType": "CUSTOMER",
-    "dataType": "STRING",
-    "agentAttributeMapping": {
-      "options": [],
-      "description": "Automation attribute",
-      "inputType": "SINGLE_LINE_TEXT"
-    },
-    "_id": "6a4f50dbca796a4c9617d759",
-    "createdAt": "2026-07-09T07:42:19.706Z",
-    "updatedAt": "2026-07-09T07:42:19.706Z",
+    "medias": [
+      {
+        "caption": "Create and manage all your quick replies for faster message responses",
+        "fileName": "manual-testing-sprint.png",
+        "fileType": "image",
+        "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
+      }
+    ],
+    "messageType": "IMAGE",
+    "_id": "6a4f5982ca796a4c9617d7ba",
+    "createdAt": "2026-07-09T08:19:14.046Z",
+    "updatedAt": "2026-07-09T08:19:14.046Z",
     "__v": 0
   },
   "code": 200
 }
-[API] GET /inbox/attributes → 200
-[API DEBUG] GET /inbox/attributes response
+[API] GET /inbox/quick-reply → 200
+[API DEBUG] GET /inbox/quick-reply response
 {
   "success": true,
   "message": "",
   "data": [
     {
-      "_id": "6a4f50dbca796a4c9617d759",
+      "_id": "6a4f5457ca796a4c9617d7aa",
       "_user": "69ea1b1a2e9543624c12acda",
-      "key": "qa_auto_attr_1783582939604-create",
-      "displayName": "QA Auto Attr 1783582939604-create",
+      "title": "Quick Reply",
+      "description": "Create and manage all your quick replies for faster message responses",
       "status": "ACTIVE",
-      "questionMapping": [],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Automation attribute",
-        "inputType": "SINGLE_LINE_TEXT"
-      },
-      "createdAt": "2026-07-09T07:42:19.706Z",
-      "updatedAt": "2026-07-09T07:42:19.706Z",
-      "__v": 0
-    },
-    {
-      "_id": "6a4f4e31ca796a4c9617d71d",
-      "_user": "69ea1b1a2e9543624c12acda",
-      "key": "test",
-      "displayName": "sample",
-      "status": "ACTIVE",
-      "questionMapping": [
+      "medias": [
         {
-          "_bot": "6a4f4de8ff10fc78bcfea61a",
-          "_flow": "6a4f4debff10fc850bfea626",
-          "questionId": "721887ba-8794-4fc4-878d-4fcc384697f8",
-          "botType": "WEBSITE"
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
         }
       ],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "createdAt": "2026-07-09T07:30:57.387Z",
-      "updatedAt": "2026-07-09T07:30:57.387Z",
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T07:57:11.785Z",
+      "updatedAt": "2026-07-09T07:57:11.785Z",
       "__v": 0
     },
     {
-      "_id": "6a4f4cf8ca796a4c9617d712",
+      "_id": "6a4f5982ca796a4c9617d7ba",
       "_user": "69ea1b1a2e9543624c12acda",
-      "key": "key",
-      "displayName": "value",
+      "title": "Quick Reply 1783585153956",
+      "description": "Create and manage all your quick replies for faster message responses",
       "status": "ACTIVE",
-      "questionMapping": [],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "createdAt": "2026-07-09T07:25:44.262Z",
-      "updatedAt": "2026-07-09T07:25:44.262Z",
-      "__v": 0
-    }
-  ],
-  "code": 200
-}
-[API] DELETE /inbox/attributes/6a4f50dbca796a4c9617d759 → 200
-[API DEBUG] DELETE /inbox/attributes/{id} response
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "_id": "6a4f50dbca796a4c9617d759",
-    "_user": "69ea1b1a2e9543624c12acda",
-    "key": "qa_auto_attr_1783582939604-create",
-    "displayName": "QA Auto Attr 1783582939604-create",
-    "status": "DELETED",
-    "questionMapping": [],
-    "hide": false,
-    "isOrder": false,
-    "attributeType": "CUSTOMER",
-    "dataType": "STRING",
-    "agentAttributeMapping": {
-      "options": [],
-      "description": "Automation attribute",
-      "inputType": "SINGLE_LINE_TEXT"
-    },
-    "createdAt": "2026-07-09T07:42:19.706Z",
-    "updatedAt": "2026-07-09T07:42:20.045Z",
-    "__v": 0
-  },
-  "code": 200
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="Inbox attributes smoke › BP-TC-05133: DELETE /attributes bulk-removes inbox attributes for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/attributes/attributes.spec.ts" time="0.415">
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /inbox/attributes → 200
-[API DEBUG] POST /inbox/attributes response
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "_user": "69ea1b1a2e9543624c12acda",
-    "key": "qa_auto_attr_1783582940338-bulk",
-    "displayName": "QA Auto Attr 1783582940338-bulk",
-    "status": "ACTIVE",
-    "questionMapping": [],
-    "hide": false,
-    "isOrder": false,
-    "attributeType": "CUSTOMER",
-    "dataType": "STRING",
-    "agentAttributeMapping": {
-      "options": [],
-      "description": "Automation attribute",
-      "inputType": "SINGLE_LINE_TEXT"
-    },
-    "_id": "6a4f50dcca796a4c9617d75f",
-    "createdAt": "2026-07-09T07:42:20.440Z",
-    "updatedAt": "2026-07-09T07:42:20.440Z",
-    "__v": 0
-  },
-  "code": 200
-}
-[API] DELETE /inbox/attributes → 200
-[API DEBUG] DELETE /inbox/attributes response
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "acknowledged": true,
-    "modifiedCount": 1,
-    "upsertedId": null,
-    "upsertedCount": 0,
-    "matchedCount": 1
-  },
-  "code": 200
-}
-[API] GET /inbox/attributes → 200
-[API DEBUG] GET /inbox/attributes response
-{
-  "success": true,
-  "message": "",
-  "data": [
-    {
-      "_id": "6a4f4e31ca796a4c9617d71d",
-      "_user": "69ea1b1a2e9543624c12acda",
-      "key": "test",
-      "displayName": "sample",
-      "status": "ACTIVE",
-      "questionMapping": [
+      "medias": [
         {
-          "_bot": "6a4f4de8ff10fc78bcfea61a",
-          "_flow": "6a4f4debff10fc850bfea626",
-          "questionId": "721887ba-8794-4fc4-878d-4fcc384697f8",
-          "botType": "WEBSITE"
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
         }
       ],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "createdAt": "2026-07-09T07:30:57.387Z",
-      "updatedAt": "2026-07-09T07:30:57.387Z",
-      "__v": 0
-    },
-    {
-      "_id": "6a4f4cf8ca796a4c9617d712",
-      "_user": "69ea1b1a2e9543624c12acda",
-      "key": "key",
-      "displayName": "value",
-      "status": "ACTIVE",
-      "questionMapping": [],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "createdAt": "2026-07-09T07:25:44.262Z",
-      "updatedAt": "2026-07-09T07:25:44.262Z",
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T08:19:14.046Z",
+      "updatedAt": "2026-07-09T08:19:14.046Z",
       "__v": 0
     }
   ],
   "code": 200
 }
-]]>
-</system-out>
-</testcase>
-<testcase name="Inbox attributes smoke › BP-TC-05235: DELETE /attributes/{id} removes an inbox attribute for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/attributes/attributes.spec.ts" time="0.347">
-<properties>
-<property name="spec-drift" value="Observed on July 9, 2026: the live route is DELETE /inbox/attributes/{id}; deletion can be verified by status=DELETED in the response and absence from GET /inbox/attributes because there is no documented GET by id route for attributes.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /inbox/attributes → 200
-[API DEBUG] POST /inbox/attributes response
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "_user": "69ea1b1a2e9543624c12acda",
-    "key": "qa_auto_attr_1783582940679-delete",
-    "displayName": "QA Auto Attr 1783582940679-delete",
-    "status": "ACTIVE",
-    "questionMapping": [],
-    "hide": false,
-    "isOrder": false,
-    "attributeType": "CUSTOMER",
-    "dataType": "STRING",
-    "agentAttributeMapping": {
-      "options": [],
-      "description": "Automation attribute",
-      "inputType": "SINGLE_LINE_TEXT"
-    },
-    "_id": "6a4f50dcca796a4c9617d765",
-    "createdAt": "2026-07-09T07:42:20.778Z",
-    "updatedAt": "2026-07-09T07:42:20.778Z",
-    "__v": 0
-  },
-  "code": 200
-}
-[API] DELETE /inbox/attributes/6a4f50dcca796a4c9617d765 → 200
-[API DEBUG] DELETE /inbox/attributes/{id} response
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "_id": "6a4f50dcca796a4c9617d765",
-    "_user": "69ea1b1a2e9543624c12acda",
-    "key": "qa_auto_attr_1783582940679-delete",
-    "displayName": "QA Auto Attr 1783582940679-delete",
-    "status": "DELETED",
-    "questionMapping": [],
-    "hide": false,
-    "isOrder": false,
-    "attributeType": "CUSTOMER",
-    "dataType": "STRING",
-    "agentAttributeMapping": {
-      "options": [],
-      "description": "Automation attribute",
-      "inputType": "SINGLE_LINE_TEXT"
-    },
-    "createdAt": "2026-07-09T07:42:20.778Z",
-    "updatedAt": "2026-07-09T07:42:20.869Z",
-    "__v": 0
-  },
-  "code": 200
-}
-[API] GET /inbox/attributes → 200
-[API DEBUG] GET /inbox/attributes response
+[API] GET /inbox/quick-reply → 200
+[API DEBUG] GET /inbox/quick-reply response
 {
   "success": true,
   "message": "",
   "data": [
     {
-      "_id": "6a4f4e31ca796a4c9617d71d",
+      "_id": "6a4f5457ca796a4c9617d7aa",
       "_user": "69ea1b1a2e9543624c12acda",
-      "key": "test",
-      "displayName": "sample",
+      "title": "Quick Reply",
+      "description": "Create and manage all your quick replies for faster message responses",
       "status": "ACTIVE",
-      "questionMapping": [
+      "medias": [
         {
-          "_bot": "6a4f4de8ff10fc78bcfea61a",
-          "_flow": "6a4f4debff10fc850bfea626",
-          "questionId": "721887ba-8794-4fc4-878d-4fcc384697f8",
-          "botType": "WEBSITE"
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
         }
       ],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "createdAt": "2026-07-09T07:30:57.387Z",
-      "updatedAt": "2026-07-09T07:30:57.387Z",
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T07:57:11.785Z",
+      "updatedAt": "2026-07-09T07:57:11.785Z",
       "__v": 0
     },
     {
-      "_id": "6a4f4cf8ca796a4c9617d712",
+      "_id": "6a4f5982ca796a4c9617d7ba",
       "_user": "69ea1b1a2e9543624c12acda",
-      "key": "key",
-      "displayName": "value",
+      "title": "Quick Reply 1783585153956",
+      "description": "Create and manage all your quick replies for faster message responses",
       "status": "ACTIVE",
-      "questionMapping": [],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "createdAt": "2026-07-09T07:25:44.262Z",
-      "updatedAt": "2026-07-09T07:25:44.262Z",
-      "__v": 0
-    }
-  ],
-  "code": 200
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="Inbox attributes smoke › BP-TC-05302: GET /attributes returns inbox attributes for the QA user @smoke @functional @destructive" classname="tests/inbox/smoke/attributes/attributes.spec.ts" time="0.387">
-<properties>
-<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is GET /inbox/attributes instead of the unprefixed route in the manual table.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /inbox/attributes → 200
-[API DEBUG] POST /inbox/attributes response
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "_user": "69ea1b1a2e9543624c12acda",
-    "key": "qa_auto_attr_1783582941025-list",
-    "displayName": "QA Auto Attr 1783582941025-list",
-    "status": "ACTIVE",
-    "questionMapping": [],
-    "hide": false,
-    "isOrder": false,
-    "attributeType": "CUSTOMER",
-    "dataType": "STRING",
-    "agentAttributeMapping": {
-      "options": [],
-      "description": "Automation attribute",
-      "inputType": "SINGLE_LINE_TEXT"
-    },
-    "_id": "6a4f50ddca796a4c9617d76b",
-    "createdAt": "2026-07-09T07:42:21.124Z",
-    "updatedAt": "2026-07-09T07:42:21.124Z",
-    "__v": 0
-  },
-  "code": 200
-}
-[API] GET /inbox/attributes → 200
-[API DEBUG] GET /inbox/attributes response
-{
-  "success": true,
-  "message": "",
-  "data": [
-    {
-      "_id": "6a4f50ddca796a4c9617d76b",
-      "_user": "69ea1b1a2e9543624c12acda",
-      "key": "qa_auto_attr_1783582941025-list",
-      "displayName": "QA Auto Attr 1783582941025-list",
-      "status": "ACTIVE",
-      "questionMapping": [],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Automation attribute",
-        "inputType": "SINGLE_LINE_TEXT"
-      },
-      "createdAt": "2026-07-09T07:42:21.124Z",
-      "updatedAt": "2026-07-09T07:42:21.124Z",
-      "__v": 0
-    },
-    {
-      "_id": "6a4f4e31ca796a4c9617d71d",
-      "_user": "69ea1b1a2e9543624c12acda",
-      "key": "test",
-      "displayName": "sample",
-      "status": "ACTIVE",
-      "questionMapping": [
+      "medias": [
         {
-          "_bot": "6a4f4de8ff10fc78bcfea61a",
-          "_flow": "6a4f4debff10fc850bfea626",
-          "questionId": "721887ba-8794-4fc4-878d-4fcc384697f8",
-          "botType": "WEBSITE"
+          "caption": "Create and manage all your quick replies for faster message responses",
+          "fileName": "manual-testing-sprint.png",
+          "fileType": "image",
+          "url": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1783583828148_manual-testing-sprint.png"
         }
       ],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "createdAt": "2026-07-09T07:30:57.387Z",
-      "updatedAt": "2026-07-09T07:30:57.387Z",
-      "__v": 0
-    },
-    {
-      "_id": "6a4f4cf8ca796a4c9617d712",
-      "_user": "69ea1b1a2e9543624c12acda",
-      "key": "key",
-      "displayName": "value",
-      "status": "ACTIVE",
-      "questionMapping": [],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "createdAt": "2026-07-09T07:25:44.262Z",
-      "updatedAt": "2026-07-09T07:25:44.262Z",
+      "messageType": "IMAGE",
+      "createdAt": "2026-07-09T08:19:14.046Z",
+      "updatedAt": "2026-07-09T08:19:14.046Z",
       "__v": 0
     }
   ],
   "code": 200
 }
-[API] GET /inbox/attributes → 200
-[API DEBUG] GET /inbox/attributes response
+[API] DELETE /inbox/quick-reply/6a4f5982ca796a4c9617d7ba → 200
+[API DEBUG] DELETE /inbox/quick-reply/{id} response
 {
   "success": true,
   "message": "",
-  "data": [
-    {
-      "_id": "6a4f50ddca796a4c9617d76b",
-      "_user": "69ea1b1a2e9543624c12acda",
-      "key": "qa_auto_attr_1783582941025-list",
-      "displayName": "QA Auto Attr 1783582941025-list",
-      "status": "ACTIVE",
-      "questionMapping": [],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Automation attribute",
-        "inputType": "SINGLE_LINE_TEXT"
-      },
-      "createdAt": "2026-07-09T07:42:21.124Z",
-      "updatedAt": "2026-07-09T07:42:21.124Z",
-      "__v": 0
-    },
-    {
-      "_id": "6a4f4e31ca796a4c9617d71d",
-      "_user": "69ea1b1a2e9543624c12acda",
-      "key": "test",
-      "displayName": "sample",
-      "status": "ACTIVE",
-      "questionMapping": [
-        {
-          "_bot": "6a4f4de8ff10fc78bcfea61a",
-          "_flow": "6a4f4debff10fc850bfea626",
-          "questionId": "721887ba-8794-4fc4-878d-4fcc384697f8",
-          "botType": "WEBSITE"
-        }
-      ],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "createdAt": "2026-07-09T07:30:57.387Z",
-      "updatedAt": "2026-07-09T07:30:57.387Z",
-      "__v": 0
-    },
-    {
-      "_id": "6a4f4cf8ca796a4c9617d712",
-      "_user": "69ea1b1a2e9543624c12acda",
-      "key": "key",
-      "displayName": "value",
-      "status": "ACTIVE",
-      "questionMapping": [],
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "CUSTOMER",
-      "dataType": "STRING",
-      "createdAt": "2026-07-09T07:25:44.262Z",
-      "updatedAt": "2026-07-09T07:25:44.262Z",
-      "__v": 0
-    }
-  ],
-  "code": 200
-}
-[API] DELETE /inbox/attributes/6a4f50ddca796a4c9617d76b → 200
-[API DEBUG] DELETE /inbox/attributes/{id} response
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "_id": "6a4f50ddca796a4c9617d76b",
-    "_user": "69ea1b1a2e9543624c12acda",
-    "key": "qa_auto_attr_1783582941025-list",
-    "displayName": "QA Auto Attr 1783582941025-list",
-    "status": "DELETED",
-    "questionMapping": [],
-    "hide": false,
-    "isOrder": false,
-    "attributeType": "CUSTOMER",
-    "dataType": "STRING",
-    "agentAttributeMapping": {
-      "options": [],
-      "description": "Automation attribute",
-      "inputType": "SINGLE_LINE_TEXT"
-    },
-    "createdAt": "2026-07-09T07:42:21.124Z",
-    "updatedAt": "2026-07-09T07:42:21.340Z",
-    "__v": 0
-  },
-  "code": 200
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="Inbox attributes smoke › BP-TC-05337: GET /attributes/default-attributes returns default inbox attributes for the QA user @smoke @functional" classname="tests/inbox/smoke/attributes/attributes.spec.ts" time="0.155">
-<properties>
-<property name="spec-drift" value="Observed on July 9, 2026: the live E2 route is GET /inbox/attributes/default-attributes instead of the unprefixed route in the manual table.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] GET /inbox/attributes/default-attributes → 200
-[API DEBUG] GET /inbox/attributes/default-attributes response
-{
-  "success": true,
-  "message": "",
-  "data": [
-    {
-      "_id": "68964d870ace6ad9ea82818a",
-      "key": "urlsvisited",
-      "displayName": "URLs Visited",
-      "status": "ACTIVE",
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "SYSTEM",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "",
-        "inputType": "TEXT"
-      },
-      "questionMapping": [],
-      "createdAt": "2025-08-08T19:18:31.393Z",
-      "updatedAt": "2025-08-08T19:18:31.393Z",
-      "__v": 0
-    },
-    {
-      "_id": "68964d870ace6ad9ea828187",
-      "key": "instagramusername",
-      "displayName": "Instagram User name",
-      "status": "ACTIVE",
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "SYSTEM",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Instagram User name of the user",
-        "inputType": "TEXT"
-      },
-      "questionMapping": [],
-      "createdAt": "2025-08-08T19:18:31.388Z",
-      "updatedAt": "2025-08-08T19:18:31.388Z",
-      "__v": 0
-    },
-    {
-      "_id": "68964d870ace6ad9ea828184",
-      "key": "instagramname",
-      "displayName": "Instagram Name",
-      "status": "ACTIVE",
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "SYSTEM",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Instagram Name of the user",
-        "inputType": "TEXT"
-      },
-      "questionMapping": [],
-      "createdAt": "2025-08-08T19:18:31.379Z",
-      "updatedAt": "2025-08-08T19:18:31.379Z",
-      "__v": 0
-    },
-    {
-      "_id": "68964d870ace6ad9ea828181",
-      "key": "msteamsemail",
-      "displayName": "Ms Teams Email",
-      "status": "ACTIVE",
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "SYSTEM",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Ms Teams Email of the user",
-        "inputType": "TEXT"
-      },
-      "questionMapping": [],
-      "createdAt": "2025-08-08T19:18:31.373Z",
-      "updatedAt": "2025-08-08T19:18:31.373Z",
-      "__v": 0
-    },
-    {
-      "_id": "68964d870ace6ad9ea82817e",
-      "key": "msteamsname",
-      "displayName": "Ms Teams Name",
-      "status": "ACTIVE",
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "SYSTEM",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Ms Teams Name of the user",
-        "inputType": "TEXT"
-      },
-      "questionMapping": [],
-      "createdAt": "2025-08-08T19:18:31.365Z",
-      "updatedAt": "2025-08-08T19:18:31.365Z",
-      "__v": 0
-    },
-    {
-      "_id": "68964d870ace6ad9ea82817b",
-      "key": "whatsappnumber",
-      "displayName": "Whatsapp Number",
-      "status": "ACTIVE",
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "SYSTEM",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Whatsapp Number of the user",
-        "inputType": "TEXT"
-      },
-      "questionMapping": [],
-      "createdAt": "2025-08-08T19:18:31.360Z",
-      "updatedAt": "2025-08-08T19:18:31.360Z",
-      "__v": 0
-    },
-    {
-      "_id": "68964d870ace6ad9ea828178",
-      "key": "whatsappname",
-      "displayName": "Whatsapp Name",
-      "status": "ACTIVE",
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "SYSTEM",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Whatsapp Name of the user",
-        "inputType": "TEXT"
-      },
-      "questionMapping": [],
-      "createdAt": "2025-08-08T19:18:31.354Z",
-      "updatedAt": "2025-08-08T19:18:31.354Z",
-      "__v": 0
-    },
-    {
-      "_id": "68964d870ace6ad9ea828175",
-      "key": "phone",
-      "displayName": "phone",
-      "status": "ACTIVE",
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "SYSTEM",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Phone number of the user",
-        "inputType": "TEXT"
-      },
-      "questionMapping": [],
-      "createdAt": "2025-08-08T19:18:31.349Z",
-      "updatedAt": "2025-08-08T19:18:31.349Z",
-      "__v": 0
-    },
-    {
-      "_id": "68964d870ace6ad9ea828170",
-      "key": "email",
-      "displayName": "email",
-      "status": "ACTIVE",
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "SYSTEM",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Email of the user",
-        "inputType": "TEXT"
-      },
-      "questionMapping": [],
-      "createdAt": "2025-08-08T19:18:31.336Z",
-      "updatedAt": "2025-08-08T19:18:31.336Z",
-      "__v": 0
-    },
-    {
-      "_id": "68964d870ace6ad9ea82816a",
-      "key": "name",
-      "displayName": "name",
-      "status": "ACTIVE",
-      "hide": false,
-      "isOrder": false,
-      "attributeType": "SYSTEM",
-      "agentAttributeMapping": {
-        "options": [],
-        "description": "Name of the user",
-        "inputType": "TEXT"
-      },
-      "questionMapping": [],
-      "createdAt": "2025-08-08T19:18:31.285Z",
-      "updatedAt": "2025-08-08T19:18:31.285Z",
-      "__v": 0
-    }
-  ],
   "code": 200
 }
 ]]>
