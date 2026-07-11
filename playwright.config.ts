@@ -51,7 +51,7 @@ export default defineConfig({
     {
       name: 'smoke',
       testDir: 'tests',
-      testMatch: ['**/smoke/**/*.{spec.ts,js}'],
+      testMatch: ['**/smoke/**/*.{spec.ts,js}', '**/messaging/**/*.spec.ts', '**/upload/**/*.spec.ts'],
       use: {},
     },
     {

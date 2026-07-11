@@ -7,18 +7,25 @@
 
 | Service | Automated APIs Count |
 | --- | --- |
-| Bot Builder | 1 |
+| Bot Builder | 7 |
 | Inbox | 29 |
+| Integration | 7 |
 | Messaging | 2 |
 | Upload | 3 |
 | User | 63 |
-| Total | 98 |
+| Total | 111 |
 
 ## Bot Builder
 
 | Test Case ID | Test Case Description/Title | Tag | API Endpoint |
 | --- | --- | --- | --- |
+| BP-TC-03822 | GET /bots returns active bots for the authenticated user | @smoke @functional @destructive | /bots |
+| BP-TC-07565 | DELETE /bots/{id} removes the requested bot and supports follow-up verification | @smoke @functional @destructive | /bots/{id} |
 | BP-TC-20264 | GET /admin/count returns admin count data for a super-admin token | @smoke @functional | /admin/count |
+| TC-BB-SMOKE-GET-BOT-BY-ID-LIVE | GET /bots/{id} returns the current observed live error envelope for a customer-owned bot | @smoke @functional @destructive | /bots/{id} |
+| TC-BB-SMOKE-GET-BOTS-LIST | GET /bots/list returns the authenticated user bot list | @smoke @functional @destructive | /bots/list |
+| TC-BB-SMOKE-POST-BOTS | POST /bots creates a bot with the verified live contract | @smoke @functional @destructive | /bots |
+| TC-BB-SMOKE-VERIFY-INSTALLATION | GET /bots/verify/installation/{id} returns the live installation verification envelope | @smoke @functional @destructive | /bots/verify/installation/{id} |
 
 ## Inbox
 
@@ -53,6 +60,18 @@
 | BP-TC-06637 | POST /users/v2 creates or upserts an inbox user for the QA user | @smoke @functional @destructive | /users/v2 |
 | BP-TC-06705 | GET /users/whatsapp-user returns a valid response for the QA user | @smoke @functional | /users/whatsapp-user |
 | BP-TC-06774 | GET /users/{uuid} returns an inbox user by uuid for the QA user | @smoke @functional @destructive | /users/{uuid} |
+
+## Integration
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-06809 | POST /integrations/api-requests/verify-api-name validates API request name | @smoke @functional | /integrations/api-requests/verify-api-name |
+| BP-TC-06843 | POST /integrations/api-requests/verify-request verifies the external request payload | @smoke @functional | /integrations/api-requests/verify-request |
+| BP-TC-06877 | POST /integrations/api-requests/create creates an API request definition | @smoke @functional @destructive | /integrations/api-requests/create |
+| BP-TC-06911 | POST /integrations/api-requests/get-requests lists API requests | @smoke @functional | /integrations/api-requests/get-requests |
+| BP-TC-07047 | POST /integrations/api-requests/v2/get-requests lists API requests with projection | @smoke @functional | /integrations/api-requests/v2/get-requests |
+| BP-TC-07081 | GET /integrations/api-requests/get-request/{id} returns a valid response for a known API request id | @smoke @functional | /integrations/api-requests/get-request/{id} |
+| BP-TC-07218 | GET /integrations/custom-script-integration/custom-scripts lists custom scripts | @smoke @functional | /integrations/custom-script-integration/custom-scripts |
 
 ## Messaging
 
