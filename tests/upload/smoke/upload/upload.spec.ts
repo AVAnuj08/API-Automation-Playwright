@@ -6,8 +6,8 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { request as pwRequest, type APIRequestContext } from '@playwright/test';
-import { AuthHelper } from '../../../src/auth/auth-helper';
-import { test, expect } from '../../../src/core/fixtures';
+import { AuthHelper } from '../../../../src/auth/auth-helper';
+import { test, expect } from '../../../../src/core/fixtures';
 
 interface UploadEnvelope {
   success?: boolean;
