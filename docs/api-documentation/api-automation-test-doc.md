@@ -7,8 +7,67 @@
 
 | Service | Automated APIs Count |
 | --- | --- |
-| User | 65 |
-| Total | 65 |
+| Bot Builder | 1 |
+| Inbox | 29 |
+| Messaging | 2 |
+| Upload | 3 |
+| User | 63 |
+| Total | 98 |
+
+## Bot Builder
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-20264 | GET /admin/count returns admin count data for a super-admin token | @smoke @functional | /admin/count |
+
+## Inbox
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-05133 | DELETE /attributes bulk-removes inbox attributes for the QA user | @smoke @functional @destructive | /attributes |
+| BP-TC-05166 | POST /attributes creates a new inbox attribute for the QA user | @smoke @functional @destructive | /attributes |
+| BP-TC-05235 | DELETE /attributes/{id} removes an inbox attribute for the QA user | @smoke @functional @destructive | /attributes/{id} |
+| BP-TC-05302 | GET /attributes returns inbox attributes for the QA user | @smoke @functional @destructive | /attributes |
+| BP-TC-05337 | GET /attributes/default-attributes returns default inbox attributes for the QA user | @smoke @functional | /attributes/default-attributes |
+| BP-TC-05441 | POST /quick-reply creates a new quick reply for the QA user | @smoke @functional @destructive | /quick-reply |
+| BP-TC-05510 | DELETE /quick-reply/bulk-delete removes a quick reply for the QA user | @smoke @functional @destructive | /quick-reply/bulk-delete |
+| BP-TC-05544 | DELETE /quick-reply/{id} removes a quick reply for the QA user | @smoke @functional @destructive | /quick-reply/{id} |
+| BP-TC-05577 | GET /quick-reply returns quick replies for the QA user | @smoke @functional | /quick-reply |
+| BP-TC-05613 | DELETE /segments bulk-removes a segment for the QA user | @smoke @functional @destructive | /segments |
+| BP-TC-05646 | GET /segments returns segments for the QA user | @smoke @functional @destructive | /segments |
+| BP-TC-05681 | POST /segments creates a new segment for the QA user | @smoke @functional @destructive | /segments |
+| BP-TC-05750 | DELETE /tags removes a tag for the QA user | @smoke @functional @destructive | /tags |
+| BP-TC-05783 | GET /tags returns tags for the QA user | @smoke @functional @destructive | /tags |
+| BP-TC-05818 | POST /tags creates a new tag for the QA user | @smoke @functional @destructive | /tags |
+| BP-TC-05887 | DELETE /tags/v2 removes a tag for the QA user | @smoke @functional @destructive | /tags/v2 |
+| BP-TC-05954 | GET /users/export returns export records for the QA user | @smoke @functional | /users/export |
+| BP-TC-05989 | POST /users/export creates an export job for the QA user | @smoke @functional @destructive | /users/export |
+| BP-TC-06057 | POST /users/export/transcript requests an export transcript for the QA user | @smoke @functional @destructive | /users/export/transcript |
+| BP-TC-06091 | POST /users/import imports contacts for the QA user | @smoke @functional @destructive | /users/import |
+| BP-TC-06125 | POST /users/import/sync-third-party-app starts a third-party sync for the QA user | @smoke @functional @destructive | /users/import/sync-third-party-app |
+| BP-TC-06159 | POST /users/import/zoho-contact imports Zoho contacts for the QA user | @smoke @functional @destructive | /users/import/zoho-contact |
+| BP-TC-06193 | POST /users returns inbox users for the QA user | @smoke @functional | /users |
+| BP-TC-06329 | POST /users/atlas-search returns atlas-search results for the QA user | @smoke @functional | /users/atlas-search |
+| BP-TC-06397 | GET /users/bitrix-user returns a valid response for the QA user | @smoke @functional | /users/bitrix-user |
+| BP-TC-06500 | GET /users/retention-status returns a valid response for the QA user | @smoke @functional | /users/retention-status |
+| BP-TC-06637 | POST /users/v2 creates or upserts an inbox user for the QA user | @smoke @functional @destructive | /users/v2 |
+| BP-TC-06705 | GET /users/whatsapp-user returns a valid response for the QA user | @smoke @functional | /users/whatsapp-user |
+| BP-TC-06774 | GET /users/{uuid} returns an inbox user by uuid for the QA user | @smoke @functional @destructive | /users/{uuid} |
+
+## Messaging
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-09108 | GET /analytics/messages/count returns message counts for a customer bot pair | @smoke @functional | /analytics/messages/count |
+| BP-TC-09143 | GET /analytics/user/count returns chat window user counts for a customer bot pair | @smoke @functional | /analytics/user/count |
+
+## Upload
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-17344 | POST /upload uploads a media file and returns created metadata | @smoke @functional @destructive | /upload |
+| BP-TC-17378 | POST /upload/export uploads a file for export and returns created metadata | @smoke @functional @destructive | /upload/export |
+| BP-TC-17412 | POST /upload/whatsapp-media-upload uploads WhatsApp media and returns created metadata | @smoke @functional @destructive | /upload/whatsapp-media-upload |
 
 ## User
 
@@ -70,13 +129,11 @@
 | BP-TC-19714 | GET /customer/templates/{type} returns customer templates | @smoke @functional | /customer/templates/{type} |
 | BP-TC-19750 | DELETE /customer/{_id} removes a customer resource | @smoke @functional @destructive | /customer/{_id} |
 | BP-TC-19783 | GET /customer/{_id} returns customer details by id | @smoke @functional | /customer/{_id} |
-| BP-TC-19954 | GET /domains returns the domain list for a super-admin token | @smoke @functional | /domains |
-| BP-TC-19989 | POST /domains returns the create-domain status for a super-admin token | @smoke @functional | /domains |
-| BP-TC-20023 | POST /domains/delete returns the delete-domain status for a super-admin token | @smoke @functional | /domains/delete |
-| BP-TC-20057 | POST /domains/fetch-domain returns the fetch-domain status for a super-admin token | @smoke @functional | /domains/fetch-domain |
-| BP-TC-20091 | POST /domains/renew returns the renew-domain status for a super-admin token | @smoke @functional | /domains/renew |
 | BP-TC-20125 | GET /ext/get-user-token returns a token for the configured QA customer | @smoke @functional | /ext/get-user-token |
 | BP-TC-20150 | GET /ext/get-user-token must not return another user token when authenticated as QA customer | @smoke @functional @security | /ext/get-user-token |
 | BP-TC-20160 | GET /feedback returns user feedback for the authenticated customer | @smoke @functional | /feedback |
 | BP-TC-20229 | GET /feedback/agency returns agency feedback page for an agency token | @smoke @functional | /feedback/agency |
+| BP-TC-20332 | GET /auth/partner-onboarding/onboarding-does-exist checks onboarding record without authentication | @smoke @functional | /auth/partner-onboarding/onboarding-does-exist |
+| BP-TC-20469 | GET /public/uptime-monitor returns uptime monitor details without authentication | @smoke @functional | /public/uptime-monitor |
+| BP-TC-20538 | GET /table-configurations returns table configuration for contact and chat config types | @smoke @functional | /table-configurations |
 
