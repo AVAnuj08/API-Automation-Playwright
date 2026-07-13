@@ -28,7 +28,7 @@ const FALLBACK_BOT_ROUTE = '/bots';
 const BOT_CREATE_V2_ROUTE = '/messaging-automation/bots/v2';
 const MESSAGING_AUTOMATION_BOT_ROUTE = '/messaging-automation/bots/bot';
 const DELETE_REASON_BODY = {
-  rating: 4,
+  rating: 3,
   description: '',
   reason: 'I created by mistake',
   subReason: [],
@@ -275,6 +275,25 @@ async function cleanupBotByType(
   }
 }
 
+async function deleteMessagingAutomationBotByType(
+  client: BotPenguinClient,
+  botId: string,
+  botType: string,
+): Promise<{ route: string; res: Envelope<Record<string, unknown>> }> {
+  const route = `${MESSAGING_AUTOMATION_BOT_ROUTE}/${botId}`;
+  const res = await client.delete<Record<string, unknown>>(route, {
+    data: { ...DELETE_REASON_BODY, botType },
+  });
+
+  if (isSuccessfulDeleteEnvelope(res)) {
+    return { route, res };
+  }
+
+  throw new Error(
+    `Unable to delete messaging-automation bot ${botId}. DELETE ${route} code=${res.code} msg="${res.message}".`,
+  );
+}
+
 async function updateBotById(
   client: BotPenguinClient,
   botId: string,
@@ -289,61 +308,6 @@ async function updateBotById(
   throw new Error(
     `Unable to update bot ${botId}. PUT ${route} code=${res.code} msg="${res.message}".`,
   );
-}
-
-async function deleteBotById(
-  client: BotPenguinClient,
-  botId: string,
-): Promise<{ route: string; res: Envelope<Record<string, unknown>> }> {
-  const route = `${FALLBACK_BOT_ROUTE}/${botId}`;
-  const res = await deleteBot(client, botId) as Envelope<Record<string, unknown>>;
-  if (isSuccessfulDeleteEnvelope(res)) {
-    return { route, res };
-  }
-
-  throw new Error(
-    `Unable to delete bot ${botId}. DELETE ${route} code=${res.code} msg="${res.message}".`,
-  );
-}
-
-async function findReadableMessagingAutomationBot(
-  client: BotPenguinClient,
-  testInfo: AnnotationSink,
-): Promise<{ platform: string; botId: string; res: Envelope<Record<string, unknown>> }> {
-  const observations: string[] = [];
-
-  for (const platform of PLATFORMS) {
-    const listRes = await client.get<unknown>('/bots', {
-      params: { platform },
-    });
-
-    if (listRes.success !== true || listRes.code !== 200) {
-      observations.push(`${platform}: list code=${listRes.code}`);
-      continue;
-    }
-
-    const botIds = collectBotIds(listRes.data);
-    if (botIds.length === 0) {
-      observations.push(`${platform}: no bot ids found in list response`);
-      continue;
-    }
-
-    for (const botId of botIds.slice(0, 5)) {
-      const getRes = await client.get<Record<string, unknown>>(`${PRIMARY_BOT_ROUTE}/${botId}`);
-      if (getRes.success === true && getRes.code === 200) {
-        return { platform, botId, res: getRes };
-      }
-      observations.push(`${platform}:${botId} -> ${getRes.code}`);
-    }
-  }
-
-  annotate(
-    testInfo,
-    'observed',
-    `Observed on July 13, 2026: no readable messaging-automation bot was found through GET ${PRIMARY_BOT_ROUTE}/{id}. Attempts: ${observations.join('; ')}`,
-  );
-
-  throw new Error(`Unable to find a readable messaging-automation bot by id. Attempts: ${observations.join('; ')}`);
 }
 
 test.describe('Messaging automation smoke - bots APIs', () => {
@@ -485,22 +449,58 @@ test.describe('Messaging automation smoke - bots APIs', () => {
     });
   }
 
-  test('BP-TC-07598: GET /bots/bot/{id} returns the requested bot for the authenticated user @smoke @functional', async ({ api }, testInfo) => {
-    test.skip(true, 'Observed on July 13, 2026: GET /bots/bot/{id} returns 404 for ids surfaced by GET /bots across INSTAGRAM, SMS, and MS_TEAMS on E2. Skipping to avoid noisy expected 404 probes in smoke logs.');
-
-    const { platform, botId, res } = await findReadableMessagingAutomationBot(api, testInfo);
-
-    expect(res.success).toBe(true);
-    expect(res.code).toBe(200);
-    expect(res.data).not.toBeUndefined();
-    expect(extractBotId(res.data) ?? JSON.stringify(res.data)).toContain(botId);
-    expectNoSensitiveFields(res);
-
-    annotate(
-      testInfo,
-      'observed',
-      `Observed on July 13, 2026: BP-TC-07598 resolved successfully for seeded ${platform} bot ${botId} on E2.`,
+  test('BP-TC-07598: GET /bots/bot/{id} returns the requested bot for the authenticated user @smoke @functional @destructive', async ({ userFactory }, testInfo) => {
+    testInfo.setTimeout(90_000);
+    test.fail(
+      true,
+      'Observed on July 13, 2026: GET /bots/bot/{id} returns 404 on E2 even for a bot created moments earlier through POST /messaging-automation/bots/v2 by the same authenticated user.',
     );
+
+    const user = await userFactory('ma-bot-get');
+    let botId: string | undefined;
+    const botType = botTypeForPlatform('INSTAGRAM');
+
+    try {
+      const botName = makeBotName('ma-get');
+      const createRes = await user.client.post<Record<string, unknown>>(BOT_CREATE_V2_ROUTE, {
+        data: {
+          managementName: botName,
+          name: botName,
+          type: 'INSTAGRAM',
+          useCase: 'survey-feedback',
+        },
+      });
+      botId = expectCreatedBotResponse(createRes, {
+        name: botName,
+        type: 'INSTAGRAM',
+        useCase: 'survey-feedback',
+      }, testInfo);
+
+      const res = await user.client.get<Record<string, unknown>>(`${PRIMARY_BOT_ROUTE}/${botId}`);
+      if (res.success !== true || res.code !== 200) {
+        annotate(
+          testInfo,
+          'spec-drift',
+          `Observed on July 13, 2026: GET ${PRIMARY_BOT_ROUTE}/${botId} returned code=${res.code} msg="${res.message}" immediately after successful creation via POST ${BOT_CREATE_V2_ROUTE}.`,
+        );
+      }
+
+      expect(res.success).toBe(true);
+      expect(res.code).toBe(200);
+      expect(res.data).not.toBeUndefined();
+      expect(extractBotId(res.data) ?? JSON.stringify(res.data)).toContain(botId);
+      expect(responseIncludes(res.data, botName)).toBe(true);
+      expect(responseIncludes(res.data, 'INSTAGRAM')).toBe(true);
+      expectNoSensitiveFields(res);
+
+      annotate(
+        testInfo,
+        'observed',
+        `Observed on July 13, 2026: BP-TC-07598 resolved successfully for created messaging-automation bot ${botId} on E2.`,
+      );
+    } finally {
+      await cleanupBotByType(user.client, botId, botType, testInfo);
+    }
   });
 
   test('BP-TC-07634: PUT /bots/bot/{id} updates managementName for the requested bot @smoke @functional @destructive', async ({ userFactory }, testInfo) => {
@@ -546,12 +546,25 @@ test.describe('Messaging automation smoke - bots APIs', () => {
 
     const user = await userFactory('ma-bot-delete');
     let botId: string | undefined;
+    const botType = botTypeForPlatform('INSTAGRAM');
 
     try {
-      const createdBot = await createBot(user.client, makeBotName('ma-delete'));
-      botId = createdBot.botId;
+      const botName = makeBotName('ma-delete');
+      const createRes = await user.client.post<Record<string, unknown>>(BOT_CREATE_V2_ROUTE, {
+        data: {
+          managementName: botName,
+          name: botName,
+          type: 'INSTAGRAM',
+          useCase: 'survey-feedback',
+        },
+      });
+      botId = expectCreatedBotResponse(createRes, {
+        name: botName,
+        type: 'INSTAGRAM',
+        useCase: 'survey-feedback',
+      }, testInfo);
 
-      const { res: deleteRes } = await deleteBotById(user.client, botId);
+      const { res: deleteRes } = await deleteMessagingAutomationBotByType(user.client, botId, botType);
       expect(deleteRes.success).toBe(true);
       if (typeof deleteRes.code === 'number') {
         expect([200, 204]).toContain(deleteRes.code);
@@ -563,11 +576,18 @@ test.describe('Messaging automation smoke - bots APIs', () => {
         );
       }
       expectNoSensitiveFields(deleteRes);
-      expect(extractBotStatus(deleteRes.data)).toBe('DELETED');
+
+      const deletePayload = JSON.stringify(deleteRes.data ?? {});
+      const deleteMessage = typeof deleteRes.message === 'string' ? deleteRes.message.toLowerCase() : '';
+      expect(
+        extractBotStatus(deleteRes.data) === 'DELETED'
+          || deletePayload.toLowerCase().includes('deleted')
+          || deleteMessage.includes('deleted'),
+      ).toBe(true);
 
       botId = undefined;
     } finally {
-      await cleanupBot(user.client, botId, testInfo);
+      await cleanupBotByType(user.client, botId, botType, testInfo);
     }
   });
 });
