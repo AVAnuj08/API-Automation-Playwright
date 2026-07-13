@@ -11,9 +11,10 @@
 | Inbox | 29 |
 | Integration | 7 |
 | Messaging | 2 |
+| Messaging Automation | 7 |
 | Upload | 3 |
 | User | 63 |
-| Total | 111 |
+| Total | 118 |
 
 ## Bot Builder
 
@@ -79,6 +80,18 @@
 | --- | --- | --- | --- |
 | BP-TC-09108 | GET /analytics/messages/count returns message counts for a customer bot pair | @smoke @functional | /analytics/messages/count |
 | BP-TC-09143 | GET /analytics/user/count returns chat window user counts for a customer bot pair | @smoke @functional | /analytics/user/count |
+
+## Messaging Automation
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-07529 | GET /bots returns a valid ${platform} bot list for the authenticated user | @smoke @functional | /bots |
+| BP-TC-07565 | DELETE /bots/bot/{id} removes the requested bot and supports follow-up verification | @smoke @functional @destructive | /bots/bot/{id} |
+| BP-TC-07598 | GET /bots/bot/{id} returns the requested bot for the authenticated user | @smoke @functional | /bots/bot/{id} |
+| BP-TC-07634 | PUT /bots/bot/{id} updates managementName for the requested bot | @smoke @functional @destructive | /bots/bot/{id} |
+| BP-TC-07906 | DELETE /broadcasts removes a created broadcast for the social-bot user | @smoke @functional @destructive | /broadcasts |
+| BP-TC-07939 | POST /broadcasts creates a broadcast for the social-bot user | @smoke @functional @destructive | /broadcasts |
+| BP-TC-08008 | GET /broadcasts/{botId} returns a valid broadcast list for the social-bot user | @smoke @functional | /broadcasts/{botId} |
 
 ## Upload
 
