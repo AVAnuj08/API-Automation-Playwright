@@ -95,6 +95,9 @@
 | BP-TC-07906 | DELETE /broadcasts removes a created broadcast for the social-bot user | @smoke @functional @destructive | /broadcasts |
 | BP-TC-07939 | POST /broadcasts creates a broadcast for the social-bot user | @smoke @functional @destructive | /broadcasts |
 | BP-TC-08008 | GET /broadcasts/{botId} returns a valid broadcast list for the social-bot user | @smoke @functional | /broadcasts/{botId} |
+| BP-TC-08044 | DELETE /drips removes a created drip for the social-bot user | @smoke @functional @destructive | /drips |
+| BP-TC-08077 | POST /drips creates a drip campaign for the social-bot user | @smoke @functional @destructive | /drips |
+| BP-TC-08111 | GET /drips/{botId} returns a valid drip list for the social-bot user | @smoke @functional | /drips/{botId} |
 
 ## Upload
 

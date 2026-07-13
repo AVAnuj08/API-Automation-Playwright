@@ -1,518 +1,417 @@
-<testsuites id="" name="" tests="7" failures="0" skipped="0" errors="0" time="6.623581">
-<testsuite name="tests/integration/smoke/api-requests/api-requests.spec.ts" timestamp="2026-07-11T12:16:41.364Z" hostname="smoke" tests="7" failures="0" skipped="0" time="6.202" errors="0">
-<testcase name="Integration Service - API requests smoke tests › BP-TC-06809: POST /integrations/api-requests/verify-api-name validates API request name @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.691">
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="1.9445569999999999">
+<testsuite name="tests/messaging-automation/smoke/drips/drips.spec.ts" timestamp="2026-07-13T12:13:31.814Z" hostname="smoke" tests="3" failures="0" skipped="0" time="1.582" errors="0">
+<testcase name="Messaging automation smoke - drips APIs › BP-TC-08111: GET /drips/{botId} returns a valid drip list for the social-bot user @smoke @functional" classname="tests/messaging-automation/smoke/drips/drips.spec.ts" time="0.524">
 <properties>
-<property name="spec-drift" value="Manual case BP-TC-06809 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on POST /integrations/api-requests/verify-api-name.">
+<property name="observed" value="Cleanup deleted drips: 6a54d66c68fe311bb39ec7ea.">
 </property>
 </properties>
 <system-out>
 <![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /integrations/api-requests/verify-api-name -> 200
-[API DEBUG] POST /integrations/api-requests/verify-api-name
-{
-  "success": true,
-  "message": "",
-  "meta": ""
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-06843: POST /integrations/api-requests/verify-request verifies the external request payload @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="4.684">
-<properties>
-<property name="spec-drift" value="Manual case BP-TC-06843 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on POST /integrations/api-requests/verify-request.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /integrations/api-requests/verify-request -> 200
-[API DEBUG] POST /integrations/api-requests/verify-request
+[API] POST /whatsapp-automation/drips → 200
+[API DEBUG] POST /whatsapp-automation/drips response
 {
   "success": true,
   "message": "",
   "data": {
-    "userId": 1,
-    "id": 1,
-    "title": "delectus aut autem",
-    "completed": false
-  },
-  "meta": ""
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-06877: POST /integrations/api-requests/create creates an API request definition @smoke @functional @destructive" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.166">
-<properties>
-<property name="spec-drift" value="Manual case BP-TC-06877 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on POST /integrations/api-requests/create.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /integrations/api-requests/create -> 200
-[API DEBUG] POST /integrations/api-requests/create
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "advancedOptions": {
-      "renderAsFile": false
-    },
-    "_id": "6a52342f738e9d1f0e7c9862",
-    "_customer": "69ea1b1a2e9543624c12acda",
-    "name": "Create Lead API 1783772207073",
-    "url": "https://jsonplaceholder.typicode.com/posts",
-    "method": "POST",
-    "params": [],
-    "headers": [],
-    "manageResponse": [],
-    "createdAt": "2026-07-11T12:16:47.263Z",
-    "updatedAt": "2026-07-11T12:16:47.263Z",
+    "_customer": "64b6b799ffb824ac92fb5af9",
+    "_bot": "68b0648e49129ce635244fbc",
+    "name": "qa-drip-list-1783944812114",
+    "status": "ACTIVE",
+    "appliedOn": "SEGMENT",
+    "configuredCustomRules": [],
+    "configuredCustomExitRules": [],
+    "exitRuleType": "COMPLETION",
+    "startDate": "2026-07-13T12:18:32.114Z",
+    "sendTemplateAfter": [
+      {
+        "frequencyType": "MINUTES",
+        "sentAfter": 1,
+        "_template": "68b068d63c7e1b10f19babc8",
+        "dynamicTemplateParams": {
+          "body": [],
+          "header": [],
+          "carousalCards": [],
+          "button": []
+        },
+        "isTemplateDynamic": false
+      }
+    ],
+    "_segment": "685ad56b27c1d44b39d08ab5",
+    "_id": "6a54d66c68fe311bb39ec7ea",
+    "createdAt": "2026-07-13T12:13:32.403Z",
+    "updatedAt": "2026-07-13T12:13:32.403Z",
     "__v": 0
-  },
-  "meta": ""
+  }
 }
-]]>
-</system-out>
-</testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-06911: POST /integrations/api-requests/get-requests lists API requests @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.15">
-<properties>
-<property name="spec-drift" value="Manual case BP-TC-06911 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on POST /integrations/api-requests/get-requests.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /integrations/api-requests/get-requests -> 200
-[API DEBUG] POST /integrations/api-requests/get-requests
+[API] GET /whatsapp-automation/drips/68b0648e49129ce635244fbc → 200
+[API DEBUG] GET /whatsapp-automation/drips/68b0648e49129ce635244fbc response
 {
   "success": true,
   "message": "",
   "data": [
     {
-      "_id": "6a52342f738e9d1f0e7c9862",
-      "advancedOptions": {
-        "renderAsFile": false
-      },
-      "_customer": "69ea1b1a2e9543624c12acda",
-      "name": "Create Lead API 1783772207073",
-      "url": "https://jsonplaceholder.typicode.com/posts",
-      "method": "POST",
-      "params": [],
-      "headers": [],
-      "manageResponse": [],
-      "createdAt": "2026-07-11T12:16:47.263Z",
-      "updatedAt": "2026-07-11T12:16:47.263Z",
+      "_id": "6a54d66c68fe311bb39ec7ea",
+      "_customer": "64b6b799ffb824ac92fb5af9",
+      "_bot": "68b0648e49129ce635244fbc",
+      "name": "qa-drip-list-1783944812114",
+      "status": "ACTIVE",
+      "appliedOn": "SEGMENT",
+      "configuredCustomRules": [],
+      "configuredCustomExitRules": [],
+      "exitRuleType": "COMPLETION",
+      "startDate": "2026-07-13T12:18:32.114Z",
+      "sendTemplateAfter": [
+        {
+          "frequencyType": "MINUTES",
+          "sentAfter": 1,
+          "_template": "68b068d63c7e1b10f19babc8",
+          "dynamicTemplateParams": {
+            "body": [],
+            "header": [],
+            "carousalCards": [],
+            "button": []
+          },
+          "isTemplateDynamic": false
+        }
+      ],
+      "_segment": "685ad56b27c1d44b39d08ab5",
+      "createdAt": "2026-07-13T12:13:32.403Z",
+      "updatedAt": "2026-07-13T12:13:32.403Z",
       "__v": 0
     },
     {
-      "_id": "6a523323738e9dd7467c9850",
-      "advancedOptions": {
-        "renderAsFile": false
-      },
-      "_customer": "69ea1b1a2e9543624c12acda",
-      "name": "Create Lead API 1783771939727",
-      "url": "https://jsonplaceholder.typicode.com/posts",
-      "method": "POST",
-      "params": [],
-      "headers": [],
-      "manageResponse": [],
-      "createdAt": "2026-07-11T12:12:19.903Z",
-      "updatedAt": "2026-07-11T12:12:19.903Z",
+      "_id": "68dbb896e6f252011319d2aa",
+      "_customer": "64b6b799ffb824ac92fb5af9",
+      "_bot": "68b0648e49129ce635244fbc",
+      "name": "marketing message drip",
+      "status": "ACTIVE",
+      "appliedOn": "SEGMENT",
+      "configuredCustomRules": [],
+      "startDate": "2025-09-30T11:03:36.000Z",
+      "sendTemplateAfter": [
+        {
+          "frequencyType": "MINUTES",
+          "sentAfter": 1,
+          "_template": "68b068d63c7e1b10f19babcf",
+          "dynamicTemplateParams": {
+            "body": [],
+            "header": [],
+            "carousalCards": [],
+            "button": []
+          },
+          "isTemplateDynamic": false
+        },
+        {
+          "frequencyType": "MINUTES",
+          "sentAfter": 5,
+          "_template": "68b068d63c7e1b10f19babe3",
+          "dynamicTemplateParams": {
+            "body": [
+              {
+                "title": "{{1}}",
+                "type": "text",
+                "value": "whatsappname",
+                "fileName": "",
+                "dynamicInput": "abc"
+              },
+              {
+                "title": "{{2}}",
+                "type": "text",
+                "value": "whatsappname",
+                "fileName": "",
+                "dynamicInput": "abc"
+              }
+            ],
+            "header": [],
+            "button": [
+              {
+                "title": "https://botpenguin.com/{{1}}",
+                "type": "text",
+                "value": "whatsappname",
+                "fileName": "",
+                "dynamicInput": "abc",
+                "sub_type": "URL"
+              }
+            ],
+            "carousalCards": []
+          },
+          "isTemplateDynamic": true
+        }
+      ],
+      "_segment": "68db87538255e59ab2969734",
+      "createdAt": "2025-09-30T11:01:42.698Z",
+      "updatedAt": "2025-09-30T11:01:42.698Z",
       "__v": 0
     },
     {
-      "_id": "6a5232e6738e9d142f7c9844",
-      "advancedOptions": {
-        "renderAsFile": false
-      },
-      "_customer": "69ea1b1a2e9543624c12acda",
-      "name": "Create Lead API 1783771877253",
-      "url": "https://jsonplaceholder.typicode.com/posts",
-      "method": "POST",
-      "params": [],
-      "headers": [],
-      "manageResponse": [],
-      "createdAt": "2026-07-11T12:11:18.941Z",
-      "updatedAt": "2026-07-11T12:11:18.941Z",
-      "__v": 0
-    },
-    {
-      "_id": "6a523275738e9d720e7c983b",
-      "advancedOptions": {
-        "renderAsFile": false
-      },
-      "_customer": "69ea1b1a2e9543624c12acda",
-      "name": "Create Lead API 1783771760060",
-      "url": "https://jsonplaceholder.typicode.com/posts",
-      "method": "POST",
-      "params": [],
-      "headers": [],
-      "manageResponse": [],
-      "createdAt": "2026-07-11T12:09:25.476Z",
-      "updatedAt": "2026-07-11T12:09:25.476Z",
-      "__v": 0
-    },
-    {
-      "_id": "6a523246738e9d73b97c9833",
-      "advancedOptions": {
-        "renderAsFile": false
-      },
-      "_customer": "69ea1b1a2e9543624c12acda",
-      "name": "Create Lead API 1783771718125",
-      "url": "https://jsonplaceholder.typicode.com/posts",
-      "method": "POST",
-      "params": [],
-      "headers": [],
-      "manageResponse": [],
-      "createdAt": "2026-07-11T12:08:38.249Z",
-      "updatedAt": "2026-07-11T12:08:38.249Z",
+      "_id": "68dbadd2e6f252011319ce9b",
+      "_customer": "64b6b799ffb824ac92fb5af9",
+      "_bot": "68b0648e49129ce635244fbc",
+      "name": "a1",
+      "status": "ACTIVE",
+      "appliedOn": "SEGMENT",
+      "configuredCustomRules": [],
+      "startDate": "2025-09-30T10:17:25.000Z",
+      "sendTemplateAfter": [
+        {
+          "frequencyType": "MINUTES",
+          "sentAfter": 1,
+          "_template": "68c842b779ca6082c302d3de",
+          "dynamicTemplateParams": {
+            "body": [
+              {
+                "title": "{{1}}",
+                "type": "text",
+                "value": "whatsappname",
+                "fileName": "",
+                "dynamicInput": "abc"
+              }
+            ],
+            "header": [],
+            "button": [
+              {
+                "title": "https://www.whatsapp.com/otp/code/?otp_type=COPY_CODE&code_expiration_minutes=5&code=otp{{1}}",
+                "type": "text",
+                "value": "whatsappname",
+                "fileName": "",
+                "dynamicInput": "abc",
+                "sub_type": "URL"
+              }
+            ],
+            "carousalCards": []
+          },
+          "isTemplateDynamic": true
+        }
+      ],
+      "_segment": "68db87538255e59ab2969734",
+      "createdAt": "2025-09-30T10:15:46.502Z",
+      "updatedAt": "2025-09-30T10:15:46.502Z",
       "__v": 0
     }
-  ],
-  "meta": ""
+  ]
+}
+[API] DELETE /whatsapp-automation/drips → 200
+[API DEBUG] DELETE /whatsapp-automation/drips response
+{
+  "success": true,
+  "message": ""
 }
 ]]>
 </system-out>
 </testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-07047: POST /integrations/api-requests/v2/get-requests lists API requests with projection @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.165">
+<testcase name="Messaging automation smoke - drips APIs › BP-TC-08077: POST /drips creates a drip campaign for the social-bot user @smoke @functional @destructive" classname="tests/messaging-automation/smoke/drips/drips.spec.ts" time="0.417">
 <properties>
-<property name="spec-drift" value="Manual case BP-TC-07047 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on POST /integrations/api-requests/v2/get-requests.">
+<property name="observed" value="Cleanup deleted drips: 6a54d66c68fe311bb39ec7f8.">
 </property>
 </properties>
 <system-out>
 <![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /integrations/api-requests/v2/get-requests -> 200
-[API DEBUG] POST /integrations/api-requests/v2/get-requests
+[API] POST /whatsapp-automation/drips → 200
+[API DEBUG] POST /whatsapp-automation/drips response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_customer": "64b6b799ffb824ac92fb5af9",
+    "_bot": "68b0648e49129ce635244fbc",
+    "name": "qa-drip-1783944812638",
+    "status": "ACTIVE",
+    "appliedOn": "SEGMENT",
+    "configuredCustomRules": [],
+    "configuredCustomExitRules": [],
+    "exitRuleType": "COMPLETION",
+    "startDate": "2026-07-13T12:18:32.638Z",
+    "sendTemplateAfter": [
+      {
+        "frequencyType": "MINUTES",
+        "sentAfter": 1,
+        "_template": "68b068d63c7e1b10f19babc8",
+        "dynamicTemplateParams": {
+          "body": [],
+          "header": [],
+          "carousalCards": [],
+          "button": []
+        },
+        "isTemplateDynamic": false
+      }
+    ],
+    "_segment": "685ad56b27c1d44b39d08ab5",
+    "_id": "6a54d66c68fe311bb39ec7f8",
+    "createdAt": "2026-07-13T12:13:32.840Z",
+    "updatedAt": "2026-07-13T12:13:32.840Z",
+    "__v": 0
+  }
+}
+[API] DELETE /whatsapp-automation/drips → 200
+[API DEBUG] DELETE /whatsapp-automation/drips response
+{
+  "success": true,
+  "message": ""
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Messaging automation smoke - drips APIs › BP-TC-08044: DELETE /drips removes a created drip for the social-bot user @smoke @functional @destructive" classname="tests/messaging-automation/smoke/drips/drips.spec.ts" time="0.641">
+<system-out>
+<![CDATA[[AUTH] POST /auth/login -> 200
+[API] POST /whatsapp-automation/drips → 200
+[API DEBUG] POST /whatsapp-automation/drips response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "_customer": "64b6b799ffb824ac92fb5af9",
+    "_bot": "68b0648e49129ce635244fbc",
+    "name": "qa-drip-delete-1783944813067",
+    "status": "ACTIVE",
+    "appliedOn": "SEGMENT",
+    "configuredCustomRules": [],
+    "configuredCustomExitRules": [],
+    "exitRuleType": "COMPLETION",
+    "startDate": "2026-07-13T12:18:33.067Z",
+    "sendTemplateAfter": [
+      {
+        "frequencyType": "MINUTES",
+        "sentAfter": 1,
+        "_template": "68b068d63c7e1b10f19babc8",
+        "dynamicTemplateParams": {
+          "body": [],
+          "header": [],
+          "carousalCards": [],
+          "button": []
+        },
+        "isTemplateDynamic": false
+      }
+    ],
+    "_segment": "685ad56b27c1d44b39d08ab5",
+    "_id": "6a54d66d68fe311bb39ec805",
+    "createdAt": "2026-07-13T12:13:33.308Z",
+    "updatedAt": "2026-07-13T12:13:33.308Z",
+    "__v": 0
+  }
+}
+[API] DELETE /whatsapp-automation/drips → 200
+[API DEBUG] DELETE /whatsapp-automation/drips response
+{
+  "success": true,
+  "message": ""
+}
+[API] GET /whatsapp-automation/drips/68b0648e49129ce635244fbc → 200
+[API DEBUG] GET /whatsapp-automation/drips/68b0648e49129ce635244fbc response
 {
   "success": true,
   "message": "",
   "data": [
     {
-      "_id": "6a523246738e9d73b97c9833",
-      "name": "Create Lead API 1783771718125"
-    },
-    {
-      "_id": "6a523275738e9d720e7c983b",
-      "name": "Create Lead API 1783771760060"
-    },
-    {
-      "_id": "6a5232e6738e9d142f7c9844",
-      "name": "Create Lead API 1783771877253"
-    },
-    {
-      "_id": "6a523323738e9dd7467c9850",
-      "name": "Create Lead API 1783771939727"
-    },
-    {
-      "_id": "6a52342f738e9d1f0e7c9862",
-      "name": "Create Lead API 1783772207073"
-    }
-  ],
-  "meta": ""
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-07081: GET /integrations/api-requests/get-request/{id} returns a valid response for a known API request id @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.179">
-<properties>
-<property name="spec-drift" value="Manual case BP-TC-07081 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on GET /integrations/api-requests/get-request/6a522876738e9d82797c97f9.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] GET /integrations/api-requests/get-request/6a522876738e9d82797c97f9 -> 200
-[API DEBUG] GET /integrations/api-requests/get-request/6a522876738e9d82797c97f9
-{
-  "success": true,
-  "message": "",
-  "meta": ""
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-07218: GET /integrations/custom-script-integration/custom-scripts lists custom scripts @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.167">
-<properties>
-<property name="spec-drift" value="Manual case BP-TC-07218 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on GET /integrations/custom-script-integration/custom-scripts.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] GET /integrations/custom-script-integration/custom-scripts -> 200
-[API DEBUG] GET /integrations/custom-script-integration/custom-scripts
-{
-  "success": true,
-  "message": "",
-  "data": [
-    {
-      "_id": "661fb586477c811bb02f2a07",
+      "_id": "68dbb896e6f252011319d2aa",
+      "_customer": "64b6b799ffb824ac92fb5af9",
+      "_bot": "68b0648e49129ce635244fbc",
+      "name": "marketing message drip",
       "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "HotJar",
-      "script": "<!-- Hotjar Tracking Code for https://dev.botpenguin.us/home -->\n<script>\n    (function(h,o,t,j,a,r){\n        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};\n        h._hjSettings={hjid:3930243,hjsv:6};\n        a=o.getElementsByTagName('head')[0];\n        r=o.createElement('script');r.async=1;\n        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;\n        a.appendChild(r);\n    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');\n</script>",
-      "createdAt": "2024-04-17T11:41:58.163Z",
-      "updatedAt": "2024-04-17T11:41:58.163Z",
+      "appliedOn": "SEGMENT",
+      "configuredCustomRules": [],
+      "startDate": "2025-09-30T11:03:36.000Z",
+      "sendTemplateAfter": [
+        {
+          "frequencyType": "MINUTES",
+          "sentAfter": 1,
+          "_template": "68b068d63c7e1b10f19babcf",
+          "dynamicTemplateParams": {
+            "body": [],
+            "header": [],
+            "carousalCards": [],
+            "button": []
+          },
+          "isTemplateDynamic": false
+        },
+        {
+          "frequencyType": "MINUTES",
+          "sentAfter": 5,
+          "_template": "68b068d63c7e1b10f19babe3",
+          "dynamicTemplateParams": {
+            "body": [
+              {
+                "title": "{{1}}",
+                "type": "text",
+                "value": "whatsappname",
+                "fileName": "",
+                "dynamicInput": "abc"
+              },
+              {
+                "title": "{{2}}",
+                "type": "text",
+                "value": "whatsappname",
+                "fileName": "",
+                "dynamicInput": "abc"
+              }
+            ],
+            "header": [],
+            "button": [
+              {
+                "title": "https://botpenguin.com/{{1}}",
+                "type": "text",
+                "value": "whatsappname",
+                "fileName": "",
+                "dynamicInput": "abc",
+                "sub_type": "URL"
+              }
+            ],
+            "carousalCards": []
+          },
+          "isTemplateDynamic": true
+        }
+      ],
+      "_segment": "68db87538255e59ab2969734",
+      "createdAt": "2025-09-30T11:01:42.698Z",
+      "updatedAt": "2025-09-30T11:01:42.698Z",
       "__v": 0
     },
     {
-      "_id": "661fb45c477c811bb02f2a01",
-      "status": "INACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "bp script",
-      "script": "<script id=\"messenger-widget-b\" src=\"https://cdn.botpenguin.com/website-bot.js\" defer>6618eb8dbdd87064ab7374fa,5fed38e56fb193dcc6c933f5</script>",
-      "createdAt": "2024-04-17T11:37:00.333Z",
-      "updatedAt": "2024-04-18T08:03:47.750Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa76a477c811bb02f29fa",
+      "_id": "68dbadd2e6f252011319ce9b",
+      "_customer": "64b6b799ffb824ac92fb5af9",
+      "_bot": "68b0648e49129ce635244fbc",
+      "name": "a1",
       "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 28",
-      "script": "test 28",
-      "createdAt": "2024-04-17T10:41:46.148Z",
-      "updatedAt": "2024-04-17T10:41:46.148Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa75f477c811bb02f29f8",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 26",
-      "script": "test 26",
-      "createdAt": "2024-04-17T10:41:35.318Z",
-      "updatedAt": "2024-04-17T10:41:35.318Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa739477c811bb02f29f6",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 25",
-      "script": "test 25",
-      "createdAt": "2024-04-17T10:40:57.442Z",
-      "updatedAt": "2024-04-17T10:40:57.442Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa72f477c811bb02f29f4",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 24",
-      "script": "test 24",
-      "createdAt": "2024-04-17T10:40:47.910Z",
-      "updatedAt": "2024-04-17T10:40:47.910Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa727477c811bb02f29f2",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 23",
-      "script": "test23",
-      "createdAt": "2024-04-17T10:40:39.944Z",
-      "updatedAt": "2024-04-17T10:40:39.944Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa71f477c811bb02f29f0",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 22",
-      "script": "test 22",
-      "createdAt": "2024-04-17T10:40:31.126Z",
-      "updatedAt": "2024-04-17T10:40:31.126Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa717477c811bb02f29ee",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 21",
-      "script": "test 21",
-      "createdAt": "2024-04-17T10:40:23.380Z",
-      "updatedAt": "2024-04-17T10:40:23.380Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa70f477c811bb02f29ec",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 20",
-      "script": "test 20",
-      "createdAt": "2024-04-17T10:40:15.786Z",
-      "updatedAt": "2024-04-17T10:40:15.786Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa706477c811bb02f29ea",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 19",
-      "script": "test19",
-      "createdAt": "2024-04-17T10:40:06.379Z",
-      "updatedAt": "2024-04-17T10:40:06.379Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6fa477c811bb02f29e8",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 18",
-      "script": "test 18",
-      "createdAt": "2024-04-17T10:39:54.977Z",
-      "updatedAt": "2024-04-17T10:39:54.977Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6ec477c811bb02f29e6",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 17",
-      "script": "test 17",
-      "createdAt": "2024-04-17T10:39:40.990Z",
-      "updatedAt": "2024-04-17T10:39:40.990Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6e6477c811bb02f29e4",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 16",
-      "script": "test 16",
-      "createdAt": "2024-04-17T10:39:34.005Z",
-      "updatedAt": "2024-04-17T10:39:34.005Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6df477c811bb02f29e2",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 15",
-      "script": "test 15",
-      "createdAt": "2024-04-17T10:39:27.488Z",
-      "updatedAt": "2024-04-17T10:39:27.488Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6d7477c811bb02f29e0",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 14",
-      "script": "test 14",
-      "createdAt": "2024-04-17T10:39:19.826Z",
-      "updatedAt": "2024-04-17T10:39:19.826Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6d0477c811bb02f29de",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 13",
-      "script": "test",
-      "createdAt": "2024-04-17T10:39:12.475Z",
-      "updatedAt": "2024-04-17T10:39:12.475Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6ca477c811bb02f29dc",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 12",
-      "script": "test 12",
-      "createdAt": "2024-04-17T10:39:06.809Z",
-      "updatedAt": "2024-04-17T10:39:06.809Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6c4477c811bb02f29da",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "Test 11",
-      "script": "testg 11",
-      "createdAt": "2024-04-17T10:39:00.327Z",
-      "updatedAt": "2024-04-17T10:39:00.327Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6bc477c811bb02f29d8",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 10",
-      "script": "test 10",
-      "createdAt": "2024-04-17T10:38:52.959Z",
-      "updatedAt": "2024-04-17T10:38:52.959Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6a2477c811bb02f29d2",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 7",
-      "script": "test 7",
-      "createdAt": "2024-04-17T10:38:26.903Z",
-      "updatedAt": "2024-04-17T10:38:26.903Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa697477c811bb02f29d0",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 5",
-      "script": "test 6",
-      "createdAt": "2024-04-17T10:38:15.711Z",
-      "updatedAt": "2024-04-17T10:38:15.711Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa68d477c811bb02f29ce",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "testv 4",
-      "script": "test 4",
-      "createdAt": "2024-04-17T10:38:05.656Z",
-      "updatedAt": "2024-04-17T10:38:05.656Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa679477c811bb02f29cc",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 3",
-      "script": "test 3",
-      "createdAt": "2024-04-17T10:37:45.844Z",
-      "updatedAt": "2024-04-17T10:37:45.844Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa66d477c811bb02f29ca",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 2",
-      "script": "test 2",
-      "createdAt": "2024-04-17T10:37:33.168Z",
-      "updatedAt": "2024-04-17T10:37:33.168Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa662477c811bb02f29c8",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "Test 1",
-      "script": "test 1 script",
-      "createdAt": "2024-04-17T10:37:22.877Z",
-      "updatedAt": "2024-04-17T10:37:22.877Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa61d477c811bb02f29be",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "asdmjhkgjehadsfahewshdfhhsdfKKASDSDFHJDS",
-      "script": "SDHJAUYGFJKASJHDFKJASDHFHKHSDFHKJKASDKJFHKAHSKDFKHKSADHFHKASHKDFHHSAKDHFKHKSADHFKASDKJFHKJSAHDFKJHASKJFHKJSAHDFKJHSDKJFHAHSDKFKJSFHKJSDHFKJSADHFKJHSADKFHASDKJFHKJSADHFKJSADHFKJHSDFKJHSDKJFHKJSDHKJDSHFKJHSADKJHDSFKJHKJDSHFKDJSAFHJKFSDHKJHASDF",
-      "createdAt": "2024-04-17T10:36:13.570Z",
-      "updatedAt": "2024-04-17T10:36:33.989Z",
+      "appliedOn": "SEGMENT",
+      "configuredCustomRules": [],
+      "startDate": "2025-09-30T10:17:25.000Z",
+      "sendTemplateAfter": [
+        {
+          "frequencyType": "MINUTES",
+          "sentAfter": 1,
+          "_template": "68c842b779ca6082c302d3de",
+          "dynamicTemplateParams": {
+            "body": [
+              {
+                "title": "{{1}}",
+                "type": "text",
+                "value": "whatsappname",
+                "fileName": "",
+                "dynamicInput": "abc"
+              }
+            ],
+            "header": [],
+            "button": [
+              {
+                "title": "https://www.whatsapp.com/otp/code/?otp_type=COPY_CODE&code_expiration_minutes=5&code=otp{{1}}",
+                "type": "text",
+                "value": "whatsappname",
+                "fileName": "",
+                "dynamicInput": "abc",
+                "sub_type": "URL"
+              }
+            ],
+            "carousalCards": []
+          },
+          "isTemplateDynamic": true
+        }
+      ],
+      "_segment": "68db87538255e59ab2969734",
+      "createdAt": "2025-09-30T10:15:46.502Z",
+      "updatedAt": "2025-09-30T10:15:46.502Z",
       "__v": 0
     }
-  ],
-  "meta": ""
+  ]
 }
 ]]>
 </system-out>
