@@ -89,6 +89,9 @@
 | BP-TC-07565 | DELETE /bots/bot/{id} removes the requested bot and supports follow-up verification | @smoke @functional @destructive | /bots/bot/{id} |
 | BP-TC-07598 | GET /bots/bot/{id} returns the requested bot for the authenticated user | @smoke @functional | /bots/bot/{id} |
 | BP-TC-07634 | PUT /bots/bot/{id} updates managementName for the requested bot | @smoke @functional @destructive | /bots/bot/{id} |
+| BP-TC-07701 | POST /bots/create-instagram-bot-v2 creates an Instagram bot via the v2 route | @smoke @functional @destructive | /messaging-automation/bots/v2 |
+| BP-TC-07735 | POST /bots/create-msteams-bot creates an MS Teams bot via the v2 route | @smoke @functional @destructive | /messaging-automation/bots/v2 |
+| BP-TC-07769 | POST /bots/create-sms-bot creates an SMS bot via the v2 route | @smoke @functional @destructive | /messaging-automation/bots/v2 |
 | BP-TC-07906 | DELETE /broadcasts removes a created broadcast for the social-bot user | @smoke @functional @destructive | /broadcasts |
 | BP-TC-07939 | POST /broadcasts creates a broadcast for the social-bot user | @smoke @functional @destructive | /broadcasts |
 | BP-TC-08008 | GET /broadcasts/{botId} returns a valid broadcast list for the social-bot user | @smoke @functional | /broadcasts/{botId} |
@@ -168,4 +171,3 @@
 | BP-TC-20332 | GET /auth/partner-onboarding/onboarding-does-exist checks onboarding record without authentication | @smoke @functional | /auth/partner-onboarding/onboarding-does-exist |
 | BP-TC-20469 | GET /public/uptime-monitor returns uptime monitor details without authentication | @smoke @functional | /public/uptime-monitor |
 | BP-TC-20538 | GET /table-configurations returns table configuration for contact and chat config types | @smoke @functional | /table-configurations |
-
