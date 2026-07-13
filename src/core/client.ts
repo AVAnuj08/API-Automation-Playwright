@@ -6,7 +6,7 @@
  *  - Parse JSON responses into the standard BotPenguin envelope
  *    { success: boolean; message: string; code: number; data: T; meta?: unknown }.
  *  - Provide assertOk() to hard-fail when HTTP status or envelope.success is wrong.
- *  - Log method + path + status (never the token value).
+ *  - Log method + path + status and the sanitised response body (never the token value).
  */
 
 import type { APIRequestContext, APIResponse } from '@playwright/test';
@@ -80,6 +80,11 @@ export class BotPenguinClient {
     console.log(`[API] ${method.toUpperCase()} ${path} → ${status}`);
   }
 
+  private logEnvelope(method: string, path: string, body: unknown): void {
+    console.log(`[API DEBUG] ${method.toUpperCase()} ${path} response`);
+    console.log(JSON.stringify(this.redactForLogs(body), null, 2));
+  }
+
   redactForLogs<T>(value: T): T {
     return sanitizeForLogs(value);
   }
@@ -98,6 +103,7 @@ export class BotPenguinClient {
   private async parseEnvelope<T>(response: APIResponse, path: string, method: string): Promise<Envelope<T>> {
     this.log(method, path, response.status());
     const body = await response.json() as Envelope<T>;
+    this.logEnvelope(method, path, body);
     return body;
   }
 

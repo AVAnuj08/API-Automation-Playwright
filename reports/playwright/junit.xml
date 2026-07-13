@@ -1,517 +1,2574 @@
-<testsuites id="" name="" tests="7" failures="0" skipped="0" errors="0" time="6.623581">
-<testsuite name="tests/integration/smoke/api-requests/api-requests.spec.ts" timestamp="2026-07-11T12:16:41.364Z" hostname="smoke" tests="7" failures="0" skipped="0" time="6.202" errors="0">
-<testcase name="Integration Service - API requests smoke tests › BP-TC-06809: POST /integrations/api-requests/verify-api-name validates API request name @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.691">
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="10.377353000000001">
+<testsuite name="tests/messaging-automation/smoke/flows/flows.spec.ts" timestamp="2026-07-13T12:54:42.381Z" hostname="smoke" tests="6" failures="0" skipped="0" time="9.963" errors="0">
+<testcase name="Messaging automation smoke - flows APIs › BP-TC-08216: GET /flows/bot/{id} returns the flows for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="2.125">
 <properties>
-<property name="spec-drift" value="Manual case BP-TC-06809 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on POST /integrations/api-requests/verify-api-name.">
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: GET /messaging-automation/flows/bot/{id} returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: GET /messaging-automation/flows/bot/{id} returns a bare data array on E2 without the pagination metadata described in the manual matrix.">
 </property>
 </properties>
 <system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /integrations/api-requests/verify-api-name -> 200
-[API DEBUG] POST /integrations/api-requests/verify-api-name
-{
-  "success": true,
-  "message": "",
-  "meta": ""
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-06843: POST /integrations/api-requests/verify-request verifies the external request payload @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="4.684">
-<properties>
-<property name="spec-drift" value="Manual case BP-TC-06843 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on POST /integrations/api-requests/verify-request.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /integrations/api-requests/verify-request -> 200
-[API DEBUG] POST /integrations/api-requests/verify-request
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer response
 {
   "success": true,
   "message": "",
   "data": {
-    "userId": 1,
-    "id": 1,
-    "title": "delectus aut autem",
-    "completed": false
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a54e013681562cb765cae7b",
+    "_parent": "6a54e01268156203045cae79",
+    "username": "qa-auto-ma-flow-get-1783947282688-1@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-13T12:54:43.035Z",
+    "updatedAt": "2026-07-13T12:54:43.035Z",
+    "__v": 0,
+    "onboard": true
   },
+  "code": 201,
   "meta": ""
 }
-]]>
-</system-out>
-</testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-06877: POST /integrations/api-requests/create creates an API request definition @smoke @functional @destructive" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.166">
-<properties>
-<property name="spec-drift" value="Manual case BP-TC-06877 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on POST /integrations/api-requests/create.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /integrations/api-requests/create -> 200
-[API DEBUG] POST /integrations/api-requests/create
+[AUTH] POST /auth/login -> 200
+[API] POST /messaging-automation/bots/v2 → 200
+[API DEBUG] POST /messaging-automation/bots/v2 response
 {
   "success": true,
-  "message": "",
+  "message": "Success",
   "data": {
-    "advancedOptions": {
-      "renderAsFile": false
+    "_id": "6a54e01343133590f5824d6a",
+    "_user": "6a54e01268156203045cae79",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
     },
-    "_id": "6a52342f738e9d1f0e7c9862",
-    "_customer": "69ea1b1a2e9543624c12acda",
-    "name": "Create Lead API 1783772207073",
-    "url": "https://jsonplaceholder.typicode.com/posts",
-    "method": "POST",
-    "params": [],
-    "headers": [],
-    "manageResponse": [],
-    "createdAt": "2026-07-11T12:16:47.263Z",
-    "updatedAt": "2026-07-11T12:16:47.263Z",
+    "sms": {
+      "direction": []
+    },
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-get-1783947282688-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
+    },
+    "leadTrigger": "end",
+    "status": "CREATED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-get-1783947283146",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
+    },
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e013bc4ecaafd30d28f2"
+    },
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
+    },
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-get-1783947283146",
+    "createdAt": "2026-07-13T12:54:43.265Z",
+    "updatedAt": "2026-07-13T12:54:43.299Z",
     "__v": 0
+  }
+}
+[API] POST /messaging-automation/flows/flow → 200
+[API DEBUG] POST /messaging-automation/flows/flow response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01343133590f5824d78",
+    "_user": "6a54e01268156203045cae79",
+    "_bot": "6a54e01343133590f5824d6a",
+    "name": "qa-ma-flow-get-1783947283294",
+    "questions": [
+      {
+        "id": "8d09b3a4-81aa-4278-be19-29bd0ee8dfc5",
+        "status": "ACTIVE",
+        "name": "statement",
+        "type": "statement",
+        "label": "Welcome to the new chatflow",
+        "isLabelVisible": true,
+        "icon": "",
+        "example": "",
+        "header": "",
+        "footer": "",
+        "button": "",
+        "required": false,
+        "skip": false,
+        "queriesToHandle": 10,
+        "sendNotifications": true,
+        "back": false,
+        "delay": 1,
+        "options": [],
+        "message": {
+          "error": "",
+          "success": "",
+          "unavailable": "",
+          "configureDomains": {
+            "selectedDomainsList": [],
+            "domainErrorMessage": "This domain is not Acceptable"
+          }
+        },
+        "links": [],
+        "validation": false,
+        "next": {
+          "type": "question",
+          "target": ""
+        },
+        "appointmentHandler": "google",
+        "chatAssignment": {
+          "logic": "roundRobin",
+          "assignBy": "departments",
+          "teamMembers": [],
+          "departments": [],
+          "doNotassignToOfflineUsers": true,
+          "assignInBusinessHours": false
+        },
+        "aiConfig": {
+          "skipStaticIntro": false
+        },
+        "_id": "6a54e01343133590f5824d79"
+      }
+    ],
+    "description": "",
+    "analytics": {
+      "triggeredCount": 0,
+      "finishedCount": 0
+    },
+    "default": false,
+    "status": "ACTIVE",
+    "platform": "INSTAGRAM",
+    "createdAt": "2026-07-13T12:54:43.426Z",
+    "updatedAt": "2026-07-13T12:54:43.435Z",
+    "__v": 0
+  }
+}
+[API] GET /messaging-automation/flows/bot/6a54e01343133590f5824d6a → 200
+[API DEBUG] GET /messaging-automation/flows/bot/6a54e01343133590f5824d6a response
+{
+  "success": true,
+  "message": "Record(s) fetched successfully",
+  "data": [
+    {
+      "_id": "6a54e01343133590f5824d78",
+      "_user": "6a54e01268156203045cae79",
+      "_bot": "6a54e01343133590f5824d6a",
+      "name": "qa-ma-flow-get-1783947283294",
+      "questions": [
+        {
+          "id": "8d09b3a4-81aa-4278-be19-29bd0ee8dfc5",
+          "status": "ACTIVE",
+          "name": "statement",
+          "type": "statement",
+          "label": "Welcome to the new chatflow",
+          "isLabelVisible": true,
+          "icon": "",
+          "example": "",
+          "header": "",
+          "footer": "",
+          "button": "",
+          "required": false,
+          "skip": false,
+          "queriesToHandle": 10,
+          "sendNotifications": true,
+          "back": false,
+          "delay": 1,
+          "options": [],
+          "message": {
+            "error": "",
+            "success": "",
+            "unavailable": "",
+            "configureDomains": {
+              "selectedDomainsList": [],
+              "domainErrorMessage": "This domain is not Acceptable"
+            }
+          },
+          "links": [],
+          "validation": false,
+          "next": {
+            "type": "question",
+            "target": ""
+          },
+          "appointmentHandler": "google",
+          "chatAssignment": {
+            "logic": "roundRobin",
+            "assignBy": "departments",
+            "teamMembers": [],
+            "departments": [],
+            "doNotassignToOfflineUsers": true,
+            "assignInBusinessHours": false
+          },
+          "aiConfig": {
+            "skipStaticIntro": false
+          },
+          "_id": "6a54e01343133590f5824d79"
+        }
+      ],
+      "description": "",
+      "analytics": {
+        "triggeredCount": 0,
+        "finishedCount": 0
+      },
+      "default": false,
+      "status": "ACTIVE",
+      "platform": "INSTAGRAM",
+      "createdAt": "2026-07-13T12:54:43.426Z",
+      "updatedAt": "2026-07-13T12:54:43.435Z",
+      "__v": 0
+    }
+  ]
+}
+[API] DELETE /messaging-automation/flows/flow/6a54e01343133590f5824d78 → 200
+[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01343133590f5824d78 response
+{
+  "success": true,
+  "message": "Deleted successfully"
+}
+[API] DELETE /messaging-automation/bots/bot/6a54e01343133590f5824d6a → 200
+[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01343133590f5824d6a response
+{
+  "success": true,
+  "message": "Deleted successfully",
+  "data": {
+    "_id": "6a54e01343133590f5824d6a",
+    "_user": "6a54e01268156203045cae79",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
+    },
+    "sms": {
+      "direction": []
+    },
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-get-1783947282688-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
+    },
+    "leadTrigger": "end",
+    "status": "DELETED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-get-1783947283146",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
+    },
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e013bc4ecaafd30d28f2"
+    },
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
+    },
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-get-1783947283146",
+    "createdAt": "2026-07-13T12:54:43.265Z",
+    "updatedAt": "2026-07-13T12:54:43.853Z",
+    "__v": 0
+  }
+}
+[API] DELETE /customer/6a54e013681562cb765cae7b → 200
+[API DEBUG] DELETE /customer/6a54e013681562cb765cae7b response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a54e01268156203045cae79 → 200
+[API DEBUG] DELETE /customer/6a54e01268156203045cae79 response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
+  "meta": ""
+}
+]]>
+</system-out>
+</testcase>
+<testcase name="Messaging automation smoke - flows APIs › BP-TC-08285: POST /flows/flow creates a flow for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="1.203">
+<properties>
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
+</property>
+</properties>
+<system-out>
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer response
+{
+  "success": true,
+  "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a54e0156815621abb5cae87",
+    "_parent": "6a54e0156815621d975cae85",
+    "username": "qa-auto-ma-flow-create-1783947284814-1@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-13T12:54:45.053Z",
+    "updatedAt": "2026-07-13T12:54:45.053Z",
+    "__v": 0,
+    "onboard": true
   },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] POST /messaging-automation/bots/v2 → 200
+[API DEBUG] POST /messaging-automation/bots/v2 response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01543133590f5824d89",
+    "_user": "6a54e0156815621d975cae85",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
+    },
+    "sms": {
+      "direction": []
+    },
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-create-1783947284814-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
+    },
+    "leadTrigger": "end",
+    "status": "CREATED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-create-1783947285172",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
+    },
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e015bc4ecaafd30d28f4"
+    },
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
+    },
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-create-1783947285172",
+    "createdAt": "2026-07-13T12:54:45.325Z",
+    "updatedAt": "2026-07-13T12:54:45.356Z",
+    "__v": 0
+  }
+}
+[API] POST /messaging-automation/flows/flow → 200
+[API DEBUG] POST /messaging-automation/flows/flow response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01543133590f5824d97",
+    "_user": "6a54e0156815621d975cae85",
+    "_bot": "6a54e01543133590f5824d89",
+    "name": "qa-ma-flow-create-1783947285358",
+    "questions": [
+      {
+        "id": "5fae610e-b1ae-4aa4-a99f-6dd07f17d905",
+        "status": "ACTIVE",
+        "name": "statement",
+        "type": "statement",
+        "label": "Welcome to the new chatflow",
+        "isLabelVisible": true,
+        "icon": "",
+        "example": "",
+        "header": "",
+        "footer": "",
+        "button": "",
+        "required": false,
+        "skip": false,
+        "queriesToHandle": 10,
+        "sendNotifications": true,
+        "back": false,
+        "delay": 1,
+        "options": [],
+        "message": {
+          "error": "",
+          "success": "",
+          "unavailable": "",
+          "configureDomains": {
+            "selectedDomainsList": [],
+            "domainErrorMessage": "This domain is not Acceptable"
+          }
+        },
+        "links": [],
+        "validation": false,
+        "next": {
+          "type": "question",
+          "target": ""
+        },
+        "appointmentHandler": "google",
+        "chatAssignment": {
+          "logic": "roundRobin",
+          "assignBy": "departments",
+          "teamMembers": [],
+          "departments": [],
+          "doNotassignToOfflineUsers": true,
+          "assignInBusinessHours": false
+        },
+        "aiConfig": {
+          "skipStaticIntro": false
+        },
+        "_id": "6a54e01543133590f5824d98"
+      }
+    ],
+    "description": "",
+    "analytics": {
+      "triggeredCount": 0,
+      "finishedCount": 0
+    },
+    "default": false,
+    "status": "ACTIVE",
+    "platform": "INSTAGRAM",
+    "createdAt": "2026-07-13T12:54:45.456Z",
+    "updatedAt": "2026-07-13T12:54:45.464Z",
+    "__v": 0
+  }
+}
+[API] DELETE /messaging-automation/flows/flow/6a54e01543133590f5824d97 → 200
+[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01543133590f5824d97 response
+{
+  "success": true,
+  "message": "Deleted successfully"
+}
+[API] DELETE /messaging-automation/bots/bot/6a54e01543133590f5824d89 → 200
+[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01543133590f5824d89 response
+{
+  "success": true,
+  "message": "Deleted successfully",
+  "data": {
+    "_id": "6a54e01543133590f5824d89",
+    "_user": "6a54e0156815621d975cae85",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
+    },
+    "sms": {
+      "direction": []
+    },
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-create-1783947284814-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
+    },
+    "leadTrigger": "end",
+    "status": "DELETED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-create-1783947285172",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
+    },
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e015bc4ecaafd30d28f4"
+    },
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
+    },
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-create-1783947285172",
+    "createdAt": "2026-07-13T12:54:45.325Z",
+    "updatedAt": "2026-07-13T12:54:45.712Z",
+    "__v": 0
+  }
+}
+[API] DELETE /customer/6a54e0156815621abb5cae87 → 200
+[API DEBUG] DELETE /customer/6a54e0156815621abb5cae87 response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a54e0156815621d975cae85 → 200
+[API DEBUG] DELETE /customer/6a54e0156815621d975cae85 response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
   "meta": ""
 }
 ]]>
 </system-out>
 </testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-06911: POST /integrations/api-requests/get-requests lists API requests @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.15">
+<testcase name="Messaging automation smoke - flows APIs › BP-TC-08421: GET /flows/flow/{id} returns the requested flow for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="1.665">
 <properties>
-<property name="spec-drift" value="Manual case BP-TC-06911 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on POST /integrations/api-requests/get-requests.">
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: GET /messaging-automation/flows/flow/{id} returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: GET /messaging-automation/flows/flow/{id} returns a single data object on E2 without the pagination metadata described in the manual matrix.">
 </property>
 </properties>
 <system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /integrations/api-requests/get-requests -> 200
-[API DEBUG] POST /integrations/api-requests/get-requests
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer response
 {
   "success": true,
   "message": "",
-  "data": [
-    {
-      "_id": "6a52342f738e9d1f0e7c9862",
-      "advancedOptions": {
-        "renderAsFile": false
-      },
-      "_customer": "69ea1b1a2e9543624c12acda",
-      "name": "Create Lead API 1783772207073",
-      "url": "https://jsonplaceholder.typicode.com/posts",
-      "method": "POST",
-      "params": [],
-      "headers": [],
-      "manageResponse": [],
-      "createdAt": "2026-07-11T12:16:47.263Z",
-      "updatedAt": "2026-07-11T12:16:47.263Z",
-      "__v": 0
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a54e0166815625c175cae93",
+    "_parent": "6a54e01668156212285cae91",
+    "username": "qa-auto-ma-flow-by-id-1783947286029-1@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-13T12:54:46.449Z",
+    "updatedAt": "2026-07-13T12:54:46.449Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] POST /messaging-automation/bots/v2 → 200
+[API DEBUG] POST /messaging-automation/bots/v2 response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01643133590f5824da7",
+    "_user": "6a54e01668156212285cae91",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
     },
-    {
-      "_id": "6a523323738e9dd7467c9850",
-      "advancedOptions": {
-        "renderAsFile": false
-      },
-      "_customer": "69ea1b1a2e9543624c12acda",
-      "name": "Create Lead API 1783771939727",
-      "url": "https://jsonplaceholder.typicode.com/posts",
-      "method": "POST",
-      "params": [],
-      "headers": [],
-      "manageResponse": [],
-      "createdAt": "2026-07-11T12:12:19.903Z",
-      "updatedAt": "2026-07-11T12:12:19.903Z",
-      "__v": 0
+    "sms": {
+      "direction": []
     },
-    {
-      "_id": "6a5232e6738e9d142f7c9844",
-      "advancedOptions": {
-        "renderAsFile": false
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-by-id-1783947286029-1@relinns.com"
+        ]
       },
-      "_customer": "69ea1b1a2e9543624c12acda",
-      "name": "Create Lead API 1783771877253",
-      "url": "https://jsonplaceholder.typicode.com/posts",
-      "method": "POST",
-      "params": [],
-      "headers": [],
-      "manageResponse": [],
-      "createdAt": "2026-07-11T12:11:18.941Z",
-      "updatedAt": "2026-07-11T12:11:18.941Z",
-      "__v": 0
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
     },
-    {
-      "_id": "6a523275738e9d720e7c983b",
-      "advancedOptions": {
-        "renderAsFile": false
-      },
-      "_customer": "69ea1b1a2e9543624c12acda",
-      "name": "Create Lead API 1783771760060",
-      "url": "https://jsonplaceholder.typicode.com/posts",
-      "method": "POST",
-      "params": [],
-      "headers": [],
-      "manageResponse": [],
-      "createdAt": "2026-07-11T12:09:25.476Z",
-      "updatedAt": "2026-07-11T12:09:25.476Z",
-      "__v": 0
+    "leadTrigger": "end",
+    "status": "CREATED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-by-id-1783947286675",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
     },
-    {
-      "_id": "6a523246738e9d73b97c9833",
-      "advancedOptions": {
-        "renderAsFile": false
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
       },
-      "_customer": "69ea1b1a2e9543624c12acda",
-      "name": "Create Lead API 1783771718125",
-      "url": "https://jsonplaceholder.typicode.com/posts",
-      "method": "POST",
-      "params": [],
-      "headers": [],
-      "manageResponse": [],
-      "createdAt": "2026-07-11T12:08:38.249Z",
-      "updatedAt": "2026-07-11T12:08:38.249Z",
-      "__v": 0
-    }
-  ],
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e016bc4ecaafd30d28f6"
+    },
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
+    },
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-by-id-1783947286675",
+    "createdAt": "2026-07-13T12:54:46.853Z",
+    "updatedAt": "2026-07-13T12:54:46.882Z",
+    "__v": 0
+  }
+}
+[API] POST /messaging-automation/flows/flow → 200
+[API DEBUG] POST /messaging-automation/flows/flow response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01643133590f5824db5",
+    "_user": "6a54e01668156212285cae91",
+    "_bot": "6a54e01643133590f5824da7",
+    "name": "qa-ma-flow-by-id-1783947286867",
+    "questions": [
+      {
+        "id": "7234193a-192b-4664-82e7-928eae5e81e1",
+        "status": "ACTIVE",
+        "name": "statement",
+        "type": "statement",
+        "label": "Welcome to the new chatflow",
+        "isLabelVisible": true,
+        "icon": "",
+        "example": "",
+        "header": "",
+        "footer": "",
+        "button": "",
+        "required": false,
+        "skip": false,
+        "queriesToHandle": 10,
+        "sendNotifications": true,
+        "back": false,
+        "delay": 1,
+        "options": [],
+        "message": {
+          "error": "",
+          "success": "",
+          "unavailable": "",
+          "configureDomains": {
+            "selectedDomainsList": [],
+            "domainErrorMessage": "This domain is not Acceptable"
+          }
+        },
+        "links": [],
+        "validation": false,
+        "next": {
+          "type": "question",
+          "target": ""
+        },
+        "appointmentHandler": "google",
+        "chatAssignment": {
+          "logic": "roundRobin",
+          "assignBy": "departments",
+          "teamMembers": [],
+          "departments": [],
+          "doNotassignToOfflineUsers": true,
+          "assignInBusinessHours": false
+        },
+        "aiConfig": {
+          "skipStaticIntro": false
+        },
+        "_id": "6a54e01643133590f5824db6"
+      }
+    ],
+    "description": "",
+    "analytics": {
+      "triggeredCount": 0,
+      "finishedCount": 0
+    },
+    "default": false,
+    "status": "ACTIVE",
+    "platform": "INSTAGRAM",
+    "createdAt": "2026-07-13T12:54:46.966Z",
+    "updatedAt": "2026-07-13T12:54:46.974Z",
+    "__v": 0
+  }
+}
+[API] GET /messaging-automation/flows/flow/6a54e01643133590f5824db5 → 200
+[API DEBUG] GET /messaging-automation/flows/flow/6a54e01643133590f5824db5 response
+{
+  "success": true,
+  "message": "Record(s) fetched successfully",
+  "data": {
+    "_id": "6a54e01643133590f5824db5",
+    "_user": "6a54e01668156212285cae91",
+    "_bot": "6a54e01643133590f5824da7",
+    "name": "qa-ma-flow-by-id-1783947286867",
+    "questions": [
+      {
+        "id": "7234193a-192b-4664-82e7-928eae5e81e1",
+        "status": "ACTIVE",
+        "name": "statement",
+        "type": "statement",
+        "label": "Welcome to the new chatflow",
+        "isLabelVisible": true,
+        "icon": "",
+        "example": "",
+        "header": "",
+        "footer": "",
+        "button": "",
+        "required": false,
+        "skip": false,
+        "queriesToHandle": 10,
+        "sendNotifications": true,
+        "back": false,
+        "delay": 1,
+        "options": [],
+        "message": {
+          "error": "",
+          "success": "",
+          "unavailable": "",
+          "configureDomains": {
+            "selectedDomainsList": [],
+            "domainErrorMessage": "This domain is not Acceptable"
+          }
+        },
+        "links": [],
+        "validation": false,
+        "next": {
+          "type": "question",
+          "target": ""
+        },
+        "appointmentHandler": "google",
+        "chatAssignment": {
+          "logic": "roundRobin",
+          "assignBy": "departments",
+          "teamMembers": [],
+          "departments": [],
+          "doNotassignToOfflineUsers": true,
+          "assignInBusinessHours": false
+        },
+        "aiConfig": {
+          "skipStaticIntro": false
+        },
+        "_id": "6a54e01643133590f5824db6"
+      }
+    ],
+    "description": "",
+    "analytics": {
+      "triggeredCount": 0,
+      "finishedCount": 0
+    },
+    "default": false,
+    "status": "ACTIVE",
+    "platform": "INSTAGRAM",
+    "createdAt": "2026-07-13T12:54:46.966Z",
+    "updatedAt": "2026-07-13T12:54:46.974Z",
+    "__v": 0
+  }
+}
+[API] DELETE /messaging-automation/flows/flow/6a54e01643133590f5824db5 → 200
+[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01643133590f5824db5 response
+{
+  "success": true,
+  "message": "Deleted successfully"
+}
+[API] DELETE /messaging-automation/bots/bot/6a54e01643133590f5824da7 → 200
+[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01643133590f5824da7 response
+{
+  "success": true,
+  "message": "Deleted successfully",
+  "data": {
+    "_id": "6a54e01643133590f5824da7",
+    "_user": "6a54e01668156212285cae91",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
+    },
+    "sms": {
+      "direction": []
+    },
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-by-id-1783947286029-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
+    },
+    "leadTrigger": "end",
+    "status": "DELETED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-by-id-1783947286675",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
+    },
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e016bc4ecaafd30d28f6"
+    },
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
+    },
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-by-id-1783947286675",
+    "createdAt": "2026-07-13T12:54:46.853Z",
+    "updatedAt": "2026-07-13T12:54:47.243Z",
+    "__v": 0
+  }
+}
+[API] DELETE /customer/6a54e0166815625c175cae93 → 200
+[API DEBUG] DELETE /customer/6a54e0166815625c175cae93 response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a54e01668156212285cae91 → 200
+[API DEBUG] DELETE /customer/6a54e01668156212285cae91 response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
   "meta": ""
 }
 ]]>
 </system-out>
 </testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-07047: POST /integrations/api-requests/v2/get-requests lists API requests with projection @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.165">
+<testcase name="Messaging automation smoke - flows APIs › BP-TC-08457: PUT /flows/flow/{id} updates the flow name for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="1.682">
 <properties>
-<property name="spec-drift" value="Manual case BP-TC-07047 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on POST /integrations/api-requests/v2/get-requests.">
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: PUT /messaging-automation/flows/flow/{id} returns success=true without an envelope code field on E2.">
 </property>
 </properties>
 <system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] POST /integrations/api-requests/v2/get-requests -> 200
-[API DEBUG] POST /integrations/api-requests/v2/get-requests
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer response
 {
   "success": true,
   "message": "",
-  "data": [
-    {
-      "_id": "6a523246738e9d73b97c9833",
-      "name": "Create Lead API 1783771718125"
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a54e01868156273fc5cae9f",
+    "_parent": "6a54e01868156268715cae9d",
+    "username": "qa-auto-ma-flow-update-1783947287709-1@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-13T12:54:48.063Z",
+    "updatedAt": "2026-07-13T12:54:48.063Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] POST /messaging-automation/bots/v2 → 200
+[API DEBUG] POST /messaging-automation/bots/v2 response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01843133590f5824dc6",
+    "_user": "6a54e01868156268715cae9d",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
     },
-    {
-      "_id": "6a523275738e9d720e7c983b",
-      "name": "Create Lead API 1783771760060"
+    "sms": {
+      "direction": []
     },
-    {
-      "_id": "6a5232e6738e9d142f7c9844",
-      "name": "Create Lead API 1783771877253"
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-update-1783947287709-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
     },
-    {
-      "_id": "6a523323738e9dd7467c9850",
-      "name": "Create Lead API 1783771939727"
+    "leadTrigger": "end",
+    "status": "CREATED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-update-1783947288208",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
     },
-    {
-      "_id": "6a52342f738e9d1f0e7c9862",
-      "name": "Create Lead API 1783772207073"
-    }
-  ],
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e018bc4ecaafd30d28f8"
+    },
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
+    },
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-update-1783947288208",
+    "createdAt": "2026-07-13T12:54:48.351Z",
+    "updatedAt": "2026-07-13T12:54:48.383Z",
+    "__v": 0
+  }
+}
+[API] POST /messaging-automation/flows/flow → 200
+[API DEBUG] POST /messaging-automation/flows/flow response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01843133590f5824dd4",
+    "_user": "6a54e01868156268715cae9d",
+    "_bot": "6a54e01843133590f5824dc6",
+    "name": "qa-ma-flow-update-1783947288363",
+    "questions": [
+      {
+        "id": "4a8a2f05-f199-4493-b1a9-af70297a9fa5",
+        "status": "ACTIVE",
+        "name": "statement",
+        "type": "statement",
+        "label": "Welcome to the new chatflow",
+        "isLabelVisible": true,
+        "icon": "",
+        "example": "",
+        "header": "",
+        "footer": "",
+        "button": "",
+        "required": false,
+        "skip": false,
+        "queriesToHandle": 10,
+        "sendNotifications": true,
+        "back": false,
+        "delay": 1,
+        "options": [],
+        "message": {
+          "error": "",
+          "success": "",
+          "unavailable": "",
+          "configureDomains": {
+            "selectedDomainsList": [],
+            "domainErrorMessage": "This domain is not Acceptable"
+          }
+        },
+        "links": [],
+        "validation": false,
+        "next": {
+          "type": "question",
+          "target": ""
+        },
+        "appointmentHandler": "google",
+        "chatAssignment": {
+          "logic": "roundRobin",
+          "assignBy": "departments",
+          "teamMembers": [],
+          "departments": [],
+          "doNotassignToOfflineUsers": true,
+          "assignInBusinessHours": false
+        },
+        "aiConfig": {
+          "skipStaticIntro": false
+        },
+        "_id": "6a54e01843133590f5824dd5"
+      }
+    ],
+    "description": "",
+    "analytics": {
+      "triggeredCount": 0,
+      "finishedCount": 0
+    },
+    "default": false,
+    "status": "ACTIVE",
+    "platform": "INSTAGRAM",
+    "createdAt": "2026-07-13T12:54:48.499Z",
+    "updatedAt": "2026-07-13T12:54:48.505Z",
+    "__v": 0
+  }
+}
+[API] PUT /messaging-automation/flows/flow/6a54e01843133590f5824dd4 → 200
+[API DEBUG] PUT /messaging-automation/flows/flow/6a54e01843133590f5824dd4 response
+{
+  "success": true,
+  "message": "Updated successfully",
+  "data": {
+    "_id": "6a54e01843133590f5824dd4",
+    "_user": "6a54e01868156268715cae9d",
+    "_bot": "6a54e01843133590f5824dc6",
+    "name": "qa-ma-flow-renamed-1783947288511",
+    "questions": [
+      {
+        "id": "4a8a2f05-f199-4493-b1a9-af70297a9fa5",
+        "status": "ACTIVE",
+        "name": "statement",
+        "type": "statement",
+        "label": "Welcome to the new chatflow",
+        "isLabelVisible": true,
+        "icon": "",
+        "example": "",
+        "header": "",
+        "footer": "",
+        "button": "",
+        "required": false,
+        "skip": false,
+        "queriesToHandle": 10,
+        "sendNotifications": true,
+        "back": false,
+        "delay": 1,
+        "options": [],
+        "message": {
+          "error": "",
+          "success": "",
+          "unavailable": "",
+          "configureDomains": {
+            "selectedDomainsList": [],
+            "domainErrorMessage": "This domain is not Acceptable"
+          }
+        },
+        "links": [],
+        "validation": false,
+        "next": {
+          "type": "question",
+          "target": ""
+        },
+        "appointmentHandler": "google",
+        "chatAssignment": {
+          "logic": "roundRobin",
+          "assignBy": "departments",
+          "teamMembers": [],
+          "departments": [],
+          "doNotassignToOfflineUsers": true,
+          "assignInBusinessHours": false
+        },
+        "aiConfig": {
+          "skipStaticIntro": false
+        },
+        "_id": "6a54e01843133590f5824dd5"
+      }
+    ],
+    "description": "",
+    "analytics": {
+      "triggeredCount": 0,
+      "finishedCount": 0
+    },
+    "default": false,
+    "status": "ACTIVE",
+    "platform": "INSTAGRAM",
+    "createdAt": "2026-07-13T12:54:48.499Z",
+    "updatedAt": "2026-07-13T12:54:48.606Z",
+    "__v": 0
+  }
+}
+[API] DELETE /messaging-automation/flows/flow/6a54e01843133590f5824dd4 → 200
+[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01843133590f5824dd4 response
+{
+  "success": true,
+  "message": "Deleted successfully"
+}
+[API] DELETE /messaging-automation/bots/bot/6a54e01843133590f5824dc6 → 200
+[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01843133590f5824dc6 response
+{
+  "success": true,
+  "message": "Deleted successfully",
+  "data": {
+    "_id": "6a54e01843133590f5824dc6",
+    "_user": "6a54e01868156268715cae9d",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
+    },
+    "sms": {
+      "direction": []
+    },
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-update-1783947287709-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
+    },
+    "leadTrigger": "end",
+    "status": "DELETED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-update-1783947288208",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
+    },
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e018bc4ecaafd30d28f8"
+    },
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
+    },
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-update-1783947288208",
+    "createdAt": "2026-07-13T12:54:48.351Z",
+    "updatedAt": "2026-07-13T12:54:48.969Z",
+    "__v": 0
+  }
+}
+[API] DELETE /customer/6a54e01868156273fc5cae9f → 200
+[API DEBUG] DELETE /customer/6a54e01868156273fc5cae9f response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a54e01868156268715cae9d → 200
+[API DEBUG] DELETE /customer/6a54e01868156268715cae9d response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
   "meta": ""
 }
 ]]>
 </system-out>
 </testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-07081: GET /integrations/api-requests/get-request/{id} returns a valid response for a known API request id @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.179">
+<testcase name="Messaging automation smoke - flows APIs › BP-TC-08354: PUT /flows/flow-question/{id} should mutate the flow question for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="1.705">
 <properties>
-<property name="spec-drift" value="Manual case BP-TC-07081 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on GET /integrations/api-requests/get-request/6a522876738e9d82797c97f9.">
+<property name="fail" value="Observed on July 13, 2026: PUT /messaging-automation/flows/flow-question/{id} returns success=false with &quot;Cannot read properties of null (reading &apos;_id&apos;)&quot; for the supplied payload on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
+</property>
+<property name="observed" value="Observed on July 13, 2026: PUT /messaging-automation/flows/flow-question/6a54e01a43133590f5824df6 returned success=false code=undefined msg=&quot;Cannot read properties of null (reading &apos;_id&apos;)&quot;.">
 </property>
 </properties>
 <system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] GET /integrations/api-requests/get-request/6a522876738e9d82797c97f9 -> 200
-[API DEBUG] GET /integrations/api-requests/get-request/6a522876738e9d82797c97f9
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer response
 {
   "success": true,
   "message": "",
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a54e01968156280715caeab",
+    "_parent": "6a54e019681562c3d75caea9",
+    "username": "qa-auto-ma-flow-question-1783947289405-1@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-13T12:54:49.641Z",
+    "updatedAt": "2026-07-13T12:54:49.641Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
   "meta": ""
 }
+[AUTH] POST /auth/login -> 200
+[API] POST /messaging-automation/bots/v2 → 200
+[API DEBUG] POST /messaging-automation/bots/v2 response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01a43133590f5824de7",
+    "_user": "6a54e019681562c3d75caea9",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
+    },
+    "sms": {
+      "direction": []
+    },
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-question-1783947289405-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
+    },
+    "leadTrigger": "end",
+    "status": "CREATED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-question-1783947289780",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
+    },
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e01abc4ecaafd30d28fa"
+    },
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
+    },
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-question-1783947289780",
+    "createdAt": "2026-07-13T12:54:50.022Z",
+    "updatedAt": "2026-07-13T12:54:50.051Z",
+    "__v": 0
+  }
+}
+[API] POST /messaging-automation/flows/flow → 200
+[API DEBUG] POST /messaging-automation/flows/flow response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01a43133590f5824df5",
+    "_user": "6a54e019681562c3d75caea9",
+    "_bot": "6a54e01a43133590f5824de7",
+    "name": "qa-ma-flow-question-1783947290033",
+    "questions": [
+      {
+        "id": "93d7d4a7-e5fe-4910-b2fa-241f0de01130",
+        "status": "ACTIVE",
+        "name": "statement",
+        "type": "statement",
+        "label": "Welcome to the new chatflow",
+        "isLabelVisible": true,
+        "icon": "",
+        "example": "",
+        "header": "",
+        "footer": "",
+        "button": "",
+        "required": false,
+        "skip": false,
+        "queriesToHandle": 10,
+        "sendNotifications": true,
+        "back": false,
+        "delay": 1,
+        "options": [],
+        "message": {
+          "error": "",
+          "success": "",
+          "unavailable": "",
+          "configureDomains": {
+            "selectedDomainsList": [],
+            "domainErrorMessage": "This domain is not Acceptable"
+          }
+        },
+        "links": [],
+        "validation": false,
+        "next": {
+          "type": "question",
+          "target": ""
+        },
+        "appointmentHandler": "google",
+        "chatAssignment": {
+          "logic": "roundRobin",
+          "assignBy": "departments",
+          "teamMembers": [],
+          "departments": [],
+          "doNotassignToOfflineUsers": true,
+          "assignInBusinessHours": false
+        },
+        "aiConfig": {
+          "skipStaticIntro": false
+        },
+        "_id": "6a54e01a43133590f5824df6"
+      }
+    ],
+    "description": "",
+    "analytics": {
+      "triggeredCount": 0,
+      "finishedCount": 0
+    },
+    "default": false,
+    "status": "ACTIVE",
+    "platform": "INSTAGRAM",
+    "createdAt": "2026-07-13T12:54:50.124Z",
+    "updatedAt": "2026-07-13T12:54:50.130Z",
+    "__v": 0
+  }
+}
+[API] PUT /messaging-automation/flows/flow-question/6a54e01a43133590f5824df6 → 400
+[API DEBUG] PUT /messaging-automation/flows/flow-question/6a54e01a43133590f5824df6 response
+{
+  "success": false,
+  "message": "Cannot read properties of null (reading '_id')"
+}
+[API] DELETE /messaging-automation/flows/flow/6a54e01a43133590f5824df5 → 200
+[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01a43133590f5824df5 response
+{
+  "success": true,
+  "message": "Deleted successfully"
+}
+[API] DELETE /messaging-automation/bots/bot/6a54e01a43133590f5824de7 → 200
+[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01a43133590f5824de7 response
+{
+  "success": true,
+  "message": "Deleted successfully",
+  "data": {
+    "_id": "6a54e01a43133590f5824de7",
+    "_user": "6a54e019681562c3d75caea9",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
+    },
+    "sms": {
+      "direction": []
+    },
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-question-1783947289405-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
+    },
+    "leadTrigger": "end",
+    "status": "DELETED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-question-1783947289780",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
+    },
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e01abc4ecaafd30d28fa"
+    },
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
+    },
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-question-1783947289780",
+    "createdAt": "2026-07-13T12:54:50.022Z",
+    "updatedAt": "2026-07-13T12:54:50.734Z",
+    "__v": 0
+  }
+}
+[API] DELETE /customer/6a54e01968156280715caeab → 200
+[API DEBUG] DELETE /customer/6a54e01968156280715caeab response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a54e019681562c3d75caea9 → 200
+[API DEBUG] DELETE /customer/6a54e019681562c3d75caea9 response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
+  "meta": ""
+}
+
+[[ATTACHMENT|../../test-results/messaging-automation-smoke-ab5de-moke-functional-destructive-smoke/error-context.md]]
 ]]>
 </system-out>
 </testcase>
-<testcase name="Integration Service - API requests smoke tests › BP-TC-07218: GET /integrations/custom-script-integration/custom-scripts lists custom scripts @smoke @functional" classname="tests/integration/smoke/api-requests/api-requests.spec.ts" time="0.167">
+<testcase name="Messaging automation smoke - flows APIs › BP-TC-08388: DELETE /flows/flow/{id} deletes the flow created for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="1.583">
 <properties>
-<property name="spec-drift" value="Manual case BP-TC-07218 documents the unprefixed route, but observed E2 happy-path behavior on July 11, 2026 succeeds on GET /integrations/custom-script-integration/custom-scripts.">
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
+</property>
+<property name="spec-drift" value="Observed on July 13, 2026: GET /messaging-automation/flows/flow/{id} returns success=true with data=null after a successful delete on E2 instead of returning 404 as the manual matrix expects.">
 </property>
 </properties>
 <system-out>
-<![CDATA[[AUTH] POST /auth/login -> 200
-[API] GET /integrations/custom-script-integration/custom-scripts -> 200
-[API DEBUG] GET /integrations/custom-script-integration/custom-scripts
+<![CDATA[[AUTH] POST /auth/agency-login -> 200
+[API] POST /customer → 201
+[API DEBUG] POST /customer response
 {
   "success": true,
   "message": "",
-  "data": [
-    {
-      "_id": "661fb586477c811bb02f2a07",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "HotJar",
-      "script": "<!-- Hotjar Tracking Code for https://dev.botpenguin.us/home -->\n<script>\n    (function(h,o,t,j,a,r){\n        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};\n        h._hjSettings={hjid:3930243,hjsv:6};\n        a=o.getElementsByTagName('head')[0];\n        r=o.createElement('script');r.async=1;\n        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;\n        a.appendChild(r);\n    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');\n</script>",
-      "createdAt": "2024-04-17T11:41:58.163Z",
-      "updatedAt": "2024-04-17T11:41:58.163Z",
-      "__v": 0
+  "data": {
+    "status": "ACTIVE",
+    "type": "CUSTOMER",
+    "description": "",
+    "_id": "6a54e01b68156249b25caeb7",
+    "_parent": "6a54e01b681562a80d5caeb5",
+    "username": "qa-auto-ma-flow-delete-1783947291127-1@relinns.com",
+    "role": "5fa913b09f70684af004db13",
+    "createdAt": "2026-07-13T12:54:51.604Z",
+    "updatedAt": "2026-07-13T12:54:51.604Z",
+    "__v": 0,
+    "onboard": true
+  },
+  "code": 201,
+  "meta": ""
+}
+[AUTH] POST /auth/login -> 200
+[API] POST /messaging-automation/bots/v2 → 200
+[API DEBUG] POST /messaging-automation/bots/v2 response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01b43133590f5824e08",
+    "_user": "6a54e01b681562a80d5caeb5",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
     },
-    {
-      "_id": "661fb45c477c811bb02f2a01",
-      "status": "INACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "bp script",
-      "script": "<script id=\"messenger-widget-b\" src=\"https://cdn.botpenguin.com/website-bot.js\" defer>6618eb8dbdd87064ab7374fa,5fed38e56fb193dcc6c933f5</script>",
-      "createdAt": "2024-04-17T11:37:00.333Z",
-      "updatedAt": "2024-04-18T08:03:47.750Z",
-      "__v": 0
+    "sms": {
+      "direction": []
     },
-    {
-      "_id": "661fa76a477c811bb02f29fa",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 28",
-      "script": "test 28",
-      "createdAt": "2024-04-17T10:41:46.148Z",
-      "updatedAt": "2024-04-17T10:41:46.148Z",
-      "__v": 0
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-delete-1783947291127-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
     },
-    {
-      "_id": "661fa75f477c811bb02f29f8",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 26",
-      "script": "test 26",
-      "createdAt": "2024-04-17T10:41:35.318Z",
-      "updatedAt": "2024-04-17T10:41:35.318Z",
-      "__v": 0
+    "leadTrigger": "end",
+    "status": "CREATED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-delete-1783947291687",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
     },
-    {
-      "_id": "661fa739477c811bb02f29f6",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 25",
-      "script": "test 25",
-      "createdAt": "2024-04-17T10:40:57.442Z",
-      "updatedAt": "2024-04-17T10:40:57.442Z",
-      "__v": 0
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e01bbc4ecaafd30d28fc"
     },
-    {
-      "_id": "661fa72f477c811bb02f29f4",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 24",
-      "script": "test 24",
-      "createdAt": "2024-04-17T10:40:47.910Z",
-      "updatedAt": "2024-04-17T10:40:47.910Z",
-      "__v": 0
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
     },
-    {
-      "_id": "661fa727477c811bb02f29f2",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 23",
-      "script": "test23",
-      "createdAt": "2024-04-17T10:40:39.944Z",
-      "updatedAt": "2024-04-17T10:40:39.944Z",
-      "__v": 0
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-delete-1783947291687",
+    "createdAt": "2026-07-13T12:54:51.774Z",
+    "updatedAt": "2026-07-13T12:54:51.807Z",
+    "__v": 0
+  }
+}
+[API] POST /messaging-automation/flows/flow → 200
+[API DEBUG] POST /messaging-automation/flows/flow response
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "_id": "6a54e01b43133590f5824e16",
+    "_user": "6a54e01b681562a80d5caeb5",
+    "_bot": "6a54e01b43133590f5824e08",
+    "name": "qa-ma-flow-delete-1783947291881",
+    "questions": [
+      {
+        "id": "5a7026d7-a58e-42fe-8a49-cdb3c0b16546",
+        "status": "ACTIVE",
+        "name": "statement",
+        "type": "statement",
+        "label": "Welcome to the new chatflow",
+        "isLabelVisible": true,
+        "icon": "",
+        "example": "",
+        "header": "",
+        "footer": "",
+        "button": "",
+        "required": false,
+        "skip": false,
+        "queriesToHandle": 10,
+        "sendNotifications": true,
+        "back": false,
+        "delay": 1,
+        "options": [],
+        "message": {
+          "error": "",
+          "success": "",
+          "unavailable": "",
+          "configureDomains": {
+            "selectedDomainsList": [],
+            "domainErrorMessage": "This domain is not Acceptable"
+          }
+        },
+        "links": [],
+        "validation": false,
+        "next": {
+          "type": "question",
+          "target": ""
+        },
+        "appointmentHandler": "google",
+        "chatAssignment": {
+          "logic": "roundRobin",
+          "assignBy": "departments",
+          "teamMembers": [],
+          "departments": [],
+          "doNotassignToOfflineUsers": true,
+          "assignInBusinessHours": false
+        },
+        "aiConfig": {
+          "skipStaticIntro": false
+        },
+        "_id": "6a54e01b43133590f5824e17"
+      }
+    ],
+    "description": "",
+    "analytics": {
+      "triggeredCount": 0,
+      "finishedCount": 0
     },
-    {
-      "_id": "661fa71f477c811bb02f29f0",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 22",
-      "script": "test 22",
-      "createdAt": "2024-04-17T10:40:31.126Z",
-      "updatedAt": "2024-04-17T10:40:31.126Z",
-      "__v": 0
+    "default": false,
+    "status": "ACTIVE",
+    "platform": "INSTAGRAM",
+    "createdAt": "2026-07-13T12:54:51.970Z",
+    "updatedAt": "2026-07-13T12:54:51.979Z",
+    "__v": 0
+  }
+}
+[API] DELETE /messaging-automation/flows/flow/6a54e01b43133590f5824e16 → 200
+[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01b43133590f5824e16 response
+{
+  "success": true,
+  "message": "Deleted successfully"
+}
+[API] GET /messaging-automation/flows/flow/6a54e01b43133590f5824e16 → 200
+[API DEBUG] GET /messaging-automation/flows/flow/6a54e01b43133590f5824e16 response
+{
+  "success": true,
+  "message": "Record(s) fetched successfully",
+  "data": null
+}
+[API] DELETE /messaging-automation/bots/bot/6a54e01b43133590f5824e08 → 200
+[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01b43133590f5824e08 response
+{
+  "success": true,
+  "message": "Deleted successfully",
+  "data": {
+    "_id": "6a54e01b43133590f5824e08",
+    "_user": "6a54e01b681562a80d5caeb5",
+    "_agency": "614c81464774d71b1fad621f",
+    "instagram": {
+      "tokenPermissions": []
     },
-    {
-      "_id": "661fa717477c811bb02f29ee",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 21",
-      "script": "test 21",
-      "createdAt": "2024-04-17T10:40:23.380Z",
-      "updatedAt": "2024-04-17T10:40:23.380Z",
-      "__v": 0
+    "sms": {
+      "direction": []
     },
-    {
-      "_id": "661fa70f477c811bb02f29ec",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 20",
-      "script": "test 20",
-      "createdAt": "2024-04-17T10:40:15.786Z",
-      "updatedAt": "2024-04-17T10:40:15.786Z",
-      "__v": 0
+    "alertSettings": {
+      "email": {
+        "status": true,
+        "subject": "New lead from your Instagram Bot",
+        "emails": [
+          "qa-auto-ma-flow-delete-1783947291127-1@relinns.com"
+        ]
+      },
+      "sendWeeklyReport": false,
+      "leadRevisitAlert": false
     },
-    {
-      "_id": "661fa706477c811bb02f29ea",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 19",
-      "script": "test19",
-      "createdAt": "2024-04-17T10:40:06.379Z",
-      "updatedAt": "2024-04-17T10:40:06.379Z",
-      "__v": 0
+    "leadTrigger": "end",
+    "status": "DELETED",
+    "platform": "INSTAGRAM",
+    "description": "",
+    "iceBreaker": [],
+    "name": "qa-ma-flow-delete-1783947291687",
+    "counts": {
+      "subscribers": 0,
+      "messages": 0,
+      "subscribersCurrentCycle": 0,
+      "messagesCurrentCycle": 0
     },
-    {
-      "_id": "661fa6fa477c811bb02f29e8",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 18",
-      "script": "test 18",
-      "createdAt": "2024-04-17T10:39:54.977Z",
-      "updatedAt": "2024-04-17T10:39:54.977Z",
-      "__v": 0
+    "useCase": "survey-feedback",
+    "isTokenExpiryMailSent": false,
+    "ai": {
+      "version": "v1",
+      "messages": {
+        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
+        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
+        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
+        "unusualChatHandling": {
+          "unableToAnswer": {
+            "showErrorMessage": true,
+            "rephraseErrorMessage": false
+          },
+          "inAppropriateLanguage": {
+            "showErrorMessage": true,
+            "stopChatBotResponse": false,
+            "rephraseErrorMessage": false
+          }
+        }
+      },
+      "knowledgeBase": "v2",
+      "hasTrainingError": false,
+      "letAIDecide": true,
+      "consumedFreeUsage": 0,
+      "allowedFreeUsage": 100,
+      "consumptionAlerts": [],
+      "contentLanguage": [],
+      "chatGPT": {
+        "model": "gpt-4.1",
+        "knowledgeMix": [
+          "KNOWLEDGEMIX"
+        ]
+      },
+      "claude": {
+        "model": "claude-sonnet-4-20250514",
+        "knowledgeMix": []
+      },
+      "gemini": {
+        "model": "gemini-2.0-flash",
+        "knowledgeMix": []
+      },
+      "deepseek": {
+        "model": "deepseek-chat",
+        "knowledgeMix": []
+      },
+      "openRouter": {
+        "model": "gpt-5.1",
+        "knowledgeMix": []
+      },
+      "defaultLLM": "chat-gpt",
+      "sanitize": {
+        "formatting": "PARAGRAPH",
+        "language": "ENGLISH"
+      },
+      "config": {
+        "maxUserWords": 100,
+        "messageLimit": {
+          "count": 10,
+          "seconds": 60
+        },
+        "showReferenceLink": false,
+        "shouldUseChatHistory": false
+      },
+      "_persona": "6a54e01bbc4ecaafd30d28fc"
     },
-    {
-      "_id": "661fa6ec477c811bb02f29e6",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 17",
-      "script": "test 17",
-      "createdAt": "2024-04-17T10:39:40.990Z",
-      "updatedAt": "2024-04-17T10:39:40.990Z",
-      "__v": 0
+    "embeddingModel": "text-embedding-3-large",
+    "generalSettings": {
+      "sessionExpiry": {
+        "inactivityMessage": {
+          "active": false
+        },
+        "onEndChat": false,
+        "sessionUnit": "HOURS"
+      },
+      "revisitTriggerKeywords": [
+        "Restart"
+      ],
+      "liveChatTriggerKeywords": [
+        "Live Chat"
+      ],
+      "liveChatRequestExpiryTime": 300000
     },
-    {
-      "_id": "661fa6e6477c811bb02f29e4",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 16",
-      "script": "test 16",
-      "createdAt": "2024-04-17T10:39:34.005Z",
-      "updatedAt": "2024-04-17T10:39:34.005Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6df477c811bb02f29e2",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 15",
-      "script": "test 15",
-      "createdAt": "2024-04-17T10:39:27.488Z",
-      "updatedAt": "2024-04-17T10:39:27.488Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6d7477c811bb02f29e0",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 14",
-      "script": "test 14",
-      "createdAt": "2024-04-17T10:39:19.826Z",
-      "updatedAt": "2024-04-17T10:39:19.826Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6d0477c811bb02f29de",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 13",
-      "script": "test",
-      "createdAt": "2024-04-17T10:39:12.475Z",
-      "updatedAt": "2024-04-17T10:39:12.475Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6ca477c811bb02f29dc",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 12",
-      "script": "test 12",
-      "createdAt": "2024-04-17T10:39:06.809Z",
-      "updatedAt": "2024-04-17T10:39:06.809Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6c4477c811bb02f29da",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "Test 11",
-      "script": "testg 11",
-      "createdAt": "2024-04-17T10:39:00.327Z",
-      "updatedAt": "2024-04-17T10:39:00.327Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6bc477c811bb02f29d8",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 10",
-      "script": "test 10",
-      "createdAt": "2024-04-17T10:38:52.959Z",
-      "updatedAt": "2024-04-17T10:38:52.959Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa6a2477c811bb02f29d2",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 7",
-      "script": "test 7",
-      "createdAt": "2024-04-17T10:38:26.903Z",
-      "updatedAt": "2024-04-17T10:38:26.903Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa697477c811bb02f29d0",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 5",
-      "script": "test 6",
-      "createdAt": "2024-04-17T10:38:15.711Z",
-      "updatedAt": "2024-04-17T10:38:15.711Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa68d477c811bb02f29ce",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "testv 4",
-      "script": "test 4",
-      "createdAt": "2024-04-17T10:38:05.656Z",
-      "updatedAt": "2024-04-17T10:38:05.656Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa679477c811bb02f29cc",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 3",
-      "script": "test 3",
-      "createdAt": "2024-04-17T10:37:45.844Z",
-      "updatedAt": "2024-04-17T10:37:45.844Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa66d477c811bb02f29ca",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "test 2",
-      "script": "test 2",
-      "createdAt": "2024-04-17T10:37:33.168Z",
-      "updatedAt": "2024-04-17T10:37:33.168Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa662477c811bb02f29c8",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "Test 1",
-      "script": "test 1 script",
-      "createdAt": "2024-04-17T10:37:22.877Z",
-      "updatedAt": "2024-04-17T10:37:22.877Z",
-      "__v": 0
-    },
-    {
-      "_id": "661fa61d477c811bb02f29be",
-      "status": "ACTIVE",
-      "_agency": "614c81464774d71b1fad621f",
-      "name": "asdmjhkgjehadsfahewshdfhhsdfKKASDSDFHJDS",
-      "script": "SDHJAUYGFJKASJHDFKJASDHFHKHSDFHKJKASDKJFHKAHSKDFKHKSADHFHKASHKDFHHSAKDHFKHKSADHFKASDKJFHKJSAHDFKJHASKJFHKJSAHDFKJHSDKJFHAHSDKFKJSFHKJSDHFKJSADHFKJHSADKFHASDKJFHKJSADHFKJSADHFKJHSDFKJHSDKJFHKJSDHKJDSHFKJHSADKJHDSFKJHKJDSHFKDJSAFHJKFSDHKJHASDF",
-      "createdAt": "2024-04-17T10:36:13.570Z",
-      "updatedAt": "2024-04-17T10:36:33.989Z",
-      "__v": 0
-    }
-  ],
+    "menusOpened": [],
+    "currentCreationStep": "SETUP",
+    "quickReplies": [],
+    "managementName": "qa-ma-flow-delete-1783947291687",
+    "createdAt": "2026-07-13T12:54:51.774Z",
+    "updatedAt": "2026-07-13T12:54:52.172Z",
+    "__v": 0
+  }
+}
+[API] DELETE /customer/6a54e01b68156249b25caeb7 → 200
+[API DEBUG] DELETE /customer/6a54e01b68156249b25caeb7 response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
+  "meta": ""
+}
+[API] DELETE /customer/6a54e01b681562a80d5caeb5 → 200
+[API DEBUG] DELETE /customer/6a54e01b681562a80d5caeb5 response
+{
+  "success": true,
+  "message": "",
+  "code": 200,
   "meta": ""
 }
 ]]>

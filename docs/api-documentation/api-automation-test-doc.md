@@ -11,9 +11,10 @@
 | Inbox | 29 |
 | Integration | 7 |
 | Messaging | 2 |
+| Messaging Automation | 19 |
 | Upload | 3 |
 | User | 63 |
-| Total | 111 |
+| Total | 130 |
 
 ## Bot Builder
 
@@ -79,6 +80,30 @@
 | --- | --- | --- | --- |
 | BP-TC-09108 | GET /analytics/messages/count returns message counts for a customer bot pair | @smoke @functional | /analytics/messages/count |
 | BP-TC-09143 | GET /analytics/user/count returns chat window user counts for a customer bot pair | @smoke @functional | /analytics/user/count |
+
+## Messaging Automation
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-07529 | GET /bots returns a valid ${platform} bot list for the authenticated user | @smoke @functional | /bots |
+| BP-TC-07565 | DELETE /bots/bot/{id} removes the requested bot and supports follow-up verification | @smoke @functional @destructive | /bots/bot/{id} |
+| BP-TC-07598 | GET /bots/bot/{id} returns the requested bot for the authenticated user | @smoke @functional @destructive | /bots/bot/{id} |
+| BP-TC-07634 | PUT /bots/bot/{id} updates managementName for the requested bot | @smoke @functional @destructive | /bots/bot/{id} |
+| BP-TC-07701 | POST /bots/create-instagram-bot-v2 creates an Instagram bot via the v2 route | @smoke @functional @destructive | /bots/create-instagram-bot-v2 |
+| BP-TC-07735 | POST /bots/create-msteams-bot creates an MS Teams bot via the v2 route | @smoke @functional @destructive | /bots/create-msteams-bot |
+| BP-TC-07769 | POST /bots/create-sms-bot creates an SMS bot via the v2 route | @smoke @functional @destructive | /bots/create-sms-bot |
+| BP-TC-07906 | DELETE /broadcasts removes a created broadcast for the social-bot user | @smoke @functional @destructive | /broadcasts |
+| BP-TC-07939 | POST /broadcasts creates a broadcast for the social-bot user | @smoke @functional @destructive | /broadcasts |
+| BP-TC-08008 | GET /broadcasts/{botId} returns a valid broadcast list for the social-bot user | @smoke @functional | /broadcasts/{botId} |
+| BP-TC-08044 | DELETE /drips removes a created drip for the social-bot user | @smoke @functional @destructive | /drips |
+| BP-TC-08077 | POST /drips creates a drip campaign for the social-bot user | @smoke @functional @destructive | /drips |
+| BP-TC-08111 | GET /drips/{botId} returns a valid drip list for the social-bot user | @smoke @functional | /drips/{botId} |
+| BP-TC-08216 | GET /flows/bot/{id} returns the flows for a temporary messaging bot | @smoke @functional @destructive | /flows/bot/{id} |
+| BP-TC-08285 | POST /flows/flow creates a flow for a temporary messaging bot | @smoke @functional @destructive | /flows/flow |
+| BP-TC-08354 | PUT /flows/flow-question/{id} should mutate the flow question for a temporary messaging bot | @smoke @functional @destructive | /flows/flow-question/{id} |
+| BP-TC-08388 | DELETE /flows/flow/{id} deletes the flow created for a temporary messaging bot | @smoke @functional @destructive | /flows/flow/{id} |
+| BP-TC-08421 | GET /flows/flow/{id} returns the requested flow for a temporary messaging bot | @smoke @functional @destructive | /flows/flow/{id} |
+| BP-TC-08457 | PUT /flows/flow/{id} updates the flow name for a temporary messaging bot | @smoke @functional @destructive | /flows/flow/{id} |
 
 ## Upload
 
