@@ -30,7 +30,6 @@ async function newRawContext(): Promise<APIRequestContext> {
 }
 
 function getAgencyAuthSource(ctx: APIRequestContext): string | AuthHelper {
-  const agencyToken = process.env.QA_AGENCY_TOKEN;
   const agencyUsername = process.env.QA_AGENCY_EMAIL ?? process.env.QA_AGENCY_USERNAME;
   const agencyPassword = process.env.QA_AGENCY_PASSWORD;
 
@@ -38,12 +37,8 @@ function getAgencyAuthSource(ctx: APIRequestContext): string | AuthHelper {
     return AuthHelper.fromAgencyEnv(ctx, baseURL);
   }
 
-  if (agencyToken) {
-    return agencyToken;
-  }
-
   throw new Error(
-    'Feedback smoke tests require QA_AGENCY_EMAIL/QA_AGENCY_USERNAME with QA_AGENCY_PASSWORD, or QA_AGENCY_TOKEN.'
+    'Feedback smoke tests require QA_AGENCY_EMAIL/QA_AGENCY_USERNAME with QA_AGENCY_PASSWORD.'
   );
 }
 

@@ -1,5 +1,5 @@
 import { request as pwRequest, type APIRequestContext, type APIResponse } from '@playwright/test';
-import { AuthHelper } from '../../../../src/auth/auth-helper';
+import { AuthHelper, type AuthTokenProvider } from '../../../../src/auth/auth-helper';
 import { BotPenguinClient, Envelope } from '../../../../src/core/client';
 import {
   areAllCustomerLookupsDeleted,
@@ -29,6 +29,7 @@ interface CustomerRecord {
 interface SessionBundle {
   ctx: APIRequestContext;
   client: BotPenguinClient;
+  authSource: AuthTokenProvider;
   token: string;
 }
 
@@ -176,8 +177,7 @@ async function parseJson<T>(response: APIResponse): Promise<T> {
   return await response.json() as T;
 }
 
-function getAgencyAuthSource(ctx: APIRequestContext): string | AuthHelper {
-  const agencyToken = process.env.QA_AGENCY_TOKEN;
+function getAgencyAuthSource(ctx: APIRequestContext): AuthHelper {
   const agencyUsername = process.env.QA_AGENCY_EMAIL ?? process.env.QA_AGENCY_USERNAME;
   const agencyPassword = process.env.QA_AGENCY_PASSWORD;
 
@@ -185,37 +185,27 @@ function getAgencyAuthSource(ctx: APIRequestContext): string | AuthHelper {
     return AuthHelper.fromAgencyEnv(ctx, baseURL);
   }
 
-  if (agencyToken) {
-    return agencyToken;
-  }
-
   throw new Error(
-    'Customer smoke tests require QA_AGENCY_EMAIL/QA_AGENCY_USERNAME with QA_AGENCY_PASSWORD, or QA_AGENCY_TOKEN.'
+    'Customer smoke tests require QA_AGENCY_EMAIL/QA_AGENCY_USERNAME with QA_AGENCY_PASSWORD.'
   );
-}
-
-async function getTokenFromSource(source: string | AuthHelper): Promise<string> {
-  return typeof source === 'string' ? source : source.getAuthToken();
 }
 
 async function newAgencySession(): Promise<SessionBundle> {
   const ctx = await newRawContext();
   const authSource = getAgencyAuthSource(ctx);
   const client = new BotPenguinClient(ctx, authSource, baseURL);
-  const token = await getTokenFromSource(authSource);
+  const token = await authSource.getAuthToken();
 
-  return { ctx, client, token };
+  return { ctx, authSource, client, token };
 }
 
 async function newSuperAdminSession(): Promise<SessionBundle> {
   const ctx = await newRawContext();
-  const authSource = process.env.QA_SUPER_ADMIN_TOKEN
-    ? process.env.QA_SUPER_ADMIN_TOKEN
-    : AuthHelper.fromSuperAdminEnv(ctx, baseURL);
+  const authSource = AuthHelper.fromSuperAdminEnv(ctx, baseURL);
   const client = new BotPenguinClient(ctx, authSource, baseURL);
-  const token = await getTokenFromSource(authSource);
+  const token = await authSource.getAuthToken();
 
-  return { ctx, client, token };
+  return { ctx, authSource, client, token };
 }
 
 async function rawDelete(
@@ -284,7 +274,7 @@ async function cleanupTrackedCustomer(
     const cleanup = await deleteAndVerifyCustomer(
       session.client,
       session.ctx,
-      session.token,
+      session.authSource,
       baseURL,
       trackedId,
     );
@@ -373,7 +363,7 @@ async function createManagedCustomer(
 
   return {
     agency,
-    customer: { ctx: customerCtx, client: customer, token },
+    customer: { ctx: customerCtx, client: customer, authSource: auth, token },
     customerId: customerRecord._id,
     userId,
     body,
