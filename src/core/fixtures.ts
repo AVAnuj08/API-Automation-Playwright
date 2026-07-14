@@ -23,10 +23,8 @@
  *   QA_AGENCY_EMAIL / QA_AGENCY_USERNAME + QA_AGENCY_PASSWORD
  *                  — Preferred way for userFactory/testUser to log in as an agency user and obtain
  *                    an access token for POST /customer.
- *   QA_AGENCY_TOKEN — Optional fallback JWT for Root Agency (type=AGENCY, agency id
- *                     614c81464774d71b1fad621f) when agency credentials are not configured.
  *   QA_AGENCY_ID    — _id of the parent agency (614c81464774d71b1fad621f for E2).
- *                     Preferred over decoding the JWT. Falls back to JWT _parent field.
+ *                     Preferred explicit value for agency-scoped logins.
  *   E2_BASE_URL     — (optional) defaults to https://e2-api.botpenguin.com
  */
 
@@ -101,22 +99,12 @@ interface CleanupTrackedUser extends DisposableUser {
   userCtx: APIRequestContext;
 }
 
-type AuthSource = string | AuthTokenProvider;
+type AuthSource = AuthTokenProvider;
 
-function resolveAgencyId(agencyToken?: string): string {
-  const envId = process.env.QA_AGENCY_ID;
+function resolveAgencyId(): string {
+  const envId = process.env.QA_AGENCY_ID ?? process.env.E2_AGENCY_ID;
   if (envId) return envId;
-  if (!agencyToken) {
-    return DEFAULT_E2_AGENCY_ID;
-  }
-  try {
-    const payload = JSON.parse(
-      Buffer.from(agencyToken.split('.')[1], 'base64').toString('utf8')
-    );
-    return (payload._id ?? payload._parent) as string;
-  } catch {
-    return DEFAULT_E2_AGENCY_ID;
-  }
+  return DEFAULT_E2_AGENCY_ID;
 }
 
 function getRequiredStringField(data: Record<string, unknown>, fieldName: string): string {
@@ -214,10 +202,6 @@ function hasDeletedStatus(envelope?: Envelope<unknown> | null): boolean {
 }
 
 async function getTokenFromSource(authSource: AuthSource): Promise<string> {
-  if (typeof authSource === 'string') {
-    return authSource;
-  }
-
   return authSource.getAuthToken();
 }
 
@@ -235,7 +219,7 @@ async function rawGetWithAuth(
     },
   });
 
-  if (response.status() === 401 && typeof authSource !== 'string') {
+  if (response.status() === 401) {
     const refreshedToken = await authSource.refreshAuthToken();
     response = await ctx.get(`${baseURL}${path}`, {
       headers: {
@@ -307,22 +291,18 @@ export const test = base.extend<BotPenguinFixtures, BotPenguinWorkerFixtures>({
   userFactory: async ({}, use) => {
     const baseURL = process.env.E2_BASE_URL ?? 'https://e2-api.botpenguin.com';
 
-    const agencyToken = process.env.QA_AGENCY_TOKEN;
-    const agencyId = resolveAgencyId(agencyToken);
+    const agencyId = resolveAgencyId();
     const agencyUsername = process.env.QA_AGENCY_EMAIL ?? process.env.QA_AGENCY_USERNAME;
     const agencyPassword = process.env.QA_AGENCY_PASSWORD;
 
-    if (!agencyToken && (!agencyUsername || !agencyPassword)) {
+    if (!agencyUsername || !agencyPassword) {
       throw new Error(
-        'userFactory fixture: configure QA_AGENCY_EMAIL/QA_AGENCY_USERNAME with QA_AGENCY_PASSWORD, ' +
-        'or provide QA_AGENCY_TOKEN as a fallback.'
+        'userFactory fixture: configure QA_AGENCY_EMAIL/QA_AGENCY_USERNAME with QA_AGENCY_PASSWORD.'
       );
     }
 
     const agencyCtx = await pwRequest.newContext({ baseURL });
-    const agencyAuth: AuthSource = agencyUsername && agencyPassword
-      ? AuthHelper.fromAgencyEnv(agencyCtx, baseURL)
-      : agencyToken as string;
+    const agencyAuth: AuthSource = AuthHelper.fromAgencyEnv(agencyCtx, baseURL);
     const agencyClient = new BotPenguinClient(agencyCtx, agencyAuth, baseURL);
 
     // Track all created users for teardown
