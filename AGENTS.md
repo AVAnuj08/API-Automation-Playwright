@@ -366,6 +366,12 @@ Use:
 
 Avoid duplicating disposable-user creation logic already present in `src/core/fixtures.ts` unless a spec requires a very specialized flow.
 
+#### Agency auth in tests
+
+- This framework does not store or rely on a checked-in `agencyToken` / `QA_AGENCY_TOKEN` for test specs
+- Do not add `agencyToken` fallback logic inside test-case files
+- For agency-authenticated tests, use `QA_AGENCY_EMAIL` or `QA_AGENCY_USERNAME` together with `QA_AGENCY_PASSWORD` via the existing auth helper patterns
+
 ### Helpers
 
 Before writing repeated setup code, check:
@@ -501,7 +507,7 @@ Preferred patterns:
 
 Important behavior already implemented:
 
-- `POST /customer` creation using `QA_AGENCY_TOKEN`
+- `POST /customer` creation using agency credentials from `QA_AGENCY_EMAIL` / `QA_AGENCY_USERNAME` and `QA_AGENCY_PASSWORD`
 - login using `POST /auth/login`
 - canonical `userId` selection from login response
 - teardown using `DELETE /customer/{userId}`
