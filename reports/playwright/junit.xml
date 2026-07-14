@@ -1,2575 +1,2714 @@
-<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="10.377353000000001">
-<testsuite name="tests/messaging-automation/smoke/flows/flows.spec.ts" timestamp="2026-07-13T12:54:42.381Z" hostname="smoke" tests="6" failures="0" skipped="0" time="9.963" errors="0">
-<testcase name="Messaging automation smoke - flows APIs › BP-TC-08216: GET /flows/bot/{id} returns the flows for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="2.125">
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="1.1352079999999998">
+<testsuite name="tests/subscription-v2/smoke/configurations/configurations.spec.ts" timestamp="2026-07-14T09:56:38.777Z" hostname="smoke" tests="3" failures="0" skipped="0" time="0.798" errors="0">
+<testcase name="Subscription v2 - Configuration smoke tests › BP-TC-12525: GET /v2/subscription/configuration returns 200 with configuration data @smoke @functional" classname="tests/subscription-v2/smoke/configurations/configurations.spec.ts" time="0.234">
 <properties>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
+<property name="spec-drift" value="Manual case BP-TC-12525 documents GET /configuration, while requested live smoke coverage targets GET /v2/subscription/configuration.">
 </property>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
+<property name="spec-drift" value="Observed on July 14, 2026: GET /v2/subscription/configuration returns a configuration object payload instead of a list-shaped data array.">
 </property>
-<property name="spec-drift" value="Observed on July 13, 2026: GET /messaging-automation/flows/bot/{id} returns success=true without an envelope code field on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: GET /messaging-automation/flows/bot/{id} returns a bare data array on E2 without the pagination metadata described in the manual matrix.">
+<property name="spec-drift" value="Observed on July 14, 2026: GET /v2/subscription/configuration omits pagination metadata even when page and limit are supplied.">
 </property>
 </properties>
 <system-out>
 <![CDATA[[AUTH] POST /auth/agency-login -> 200
-[API] POST /customer → 201
-[API DEBUG] POST /customer response
+[API] GET /v2/subscription/configuration → 200
+[API DEBUG] GET /v2/subscription/configuration response
 {
   "success": true,
   "message": "",
   "data": {
-    "status": "ACTIVE",
-    "type": "CUSTOMER",
-    "description": "",
-    "_id": "6a54e013681562cb765cae7b",
-    "_parent": "6a54e01268156203045cae79",
-    "username": "qa-auto-ma-flow-get-1783947282688-1@relinns.com",
-    "role": "5fa913b09f70684af004db13",
-    "createdAt": "2026-07-13T12:54:43.035Z",
-    "updatedAt": "2026-07-13T12:54:43.035Z",
-    "__v": 0,
-    "onboard": true
-  },
-  "code": 201,
-  "meta": ""
-}
-[AUTH] POST /auth/login -> 200
-[API] POST /messaging-automation/bots/v2 → 200
-[API DEBUG] POST /messaging-automation/bots/v2 response
-{
-  "success": true,
-  "message": "Success",
-  "data": {
-    "_id": "6a54e01343133590f5824d6a",
-    "_user": "6a54e01268156203045cae79",
+    "_id": "65e958c0356846d6057817bf",
     "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
+    "__v": 0,
+    "createdAt": "2024-03-07T06:03:44.366Z",
+    "invoice": {
+      "companyName": "BotPenguin",
+      "streetAddress": "Rua Cap Pacheco e Chaves, 1004",
+      "city": "São Paulo",
+      "state": "São Paulo",
+      "country": "United States",
+      "currencyCode": "INR",
+      "zipCode": "13331292",
+      "contactNumber": {
+        "prefix": "91",
+        "number": "9876543211"
+      },
+      "contactEmail": "rootrel@relinns.com",
+      "taxIdentificationNumber": "53.960.918/0001-49",
+      "cityOfSupply": "punjab",
+      "countryOfSupply": "India",
+      "bankDetails": "Banco Inter.",
+      "logo": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1773734642203_zid.png",
+      "termsAndConditions": "Termos e Condições especificados em contrato.",
+      "disclaimer": "sdsd fgdfrr",
+      "_id": "69b93b2ce52b5017e1323f25"
     },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-get-1783947282688-1@relinns.com"
-        ]
-      },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
-    },
-    "leadTrigger": "end",
-    "status": "CREATED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-get-1783947283146",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
-          },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
-          }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
-        ]
-      },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
-      },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
-      },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
-      },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e013bc4ecaafd30d28f2"
-    },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
-    },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-get-1783947283146",
-    "createdAt": "2026-07-13T12:54:43.265Z",
-    "updatedAt": "2026-07-13T12:54:43.299Z",
-    "__v": 0
-  }
-}
-[API] POST /messaging-automation/flows/flow → 200
-[API DEBUG] POST /messaging-automation/flows/flow response
-{
-  "success": true,
-  "message": "Success",
-  "data": {
-    "_id": "6a54e01343133590f5824d78",
-    "_user": "6a54e01268156203045cae79",
-    "_bot": "6a54e01343133590f5824d6a",
-    "name": "qa-ma-flow-get-1783947283294",
-    "questions": [
+    "taxes": [
       {
-        "id": "8d09b3a4-81aa-4278-be19-29bd0ee8dfc5",
-        "status": "ACTIVE",
-        "name": "statement",
-        "type": "statement",
-        "label": "Welcome to the new chatflow",
-        "isLabelVisible": true,
-        "icon": "",
-        "example": "",
-        "header": "",
-        "footer": "",
-        "button": "",
-        "required": false,
-        "skip": false,
-        "queriesToHandle": 10,
-        "sendNotifications": true,
-        "back": false,
-        "delay": 1,
-        "options": [],
-        "message": {
-          "error": "",
-          "success": "",
-          "unavailable": "",
-          "configureDomains": {
-            "selectedDomainsList": [],
-            "domainErrorMessage": "This domain is not Acceptable"
-          }
-        },
-        "links": [],
-        "validation": false,
-        "next": {
-          "type": "question",
-          "target": ""
-        },
-        "appointmentHandler": "google",
-        "chatAssignment": {
-          "logic": "roundRobin",
-          "assignBy": "departments",
-          "teamMembers": [],
-          "departments": [],
-          "doNotassignToOfflineUsers": true,
-          "assignInBusinessHours": false
-        },
-        "aiConfig": {
-          "skipStaticIntro": false
-        },
-        "_id": "6a54e01343133590f5824d79"
+        "title": "GST",
+        "percentage": 18,
+        "amount": 0,
+        "type": "percentage",
+        "applicableOnExport": false,
+        "_id": "6662d5fbc1d237baab5ea52a"
       }
     ],
-    "description": "",
-    "analytics": {
-      "triggeredCount": 0,
-      "finishedCount": 0
-    },
-    "default": false,
-    "status": "ACTIVE",
-    "platform": "INSTAGRAM",
-    "createdAt": "2026-07-13T12:54:43.426Z",
-    "updatedAt": "2026-07-13T12:54:43.435Z",
-    "__v": 0
-  }
-}
-[API] GET /messaging-automation/flows/bot/6a54e01343133590f5824d6a → 200
-[API DEBUG] GET /messaging-automation/flows/bot/6a54e01343133590f5824d6a response
-{
-  "success": true,
-  "message": "Record(s) fetched successfully",
-  "data": [
-    {
-      "_id": "6a54e01343133590f5824d78",
-      "_user": "6a54e01268156203045cae79",
-      "_bot": "6a54e01343133590f5824d6a",
-      "name": "qa-ma-flow-get-1783947283294",
-      "questions": [
-        {
-          "id": "8d09b3a4-81aa-4278-be19-29bd0ee8dfc5",
-          "status": "ACTIVE",
-          "name": "statement",
-          "type": "statement",
-          "label": "Welcome to the new chatflow",
-          "isLabelVisible": true,
-          "icon": "",
-          "example": "",
-          "header": "",
-          "footer": "",
-          "button": "",
-          "required": false,
-          "skip": false,
-          "queriesToHandle": 10,
-          "sendNotifications": true,
-          "back": false,
-          "delay": 1,
-          "options": [],
-          "message": {
-            "error": "",
-            "success": "",
-            "unavailable": "",
-            "configureDomains": {
-              "selectedDomainsList": [],
-              "domainErrorMessage": "This domain is not Acceptable"
-            }
-          },
-          "links": [],
-          "validation": false,
-          "next": {
-            "type": "question",
-            "target": ""
-          },
-          "appointmentHandler": "google",
-          "chatAssignment": {
-            "logic": "roundRobin",
-            "assignBy": "departments",
-            "teamMembers": [],
-            "departments": [],
-            "doNotassignToOfflineUsers": true,
-            "assignInBusinessHours": false
-          },
-          "aiConfig": {
-            "skipStaticIntro": false
-          },
-          "_id": "6a54e01343133590f5824d79"
-        }
+    "updatedAt": "2026-07-14T09:54:30.046Z",
+    "currencies": {
+      "code": [
+        "INR",
+        "USD"
       ],
-      "description": "",
-      "analytics": {
-        "triggeredCount": 0,
-        "finishedCount": 0
+      "default": "USD",
+      "isGraceApplicable": true,
+      "gracePeriod": 7,
+      "dunningRetryDelaysInDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "paymentGatewayConfig": {
+        "stripe": [
+          "USD"
+        ],
+        "razorpay": [
+          "INR"
+        ],
+        "paddle": [],
+        "paymob": [],
+        "moyasar": [],
+        "lemonsqueezy": [],
+        "ecom": [],
+        "worldPay": [],
+        "myFatoorah": [],
+        "payfast": []
       },
-      "default": false,
-      "status": "ACTIVE",
-      "platform": "INSTAGRAM",
-      "createdAt": "2026-07-13T12:54:43.426Z",
-      "updatedAt": "2026-07-13T12:54:43.435Z",
-      "__v": 0
+      "_id": "6a0ed79de8cd0171a11c0683"
+    },
+    "pricing": {
+      "recommendedPlan": {
+        "isEnabled": true,
+        "_plan": "6666ea14ee5637f087d707b8"
+      },
+      "recommendedWaPlan": {
+        "isEnabled": true,
+        "_plan": "690dbe35b005f660fea59b9d"
+      },
+      "yearlyPlanBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "yearlyAddonBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "planFeatureDetails": {
+        "isEnabled": true,
+        "planFeatures": [
+          {
+            "_plan": "690dbe35b005f660fea59b9c",
+            "planName": "Little (WA)",
+            "planTagline": "This Plan includes",
+            "valueProposition": "For automating leads, bookings, and bulk messaging",
+            "features": [
+              "Appointment booking",
+              "WhatsApp Drip & Broadcast Campaigns",
+              "WhatsApp shop automation",
+              "Abandon cart Recovery",
+              "Order notification & tracking",
+              "Lead sync to CRM",
+              "WhatsApp widgets",
+              "Inbox suite for live agents",
+              "Custom attributes & tags",
+              "Reports & analytics"
+            ],
+            "featureTooltipText": [
+              "Let users schedule appointments directly on WhatsApp",
+              "Send messages to multiple users on WhatsApp at once",
+              "Let users view products, add to cart, and order on WhatsApp.",
+              "Send WhatsApp reminders to users with incomplete purchases",
+              "Keep customers informed with real-time order updates and tracking details",
+              "Automatically sync leads captured via chatbot to your connected CRM",
+              "Add WhatsApp chat widgets to your website for instant customer engagement",
+              "Manage all customer chats from multiple WhatsApp numbers in one unified inbox",
+              "Label and organize chats using tags or custom data fields for quick access",
+              "Track leads, resolution rate, escalation rate, message per session and more"
+            ],
+            "_id": "68ea9751b480503e74e27491"
+          },
+          {
+            "_plan": "690dbe35b005f660fea59b9d",
+            "planName": "King (WA)",
+            "planTagline": "Everything in Little Plan, Plus",
+            "valueProposition": "For Businesses handling high volumes and deeper integrations",
+            "features": [
+              "WhatsApp flows",
+              "Smart department routing",
+              "API integration in chatflows",
+              "Role-based access controls",
+              "Automatic ticket creation in help desk",
+              "Auto-response for live agent availability",
+              "Chatbot Engagement Reports",
+              "Chatflows Report",
+              "Free chatbot setup by our team",
+              "50+ integrations"
+            ],
+            "featureTooltipText": [
+              "Let users fill forms for sign up, shopping, appointment, survey & more without leaving WhatsApp",
+              "Automatically route user queries to the right department like Sales, Product, or Support based on issue type",
+              "Connect any external app to your chatflow using APIs",
+              "Assign platform access levels based on user roles",
+              "Create support tickets in your help desk or CRM automatically when customers message your bot.",
+              "Set live agent working hours and automatically notify users when they reach out beyond those hours.",
+              "Measure chatbot performance through detailed engagement metrics.",
+              "Review chatbot flow performance to identify improvement opportunities.",
+              "Get your chatbot created and configured by our expert team at no additional cost.",
+              "Connect with tools like Zapier, Razorpay, HubSpot, and Salesforce"
+            ],
+            "_id": "68ea9751b480503e74e27492"
+          },
+          {
+            "_plan": "6666e5e4ee5637f087d7071a",
+            "planName": "Baby",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abd9"
+          },
+          {
+            "_plan": "6666e9b1ee5637f087d70798",
+            "planName": "Little",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abda"
+          },
+          {
+            "_plan": "6666ea14ee5637f087d707b8",
+            "planName": "King",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abdb"
+          }
+        ]
+      },
+      "enterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Chatbot Platforms",
+          "Customized as per your need",
+          "Advanced analytics & reporting",
+          "Custom integrations",
+          "Custom campaigns & tracking",
+          "FB e-commerce integration",
+          "We’ll build it for you",
+          "Advanced security modules",
+          "Integrate custom LLMs",
+          "Enterprise grade fine tuning",
+          "Train AI on your knowledge base"
+        ],
+        "featureTooltipText": [
+          "Deploy your chatbot on WeChat, LINE, Viber, Google My Business, SMS, and Slack",
+          "Personalised for your branding, processes, and CX",
+          "Get in-depth insights on chats, leads, and performance",
+          "On-demand integrations tailored to your business needs",
+          "Create and track personalized chatbot campaigns.",
+          "Integrate chatbot with Facebook Shop",
+          "Our team sets up your chatbot for you",
+          "Secure your platform with robust protection layers",
+          "Integrate your preferred AI model for personalized chatbot responses",
+          "Advanced training tools to control how your AI responds",
+          "Train your bot using content from YouTube, RSS feeds, Dropbox, and more"
+        ]
+      },
+      "whatsappOnlyEnterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ],
+        "featureTooltipText": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ]
+      },
+      "detailedPricing": {
+        "isEnabled": false
+      },
+      "_id": "693a6cb514590b038eb3abd6"
+    },
+    "trial": {
+      "behaviorAfterExpire": "MOVE_TO_DEFAULT",
+      "behaviorAfterSignup": "6666ea14ee5637f087d707b8",
+      "_plan": "67f8bb278fcdbaade89bfb40",
+      "_planWhatsappOnly": "68da59d66d2d60108c957816",
+      "trialPerCustomer": 1,
+      "_id": "694938b6ebf8e073f8efd104"
+    },
+    "planVisibility": {
+      "enabledPlans": [
+        "WHATSAPP"
+      ],
+      "_id": "68d67e078e0b3ac3e0e08478"
     }
-  ]
+  },
+  "code": 200
 }
-[API] DELETE /messaging-automation/flows/flow/6a54e01343133590f5824d78 → 200
-[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01343133590f5824d78 response
+[API DEBUG] GET /v2/subscription/configuration?page=1&limit=10
 {
   "success": true,
-  "message": "Deleted successfully"
-}
-[API] DELETE /messaging-automation/bots/bot/6a54e01343133590f5824d6a → 200
-[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01343133590f5824d6a response
-{
-  "success": true,
-  "message": "Deleted successfully",
+  "message": "",
   "data": {
-    "_id": "6a54e01343133590f5824d6a",
-    "_user": "6a54e01268156203045cae79",
+    "_id": "65e958c0356846d6057817bf",
     "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
-    },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-get-1783947282688-1@relinns.com"
-        ]
+    "__v": 0,
+    "createdAt": "2024-03-07T06:03:44.366Z",
+    "invoice": {
+      "companyName": "BotPenguin",
+      "streetAddress": "Rua Cap Pacheco e Chaves, 1004",
+      "city": "São Paulo",
+      "state": "São Paulo",
+      "country": "United States",
+      "currencyCode": "INR",
+      "zipCode": "13331292",
+      "contactNumber": {
+        "prefix": "91",
+        "number": "9876543211"
       },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
+      "contactEmail": "rootrel@relinns.com",
+      "taxIdentificationNumber": "53.960.918/0001-49",
+      "cityOfSupply": "punjab",
+      "countryOfSupply": "India",
+      "bankDetails": "Banco Inter.",
+      "logo": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1773734642203_zid.png",
+      "termsAndConditions": "Termos e Condições especificados em contrato.",
+      "disclaimer": "sdsd fgdfrr",
+      "_id": "69b93b2ce52b5017e1323f25"
     },
-    "leadTrigger": "end",
-    "status": "DELETED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-get-1783947283146",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
+    "taxes": [
+      {
+        "title": "GST",
+        "percentage": 18,
+        "amount": 0,
+        "type": "percentage",
+        "applicableOnExport": false,
+        "_id": "6662d5fbc1d237baab5ea52a"
+      }
+    ],
+    "updatedAt": "2026-07-14T09:54:30.046Z",
+    "currencies": {
+      "code": [
+        "INR",
+        "USD"
+      ],
+      "default": "USD",
+      "isGraceApplicable": true,
+      "gracePeriod": 7,
+      "dunningRetryDelaysInDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "paymentGatewayConfig": {
+        "stripe": [
+          "USD"
+        ],
+        "razorpay": [
+          "INR"
+        ],
+        "paddle": [],
+        "paymob": [],
+        "moyasar": [],
+        "lemonsqueezy": [],
+        "ecom": [],
+        "worldPay": [],
+        "myFatoorah": [],
+        "payfast": []
+      },
+      "_id": "6a0ed79de8cd0171a11c0683"
     },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
+    "pricing": {
+      "recommendedPlan": {
+        "isEnabled": true,
+        "_plan": "6666ea14ee5637f087d707b8"
+      },
+      "recommendedWaPlan": {
+        "isEnabled": true,
+        "_plan": "690dbe35b005f660fea59b9d"
+      },
+      "yearlyPlanBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "yearlyAddonBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "planFeatureDetails": {
+        "isEnabled": true,
+        "planFeatures": [
+          {
+            "_plan": "690dbe35b005f660fea59b9c",
+            "planName": "Little (WA)",
+            "planTagline": "This Plan includes",
+            "valueProposition": "For automating leads, bookings, and bulk messaging",
+            "features": [
+              "Appointment booking",
+              "WhatsApp Drip & Broadcast Campaigns",
+              "WhatsApp shop automation",
+              "Abandon cart Recovery",
+              "Order notification & tracking",
+              "Lead sync to CRM",
+              "WhatsApp widgets",
+              "Inbox suite for live agents",
+              "Custom attributes & tags",
+              "Reports & analytics"
+            ],
+            "featureTooltipText": [
+              "Let users schedule appointments directly on WhatsApp",
+              "Send messages to multiple users on WhatsApp at once",
+              "Let users view products, add to cart, and order on WhatsApp.",
+              "Send WhatsApp reminders to users with incomplete purchases",
+              "Keep customers informed with real-time order updates and tracking details",
+              "Automatically sync leads captured via chatbot to your connected CRM",
+              "Add WhatsApp chat widgets to your website for instant customer engagement",
+              "Manage all customer chats from multiple WhatsApp numbers in one unified inbox",
+              "Label and organize chats using tags or custom data fields for quick access",
+              "Track leads, resolution rate, escalation rate, message per session and more"
+            ],
+            "_id": "68ea9751b480503e74e27491"
           },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
+          {
+            "_plan": "690dbe35b005f660fea59b9d",
+            "planName": "King (WA)",
+            "planTagline": "Everything in Little Plan, Plus",
+            "valueProposition": "For Businesses handling high volumes and deeper integrations",
+            "features": [
+              "WhatsApp flows",
+              "Smart department routing",
+              "API integration in chatflows",
+              "Role-based access controls",
+              "Automatic ticket creation in help desk",
+              "Auto-response for live agent availability",
+              "Chatbot Engagement Reports",
+              "Chatflows Report",
+              "Free chatbot setup by our team",
+              "50+ integrations"
+            ],
+            "featureTooltipText": [
+              "Let users fill forms for sign up, shopping, appointment, survey & more without leaving WhatsApp",
+              "Automatically route user queries to the right department like Sales, Product, or Support based on issue type",
+              "Connect any external app to your chatflow using APIs",
+              "Assign platform access levels based on user roles",
+              "Create support tickets in your help desk or CRM automatically when customers message your bot.",
+              "Set live agent working hours and automatically notify users when they reach out beyond those hours.",
+              "Measure chatbot performance through detailed engagement metrics.",
+              "Review chatbot flow performance to identify improvement opportunities.",
+              "Get your chatbot created and configured by our expert team at no additional cost.",
+              "Connect with tools like Zapier, Razorpay, HubSpot, and Salesforce"
+            ],
+            "_id": "68ea9751b480503e74e27492"
+          },
+          {
+            "_plan": "6666e5e4ee5637f087d7071a",
+            "planName": "Baby",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abd9"
+          },
+          {
+            "_plan": "6666e9b1ee5637f087d70798",
+            "planName": "Little",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abda"
+          },
+          {
+            "_plan": "6666ea14ee5637f087d707b8",
+            "planName": "King",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abdb"
           }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
         ]
       },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
+      "enterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Chatbot Platforms",
+          "Customized as per your need",
+          "Advanced analytics & reporting",
+          "Custom integrations",
+          "Custom campaigns & tracking",
+          "FB e-commerce integration",
+          "We’ll build it for you",
+          "Advanced security modules",
+          "Integrate custom LLMs",
+          "Enterprise grade fine tuning",
+          "Train AI on your knowledge base"
+        ],
+        "featureTooltipText": [
+          "Deploy your chatbot on WeChat, LINE, Viber, Google My Business, SMS, and Slack",
+          "Personalised for your branding, processes, and CX",
+          "Get in-depth insights on chats, leads, and performance",
+          "On-demand integrations tailored to your business needs",
+          "Create and track personalized chatbot campaigns.",
+          "Integrate chatbot with Facebook Shop",
+          "Our team sets up your chatbot for you",
+          "Secure your platform with robust protection layers",
+          "Integrate your preferred AI model for personalized chatbot responses",
+          "Advanced training tools to control how your AI responds",
+          "Train your bot using content from YouTube, RSS feeds, Dropbox, and more"
+        ]
       },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
+      "whatsappOnlyEnterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ],
+        "featureTooltipText": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ]
       },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
+      "detailedPricing": {
+        "isEnabled": false
       },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e013bc4ecaafd30d28f2"
+      "_id": "693a6cb514590b038eb3abd6"
     },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
+    "trial": {
+      "behaviorAfterExpire": "MOVE_TO_DEFAULT",
+      "behaviorAfterSignup": "6666ea14ee5637f087d707b8",
+      "_plan": "67f8bb278fcdbaade89bfb40",
+      "_planWhatsappOnly": "68da59d66d2d60108c957816",
+      "trialPerCustomer": 1,
+      "_id": "694938b6ebf8e073f8efd104"
     },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-get-1783947283146",
-    "createdAt": "2026-07-13T12:54:43.265Z",
-    "updatedAt": "2026-07-13T12:54:43.853Z",
-    "__v": 0
-  }
-}
-[API] DELETE /customer/6a54e013681562cb765cae7b → 200
-[API DEBUG] DELETE /customer/6a54e013681562cb765cae7b response
-{
-  "success": true,
-  "message": "",
-  "code": 200,
-  "meta": ""
-}
-[API] DELETE /customer/6a54e01268156203045cae79 → 200
-[API DEBUG] DELETE /customer/6a54e01268156203045cae79 response
-{
-  "success": true,
-  "message": "",
-  "code": 200,
-  "meta": ""
+    "planVisibility": {
+      "enabledPlans": [
+        "WHATSAPP"
+      ],
+      "_id": "68d67e078e0b3ac3e0e08478"
+    }
+  },
+  "code": 200
 }
 ]]>
 </system-out>
 </testcase>
-<testcase name="Messaging automation smoke - flows APIs › BP-TC-08285: POST /flows/flow creates a flow for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="1.203">
+<testcase name="Subscription v2 - Configuration smoke tests › BP-TC-12663: GET /v2/subscription/configuration/used-currencies returns 200 with currency data @smoke @functional" classname="tests/subscription-v2/smoke/configurations/configurations.spec.ts" time="0.159">
 <properties>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
+<property name="spec-drift" value="Manual case BP-TC-12663 documents GET /configuration/used-currencies, while requested live smoke coverage targets GET /v2/subscription/configuration/used-currencies.">
 </property>
 </properties>
 <system-out>
 <![CDATA[[AUTH] POST /auth/agency-login -> 200
-[API] POST /customer → 201
-[API DEBUG] POST /customer response
+[API] GET /v2/subscription/configuration/used-currencies → 200
+[API DEBUG] GET /v2/subscription/configuration/used-currencies response
 {
   "success": true,
   "message": "",
-  "data": {
-    "status": "ACTIVE",
-    "type": "CUSTOMER",
-    "description": "",
-    "_id": "6a54e0156815621abb5cae87",
-    "_parent": "6a54e0156815621d975cae85",
-    "username": "qa-auto-ma-flow-create-1783947284814-1@relinns.com",
-    "role": "5fa913b09f70684af004db13",
-    "createdAt": "2026-07-13T12:54:45.053Z",
-    "updatedAt": "2026-07-13T12:54:45.053Z",
-    "__v": 0,
-    "onboard": true
-  },
-  "code": 201,
-  "meta": ""
+  "data": [
+    "INR"
+  ],
+  "code": 200
 }
-[AUTH] POST /auth/login -> 200
-[API] POST /messaging-automation/bots/v2 → 200
-[API DEBUG] POST /messaging-automation/bots/v2 response
-{
-  "success": true,
-  "message": "Success",
-  "data": {
-    "_id": "6a54e01543133590f5824d89",
-    "_user": "6a54e0156815621d975cae85",
-    "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
-    },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-create-1783947284814-1@relinns.com"
-        ]
-      },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
-    },
-    "leadTrigger": "end",
-    "status": "CREATED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-create-1783947285172",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
-          },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
-          }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
-        ]
-      },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
-      },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
-      },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
-      },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e015bc4ecaafd30d28f4"
-    },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
-    },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-create-1783947285172",
-    "createdAt": "2026-07-13T12:54:45.325Z",
-    "updatedAt": "2026-07-13T12:54:45.356Z",
-    "__v": 0
-  }
-}
-[API] POST /messaging-automation/flows/flow → 200
-[API DEBUG] POST /messaging-automation/flows/flow response
-{
-  "success": true,
-  "message": "Success",
-  "data": {
-    "_id": "6a54e01543133590f5824d97",
-    "_user": "6a54e0156815621d975cae85",
-    "_bot": "6a54e01543133590f5824d89",
-    "name": "qa-ma-flow-create-1783947285358",
-    "questions": [
-      {
-        "id": "5fae610e-b1ae-4aa4-a99f-6dd07f17d905",
-        "status": "ACTIVE",
-        "name": "statement",
-        "type": "statement",
-        "label": "Welcome to the new chatflow",
-        "isLabelVisible": true,
-        "icon": "",
-        "example": "",
-        "header": "",
-        "footer": "",
-        "button": "",
-        "required": false,
-        "skip": false,
-        "queriesToHandle": 10,
-        "sendNotifications": true,
-        "back": false,
-        "delay": 1,
-        "options": [],
-        "message": {
-          "error": "",
-          "success": "",
-          "unavailable": "",
-          "configureDomains": {
-            "selectedDomainsList": [],
-            "domainErrorMessage": "This domain is not Acceptable"
-          }
-        },
-        "links": [],
-        "validation": false,
-        "next": {
-          "type": "question",
-          "target": ""
-        },
-        "appointmentHandler": "google",
-        "chatAssignment": {
-          "logic": "roundRobin",
-          "assignBy": "departments",
-          "teamMembers": [],
-          "departments": [],
-          "doNotassignToOfflineUsers": true,
-          "assignInBusinessHours": false
-        },
-        "aiConfig": {
-          "skipStaticIntro": false
-        },
-        "_id": "6a54e01543133590f5824d98"
-      }
-    ],
-    "description": "",
-    "analytics": {
-      "triggeredCount": 0,
-      "finishedCount": 0
-    },
-    "default": false,
-    "status": "ACTIVE",
-    "platform": "INSTAGRAM",
-    "createdAt": "2026-07-13T12:54:45.456Z",
-    "updatedAt": "2026-07-13T12:54:45.464Z",
-    "__v": 0
-  }
-}
-[API] DELETE /messaging-automation/flows/flow/6a54e01543133590f5824d97 → 200
-[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01543133590f5824d97 response
-{
-  "success": true,
-  "message": "Deleted successfully"
-}
-[API] DELETE /messaging-automation/bots/bot/6a54e01543133590f5824d89 → 200
-[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01543133590f5824d89 response
-{
-  "success": true,
-  "message": "Deleted successfully",
-  "data": {
-    "_id": "6a54e01543133590f5824d89",
-    "_user": "6a54e0156815621d975cae85",
-    "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
-    },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-create-1783947284814-1@relinns.com"
-        ]
-      },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
-    },
-    "leadTrigger": "end",
-    "status": "DELETED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-create-1783947285172",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
-          },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
-          }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
-        ]
-      },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
-      },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
-      },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
-      },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e015bc4ecaafd30d28f4"
-    },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
-    },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-create-1783947285172",
-    "createdAt": "2026-07-13T12:54:45.325Z",
-    "updatedAt": "2026-07-13T12:54:45.712Z",
-    "__v": 0
-  }
-}
-[API] DELETE /customer/6a54e0156815621abb5cae87 → 200
-[API DEBUG] DELETE /customer/6a54e0156815621abb5cae87 response
+[API DEBUG] GET /v2/subscription/configuration/used-currencies
 {
   "success": true,
   "message": "",
-  "code": 200,
-  "meta": ""
-}
-[API] DELETE /customer/6a54e0156815621d975cae85 → 200
-[API DEBUG] DELETE /customer/6a54e0156815621d975cae85 response
-{
-  "success": true,
-  "message": "",
-  "code": 200,
-  "meta": ""
+  "data": [
+    "INR"
+  ],
+  "code": 200
 }
 ]]>
 </system-out>
 </testcase>
-<testcase name="Messaging automation smoke - flows APIs › BP-TC-08421: GET /flows/flow/{id} returns the requested flow for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="1.665">
+<testcase name="Subscription v2 - Configuration smoke tests › BP-TC-12595: PUT /v2/subscription/configuration creates a tax and DELETE /v2/subscription/configuration/tax removes the same tax @smoke @functional @destructive" classname="tests/subscription-v2/smoke/configurations/configurations.spec.ts" time="0.405">
 <properties>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: GET /messaging-automation/flows/flow/{id} returns success=true without an envelope code field on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: GET /messaging-automation/flows/flow/{id} returns a single data object on E2 without the pagination metadata described in the manual matrix.">
+<property name="spec-drift" value="Manual case BP-TC-12595 documents DELETE /configuration/tax, while the requested live route for cleanup is DELETE /v2/subscription/configuration/tax and setup requires PUT /v2/subscription/configuration.">
 </property>
 </properties>
 <system-out>
 <![CDATA[[AUTH] POST /auth/agency-login -> 200
-[API] POST /customer → 201
-[API DEBUG] POST /customer response
+[API] GET /v2/subscription/configuration → 200
+[API DEBUG] GET /v2/subscription/configuration response
 {
   "success": true,
   "message": "",
   "data": {
-    "status": "ACTIVE",
-    "type": "CUSTOMER",
-    "description": "",
-    "_id": "6a54e0166815625c175cae93",
-    "_parent": "6a54e01668156212285cae91",
-    "username": "qa-auto-ma-flow-by-id-1783947286029-1@relinns.com",
-    "role": "5fa913b09f70684af004db13",
-    "createdAt": "2026-07-13T12:54:46.449Z",
-    "updatedAt": "2026-07-13T12:54:46.449Z",
+    "_id": "65e958c0356846d6057817bf",
+    "_agency": "614c81464774d71b1fad621f",
     "__v": 0,
-    "onboard": true
+    "createdAt": "2024-03-07T06:03:44.366Z",
+    "invoice": {
+      "companyName": "BotPenguin",
+      "streetAddress": "Rua Cap Pacheco e Chaves, 1004",
+      "city": "São Paulo",
+      "state": "São Paulo",
+      "country": "United States",
+      "currencyCode": "INR",
+      "zipCode": "13331292",
+      "contactNumber": {
+        "prefix": "91",
+        "number": "9876543211"
+      },
+      "contactEmail": "rootrel@relinns.com",
+      "taxIdentificationNumber": "53.960.918/0001-49",
+      "cityOfSupply": "punjab",
+      "countryOfSupply": "India",
+      "bankDetails": "Banco Inter.",
+      "logo": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1773734642203_zid.png",
+      "termsAndConditions": "Termos e Condições especificados em contrato.",
+      "disclaimer": "sdsd fgdfrr",
+      "_id": "69b93b2ce52b5017e1323f25"
+    },
+    "taxes": [
+      {
+        "title": "GST",
+        "percentage": 18,
+        "amount": 0,
+        "type": "percentage",
+        "applicableOnExport": false,
+        "_id": "6662d5fbc1d237baab5ea52a"
+      }
+    ],
+    "updatedAt": "2026-07-14T09:54:30.046Z",
+    "currencies": {
+      "code": [
+        "INR",
+        "USD"
+      ],
+      "default": "USD",
+      "isGraceApplicable": true,
+      "gracePeriod": 7,
+      "dunningRetryDelaysInDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "paymentGatewayConfig": {
+        "stripe": [
+          "USD"
+        ],
+        "razorpay": [
+          "INR"
+        ],
+        "paddle": [],
+        "paymob": [],
+        "moyasar": [],
+        "lemonsqueezy": [],
+        "ecom": [],
+        "worldPay": [],
+        "myFatoorah": [],
+        "payfast": []
+      },
+      "_id": "6a0ed79de8cd0171a11c0683"
+    },
+    "pricing": {
+      "recommendedPlan": {
+        "isEnabled": true,
+        "_plan": "6666ea14ee5637f087d707b8"
+      },
+      "recommendedWaPlan": {
+        "isEnabled": true,
+        "_plan": "690dbe35b005f660fea59b9d"
+      },
+      "yearlyPlanBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "yearlyAddonBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "planFeatureDetails": {
+        "isEnabled": true,
+        "planFeatures": [
+          {
+            "_plan": "690dbe35b005f660fea59b9c",
+            "planName": "Little (WA)",
+            "planTagline": "This Plan includes",
+            "valueProposition": "For automating leads, bookings, and bulk messaging",
+            "features": [
+              "Appointment booking",
+              "WhatsApp Drip & Broadcast Campaigns",
+              "WhatsApp shop automation",
+              "Abandon cart Recovery",
+              "Order notification & tracking",
+              "Lead sync to CRM",
+              "WhatsApp widgets",
+              "Inbox suite for live agents",
+              "Custom attributes & tags",
+              "Reports & analytics"
+            ],
+            "featureTooltipText": [
+              "Let users schedule appointments directly on WhatsApp",
+              "Send messages to multiple users on WhatsApp at once",
+              "Let users view products, add to cart, and order on WhatsApp.",
+              "Send WhatsApp reminders to users with incomplete purchases",
+              "Keep customers informed with real-time order updates and tracking details",
+              "Automatically sync leads captured via chatbot to your connected CRM",
+              "Add WhatsApp chat widgets to your website for instant customer engagement",
+              "Manage all customer chats from multiple WhatsApp numbers in one unified inbox",
+              "Label and organize chats using tags or custom data fields for quick access",
+              "Track leads, resolution rate, escalation rate, message per session and more"
+            ],
+            "_id": "68ea9751b480503e74e27491"
+          },
+          {
+            "_plan": "690dbe35b005f660fea59b9d",
+            "planName": "King (WA)",
+            "planTagline": "Everything in Little Plan, Plus",
+            "valueProposition": "For Businesses handling high volumes and deeper integrations",
+            "features": [
+              "WhatsApp flows",
+              "Smart department routing",
+              "API integration in chatflows",
+              "Role-based access controls",
+              "Automatic ticket creation in help desk",
+              "Auto-response for live agent availability",
+              "Chatbot Engagement Reports",
+              "Chatflows Report",
+              "Free chatbot setup by our team",
+              "50+ integrations"
+            ],
+            "featureTooltipText": [
+              "Let users fill forms for sign up, shopping, appointment, survey & more without leaving WhatsApp",
+              "Automatically route user queries to the right department like Sales, Product, or Support based on issue type",
+              "Connect any external app to your chatflow using APIs",
+              "Assign platform access levels based on user roles",
+              "Create support tickets in your help desk or CRM automatically when customers message your bot.",
+              "Set live agent working hours and automatically notify users when they reach out beyond those hours.",
+              "Measure chatbot performance through detailed engagement metrics.",
+              "Review chatbot flow performance to identify improvement opportunities.",
+              "Get your chatbot created and configured by our expert team at no additional cost.",
+              "Connect with tools like Zapier, Razorpay, HubSpot, and Salesforce"
+            ],
+            "_id": "68ea9751b480503e74e27492"
+          },
+          {
+            "_plan": "6666e5e4ee5637f087d7071a",
+            "planName": "Baby",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abd9"
+          },
+          {
+            "_plan": "6666e9b1ee5637f087d70798",
+            "planName": "Little",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abda"
+          },
+          {
+            "_plan": "6666ea14ee5637f087d707b8",
+            "planName": "King",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abdb"
+          }
+        ]
+      },
+      "enterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Chatbot Platforms",
+          "Customized as per your need",
+          "Advanced analytics & reporting",
+          "Custom integrations",
+          "Custom campaigns & tracking",
+          "FB e-commerce integration",
+          "We’ll build it for you",
+          "Advanced security modules",
+          "Integrate custom LLMs",
+          "Enterprise grade fine tuning",
+          "Train AI on your knowledge base"
+        ],
+        "featureTooltipText": [
+          "Deploy your chatbot on WeChat, LINE, Viber, Google My Business, SMS, and Slack",
+          "Personalised for your branding, processes, and CX",
+          "Get in-depth insights on chats, leads, and performance",
+          "On-demand integrations tailored to your business needs",
+          "Create and track personalized chatbot campaigns.",
+          "Integrate chatbot with Facebook Shop",
+          "Our team sets up your chatbot for you",
+          "Secure your platform with robust protection layers",
+          "Integrate your preferred AI model for personalized chatbot responses",
+          "Advanced training tools to control how your AI responds",
+          "Train your bot using content from YouTube, RSS feeds, Dropbox, and more"
+        ]
+      },
+      "whatsappOnlyEnterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ],
+        "featureTooltipText": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ]
+      },
+      "detailedPricing": {
+        "isEnabled": false
+      },
+      "_id": "693a6cb514590b038eb3abd6"
+    },
+    "trial": {
+      "behaviorAfterExpire": "MOVE_TO_DEFAULT",
+      "behaviorAfterSignup": "6666ea14ee5637f087d707b8",
+      "_plan": "67f8bb278fcdbaade89bfb40",
+      "_planWhatsappOnly": "68da59d66d2d60108c957816",
+      "trialPerCustomer": 1,
+      "_id": "694938b6ebf8e073f8efd104"
+    },
+    "planVisibility": {
+      "enabledPlans": [
+        "WHATSAPP"
+      ],
+      "_id": "68d67e078e0b3ac3e0e08478"
+    }
   },
-  "code": 201,
-  "meta": ""
+  "code": 200
 }
-[AUTH] POST /auth/login -> 200
-[API] POST /messaging-automation/bots/v2 → 200
-[API DEBUG] POST /messaging-automation/bots/v2 response
+[API DEBUG] GET /v2/subscription/configuration pre-create
 {
   "success": true,
-  "message": "Success",
+  "message": "",
   "data": {
-    "_id": "6a54e01643133590f5824da7",
-    "_user": "6a54e01668156212285cae91",
+    "_id": "65e958c0356846d6057817bf",
     "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
-    },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-by-id-1783947286029-1@relinns.com"
-        ]
-      },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
-    },
-    "leadTrigger": "end",
-    "status": "CREATED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-by-id-1783947286675",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
-          },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
-          }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
-        ]
-      },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
-      },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
-      },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
-      },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e016bc4ecaafd30d28f6"
-    },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
-    },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-by-id-1783947286675",
-    "createdAt": "2026-07-13T12:54:46.853Z",
-    "updatedAt": "2026-07-13T12:54:46.882Z",
-    "__v": 0
-  }
-}
-[API] POST /messaging-automation/flows/flow → 200
-[API DEBUG] POST /messaging-automation/flows/flow response
-{
-  "success": true,
-  "message": "Success",
-  "data": {
-    "_id": "6a54e01643133590f5824db5",
-    "_user": "6a54e01668156212285cae91",
-    "_bot": "6a54e01643133590f5824da7",
-    "name": "qa-ma-flow-by-id-1783947286867",
-    "questions": [
-      {
-        "id": "7234193a-192b-4664-82e7-928eae5e81e1",
-        "status": "ACTIVE",
-        "name": "statement",
-        "type": "statement",
-        "label": "Welcome to the new chatflow",
-        "isLabelVisible": true,
-        "icon": "",
-        "example": "",
-        "header": "",
-        "footer": "",
-        "button": "",
-        "required": false,
-        "skip": false,
-        "queriesToHandle": 10,
-        "sendNotifications": true,
-        "back": false,
-        "delay": 1,
-        "options": [],
-        "message": {
-          "error": "",
-          "success": "",
-          "unavailable": "",
-          "configureDomains": {
-            "selectedDomainsList": [],
-            "domainErrorMessage": "This domain is not Acceptable"
-          }
-        },
-        "links": [],
-        "validation": false,
-        "next": {
-          "type": "question",
-          "target": ""
-        },
-        "appointmentHandler": "google",
-        "chatAssignment": {
-          "logic": "roundRobin",
-          "assignBy": "departments",
-          "teamMembers": [],
-          "departments": [],
-          "doNotassignToOfflineUsers": true,
-          "assignInBusinessHours": false
-        },
-        "aiConfig": {
-          "skipStaticIntro": false
-        },
-        "_id": "6a54e01643133590f5824db6"
-      }
-    ],
-    "description": "",
-    "analytics": {
-      "triggeredCount": 0,
-      "finishedCount": 0
-    },
-    "default": false,
-    "status": "ACTIVE",
-    "platform": "INSTAGRAM",
-    "createdAt": "2026-07-13T12:54:46.966Z",
-    "updatedAt": "2026-07-13T12:54:46.974Z",
-    "__v": 0
-  }
-}
-[API] GET /messaging-automation/flows/flow/6a54e01643133590f5824db5 → 200
-[API DEBUG] GET /messaging-automation/flows/flow/6a54e01643133590f5824db5 response
-{
-  "success": true,
-  "message": "Record(s) fetched successfully",
-  "data": {
-    "_id": "6a54e01643133590f5824db5",
-    "_user": "6a54e01668156212285cae91",
-    "_bot": "6a54e01643133590f5824da7",
-    "name": "qa-ma-flow-by-id-1783947286867",
-    "questions": [
-      {
-        "id": "7234193a-192b-4664-82e7-928eae5e81e1",
-        "status": "ACTIVE",
-        "name": "statement",
-        "type": "statement",
-        "label": "Welcome to the new chatflow",
-        "isLabelVisible": true,
-        "icon": "",
-        "example": "",
-        "header": "",
-        "footer": "",
-        "button": "",
-        "required": false,
-        "skip": false,
-        "queriesToHandle": 10,
-        "sendNotifications": true,
-        "back": false,
-        "delay": 1,
-        "options": [],
-        "message": {
-          "error": "",
-          "success": "",
-          "unavailable": "",
-          "configureDomains": {
-            "selectedDomainsList": [],
-            "domainErrorMessage": "This domain is not Acceptable"
-          }
-        },
-        "links": [],
-        "validation": false,
-        "next": {
-          "type": "question",
-          "target": ""
-        },
-        "appointmentHandler": "google",
-        "chatAssignment": {
-          "logic": "roundRobin",
-          "assignBy": "departments",
-          "teamMembers": [],
-          "departments": [],
-          "doNotassignToOfflineUsers": true,
-          "assignInBusinessHours": false
-        },
-        "aiConfig": {
-          "skipStaticIntro": false
-        },
-        "_id": "6a54e01643133590f5824db6"
-      }
-    ],
-    "description": "",
-    "analytics": {
-      "triggeredCount": 0,
-      "finishedCount": 0
-    },
-    "default": false,
-    "status": "ACTIVE",
-    "platform": "INSTAGRAM",
-    "createdAt": "2026-07-13T12:54:46.966Z",
-    "updatedAt": "2026-07-13T12:54:46.974Z",
-    "__v": 0
-  }
-}
-[API] DELETE /messaging-automation/flows/flow/6a54e01643133590f5824db5 → 200
-[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01643133590f5824db5 response
-{
-  "success": true,
-  "message": "Deleted successfully"
-}
-[API] DELETE /messaging-automation/bots/bot/6a54e01643133590f5824da7 → 200
-[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01643133590f5824da7 response
-{
-  "success": true,
-  "message": "Deleted successfully",
-  "data": {
-    "_id": "6a54e01643133590f5824da7",
-    "_user": "6a54e01668156212285cae91",
-    "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
-    },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-by-id-1783947286029-1@relinns.com"
-        ]
-      },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
-    },
-    "leadTrigger": "end",
-    "status": "DELETED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-by-id-1783947286675",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
-          },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
-          }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
-        ]
-      },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
-      },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
-      },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
-      },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e016bc4ecaafd30d28f6"
-    },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
-    },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-by-id-1783947286675",
-    "createdAt": "2026-07-13T12:54:46.853Z",
-    "updatedAt": "2026-07-13T12:54:47.243Z",
-    "__v": 0
-  }
-}
-[API] DELETE /customer/6a54e0166815625c175cae93 → 200
-[API DEBUG] DELETE /customer/6a54e0166815625c175cae93 response
-{
-  "success": true,
-  "message": "",
-  "code": 200,
-  "meta": ""
-}
-[API] DELETE /customer/6a54e01668156212285cae91 → 200
-[API DEBUG] DELETE /customer/6a54e01668156212285cae91 response
-{
-  "success": true,
-  "message": "",
-  "code": 200,
-  "meta": ""
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="Messaging automation smoke - flows APIs › BP-TC-08457: PUT /flows/flow/{id} updates the flow name for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="1.682">
-<properties>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: PUT /messaging-automation/flows/flow/{id} returns success=true without an envelope code field on E2.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/agency-login -> 200
-[API] POST /customer → 201
-[API DEBUG] POST /customer response
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "status": "ACTIVE",
-    "type": "CUSTOMER",
-    "description": "",
-    "_id": "6a54e01868156273fc5cae9f",
-    "_parent": "6a54e01868156268715cae9d",
-    "username": "qa-auto-ma-flow-update-1783947287709-1@relinns.com",
-    "role": "5fa913b09f70684af004db13",
-    "createdAt": "2026-07-13T12:54:48.063Z",
-    "updatedAt": "2026-07-13T12:54:48.063Z",
     "__v": 0,
-    "onboard": true
+    "createdAt": "2024-03-07T06:03:44.366Z",
+    "invoice": {
+      "companyName": "BotPenguin",
+      "streetAddress": "Rua Cap Pacheco e Chaves, 1004",
+      "city": "São Paulo",
+      "state": "São Paulo",
+      "country": "United States",
+      "currencyCode": "INR",
+      "zipCode": "13331292",
+      "contactNumber": {
+        "prefix": "91",
+        "number": "9876543211"
+      },
+      "contactEmail": "rootrel@relinns.com",
+      "taxIdentificationNumber": "53.960.918/0001-49",
+      "cityOfSupply": "punjab",
+      "countryOfSupply": "India",
+      "bankDetails": "Banco Inter.",
+      "logo": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1773734642203_zid.png",
+      "termsAndConditions": "Termos e Condições especificados em contrato.",
+      "disclaimer": "sdsd fgdfrr",
+      "_id": "69b93b2ce52b5017e1323f25"
+    },
+    "taxes": [
+      {
+        "title": "GST",
+        "percentage": 18,
+        "amount": 0,
+        "type": "percentage",
+        "applicableOnExport": false,
+        "_id": "6662d5fbc1d237baab5ea52a"
+      }
+    ],
+    "updatedAt": "2026-07-14T09:54:30.046Z",
+    "currencies": {
+      "code": [
+        "INR",
+        "USD"
+      ],
+      "default": "USD",
+      "isGraceApplicable": true,
+      "gracePeriod": 7,
+      "dunningRetryDelaysInDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "paymentGatewayConfig": {
+        "stripe": [
+          "USD"
+        ],
+        "razorpay": [
+          "INR"
+        ],
+        "paddle": [],
+        "paymob": [],
+        "moyasar": [],
+        "lemonsqueezy": [],
+        "ecom": [],
+        "worldPay": [],
+        "myFatoorah": [],
+        "payfast": []
+      },
+      "_id": "6a0ed79de8cd0171a11c0683"
+    },
+    "pricing": {
+      "recommendedPlan": {
+        "isEnabled": true,
+        "_plan": "6666ea14ee5637f087d707b8"
+      },
+      "recommendedWaPlan": {
+        "isEnabled": true,
+        "_plan": "690dbe35b005f660fea59b9d"
+      },
+      "yearlyPlanBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "yearlyAddonBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "planFeatureDetails": {
+        "isEnabled": true,
+        "planFeatures": [
+          {
+            "_plan": "690dbe35b005f660fea59b9c",
+            "planName": "Little (WA)",
+            "planTagline": "This Plan includes",
+            "valueProposition": "For automating leads, bookings, and bulk messaging",
+            "features": [
+              "Appointment booking",
+              "WhatsApp Drip & Broadcast Campaigns",
+              "WhatsApp shop automation",
+              "Abandon cart Recovery",
+              "Order notification & tracking",
+              "Lead sync to CRM",
+              "WhatsApp widgets",
+              "Inbox suite for live agents",
+              "Custom attributes & tags",
+              "Reports & analytics"
+            ],
+            "featureTooltipText": [
+              "Let users schedule appointments directly on WhatsApp",
+              "Send messages to multiple users on WhatsApp at once",
+              "Let users view products, add to cart, and order on WhatsApp.",
+              "Send WhatsApp reminders to users with incomplete purchases",
+              "Keep customers informed with real-time order updates and tracking details",
+              "Automatically sync leads captured via chatbot to your connected CRM",
+              "Add WhatsApp chat widgets to your website for instant customer engagement",
+              "Manage all customer chats from multiple WhatsApp numbers in one unified inbox",
+              "Label and organize chats using tags or custom data fields for quick access",
+              "Track leads, resolution rate, escalation rate, message per session and more"
+            ],
+            "_id": "68ea9751b480503e74e27491"
+          },
+          {
+            "_plan": "690dbe35b005f660fea59b9d",
+            "planName": "King (WA)",
+            "planTagline": "Everything in Little Plan, Plus",
+            "valueProposition": "For Businesses handling high volumes and deeper integrations",
+            "features": [
+              "WhatsApp flows",
+              "Smart department routing",
+              "API integration in chatflows",
+              "Role-based access controls",
+              "Automatic ticket creation in help desk",
+              "Auto-response for live agent availability",
+              "Chatbot Engagement Reports",
+              "Chatflows Report",
+              "Free chatbot setup by our team",
+              "50+ integrations"
+            ],
+            "featureTooltipText": [
+              "Let users fill forms for sign up, shopping, appointment, survey & more without leaving WhatsApp",
+              "Automatically route user queries to the right department like Sales, Product, or Support based on issue type",
+              "Connect any external app to your chatflow using APIs",
+              "Assign platform access levels based on user roles",
+              "Create support tickets in your help desk or CRM automatically when customers message your bot.",
+              "Set live agent working hours and automatically notify users when they reach out beyond those hours.",
+              "Measure chatbot performance through detailed engagement metrics.",
+              "Review chatbot flow performance to identify improvement opportunities.",
+              "Get your chatbot created and configured by our expert team at no additional cost.",
+              "Connect with tools like Zapier, Razorpay, HubSpot, and Salesforce"
+            ],
+            "_id": "68ea9751b480503e74e27492"
+          },
+          {
+            "_plan": "6666e5e4ee5637f087d7071a",
+            "planName": "Baby",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abd9"
+          },
+          {
+            "_plan": "6666e9b1ee5637f087d70798",
+            "planName": "Little",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abda"
+          },
+          {
+            "_plan": "6666ea14ee5637f087d707b8",
+            "planName": "King",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abdb"
+          }
+        ]
+      },
+      "enterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Chatbot Platforms",
+          "Customized as per your need",
+          "Advanced analytics & reporting",
+          "Custom integrations",
+          "Custom campaigns & tracking",
+          "FB e-commerce integration",
+          "We’ll build it for you",
+          "Advanced security modules",
+          "Integrate custom LLMs",
+          "Enterprise grade fine tuning",
+          "Train AI on your knowledge base"
+        ],
+        "featureTooltipText": [
+          "Deploy your chatbot on WeChat, LINE, Viber, Google My Business, SMS, and Slack",
+          "Personalised for your branding, processes, and CX",
+          "Get in-depth insights on chats, leads, and performance",
+          "On-demand integrations tailored to your business needs",
+          "Create and track personalized chatbot campaigns.",
+          "Integrate chatbot with Facebook Shop",
+          "Our team sets up your chatbot for you",
+          "Secure your platform with robust protection layers",
+          "Integrate your preferred AI model for personalized chatbot responses",
+          "Advanced training tools to control how your AI responds",
+          "Train your bot using content from YouTube, RSS feeds, Dropbox, and more"
+        ]
+      },
+      "whatsappOnlyEnterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ],
+        "featureTooltipText": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ]
+      },
+      "detailedPricing": {
+        "isEnabled": false
+      },
+      "_id": "693a6cb514590b038eb3abd6"
+    },
+    "trial": {
+      "behaviorAfterExpire": "MOVE_TO_DEFAULT",
+      "behaviorAfterSignup": "6666ea14ee5637f087d707b8",
+      "_plan": "67f8bb278fcdbaade89bfb40",
+      "_planWhatsappOnly": "68da59d66d2d60108c957816",
+      "trialPerCustomer": 1,
+      "_id": "694938b6ebf8e073f8efd104"
+    },
+    "planVisibility": {
+      "enabledPlans": [
+        "WHATSAPP"
+      ],
+      "_id": "68d67e078e0b3ac3e0e08478"
+    }
   },
-  "code": 201,
-  "meta": ""
+  "code": 200
 }
-[AUTH] POST /auth/login -> 200
-[API] POST /messaging-automation/bots/v2 → 200
-[API DEBUG] POST /messaging-automation/bots/v2 response
+[API] PUT /v2/subscription/configuration/ → 200
+[API DEBUG] PUT /v2/subscription/configuration/ response
 {
   "success": true,
-  "message": "Success",
+  "message": "",
   "data": {
-    "_id": "6a54e01843133590f5824dc6",
-    "_user": "6a54e01868156268715cae9d",
+    "_id": "65e958c0356846d6057817bf",
     "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
-    },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-update-1783947287709-1@relinns.com"
-        ]
-      },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
-    },
-    "leadTrigger": "end",
-    "status": "CREATED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-update-1783947288208",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
-          },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
-          }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
-        ]
-      },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
-      },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
-      },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
-      },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e018bc4ecaafd30d28f8"
-    },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
-    },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-update-1783947288208",
-    "createdAt": "2026-07-13T12:54:48.351Z",
-    "updatedAt": "2026-07-13T12:54:48.383Z",
-    "__v": 0
-  }
-}
-[API] POST /messaging-automation/flows/flow → 200
-[API DEBUG] POST /messaging-automation/flows/flow response
-{
-  "success": true,
-  "message": "Success",
-  "data": {
-    "_id": "6a54e01843133590f5824dd4",
-    "_user": "6a54e01868156268715cae9d",
-    "_bot": "6a54e01843133590f5824dc6",
-    "name": "qa-ma-flow-update-1783947288363",
-    "questions": [
-      {
-        "id": "4a8a2f05-f199-4493-b1a9-af70297a9fa5",
-        "status": "ACTIVE",
-        "name": "statement",
-        "type": "statement",
-        "label": "Welcome to the new chatflow",
-        "isLabelVisible": true,
-        "icon": "",
-        "example": "",
-        "header": "",
-        "footer": "",
-        "button": "",
-        "required": false,
-        "skip": false,
-        "queriesToHandle": 10,
-        "sendNotifications": true,
-        "back": false,
-        "delay": 1,
-        "options": [],
-        "message": {
-          "error": "",
-          "success": "",
-          "unavailable": "",
-          "configureDomains": {
-            "selectedDomainsList": [],
-            "domainErrorMessage": "This domain is not Acceptable"
-          }
-        },
-        "links": [],
-        "validation": false,
-        "next": {
-          "type": "question",
-          "target": ""
-        },
-        "appointmentHandler": "google",
-        "chatAssignment": {
-          "logic": "roundRobin",
-          "assignBy": "departments",
-          "teamMembers": [],
-          "departments": [],
-          "doNotassignToOfflineUsers": true,
-          "assignInBusinessHours": false
-        },
-        "aiConfig": {
-          "skipStaticIntro": false
-        },
-        "_id": "6a54e01843133590f5824dd5"
-      }
-    ],
-    "description": "",
-    "analytics": {
-      "triggeredCount": 0,
-      "finishedCount": 0
-    },
-    "default": false,
-    "status": "ACTIVE",
-    "platform": "INSTAGRAM",
-    "createdAt": "2026-07-13T12:54:48.499Z",
-    "updatedAt": "2026-07-13T12:54:48.505Z",
-    "__v": 0
-  }
-}
-[API] PUT /messaging-automation/flows/flow/6a54e01843133590f5824dd4 → 200
-[API DEBUG] PUT /messaging-automation/flows/flow/6a54e01843133590f5824dd4 response
-{
-  "success": true,
-  "message": "Updated successfully",
-  "data": {
-    "_id": "6a54e01843133590f5824dd4",
-    "_user": "6a54e01868156268715cae9d",
-    "_bot": "6a54e01843133590f5824dc6",
-    "name": "qa-ma-flow-renamed-1783947288511",
-    "questions": [
-      {
-        "id": "4a8a2f05-f199-4493-b1a9-af70297a9fa5",
-        "status": "ACTIVE",
-        "name": "statement",
-        "type": "statement",
-        "label": "Welcome to the new chatflow",
-        "isLabelVisible": true,
-        "icon": "",
-        "example": "",
-        "header": "",
-        "footer": "",
-        "button": "",
-        "required": false,
-        "skip": false,
-        "queriesToHandle": 10,
-        "sendNotifications": true,
-        "back": false,
-        "delay": 1,
-        "options": [],
-        "message": {
-          "error": "",
-          "success": "",
-          "unavailable": "",
-          "configureDomains": {
-            "selectedDomainsList": [],
-            "domainErrorMessage": "This domain is not Acceptable"
-          }
-        },
-        "links": [],
-        "validation": false,
-        "next": {
-          "type": "question",
-          "target": ""
-        },
-        "appointmentHandler": "google",
-        "chatAssignment": {
-          "logic": "roundRobin",
-          "assignBy": "departments",
-          "teamMembers": [],
-          "departments": [],
-          "doNotassignToOfflineUsers": true,
-          "assignInBusinessHours": false
-        },
-        "aiConfig": {
-          "skipStaticIntro": false
-        },
-        "_id": "6a54e01843133590f5824dd5"
-      }
-    ],
-    "description": "",
-    "analytics": {
-      "triggeredCount": 0,
-      "finishedCount": 0
-    },
-    "default": false,
-    "status": "ACTIVE",
-    "platform": "INSTAGRAM",
-    "createdAt": "2026-07-13T12:54:48.499Z",
-    "updatedAt": "2026-07-13T12:54:48.606Z",
-    "__v": 0
-  }
-}
-[API] DELETE /messaging-automation/flows/flow/6a54e01843133590f5824dd4 → 200
-[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01843133590f5824dd4 response
-{
-  "success": true,
-  "message": "Deleted successfully"
-}
-[API] DELETE /messaging-automation/bots/bot/6a54e01843133590f5824dc6 → 200
-[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01843133590f5824dc6 response
-{
-  "success": true,
-  "message": "Deleted successfully",
-  "data": {
-    "_id": "6a54e01843133590f5824dc6",
-    "_user": "6a54e01868156268715cae9d",
-    "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
-    },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-update-1783947287709-1@relinns.com"
-        ]
-      },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
-    },
-    "leadTrigger": "end",
-    "status": "DELETED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-update-1783947288208",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
-          },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
-          }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
-        ]
-      },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
-      },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
-      },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
-      },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e018bc4ecaafd30d28f8"
-    },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
-    },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-update-1783947288208",
-    "createdAt": "2026-07-13T12:54:48.351Z",
-    "updatedAt": "2026-07-13T12:54:48.969Z",
-    "__v": 0
-  }
-}
-[API] DELETE /customer/6a54e01868156273fc5cae9f → 200
-[API DEBUG] DELETE /customer/6a54e01868156273fc5cae9f response
-{
-  "success": true,
-  "message": "",
-  "code": 200,
-  "meta": ""
-}
-[API] DELETE /customer/6a54e01868156268715cae9d → 200
-[API DEBUG] DELETE /customer/6a54e01868156268715cae9d response
-{
-  "success": true,
-  "message": "",
-  "code": 200,
-  "meta": ""
-}
-]]>
-</system-out>
-</testcase>
-<testcase name="Messaging automation smoke - flows APIs › BP-TC-08354: PUT /flows/flow-question/{id} should mutate the flow question for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="1.705">
-<properties>
-<property name="fail" value="Observed on July 13, 2026: PUT /messaging-automation/flows/flow-question/{id} returns success=false with &quot;Cannot read properties of null (reading &apos;_id&apos;)&quot; for the supplied payload on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
-</property>
-<property name="observed" value="Observed on July 13, 2026: PUT /messaging-automation/flows/flow-question/6a54e01a43133590f5824df6 returned success=false code=undefined msg=&quot;Cannot read properties of null (reading &apos;_id&apos;)&quot;.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/agency-login -> 200
-[API] POST /customer → 201
-[API DEBUG] POST /customer response
-{
-  "success": true,
-  "message": "",
-  "data": {
-    "status": "ACTIVE",
-    "type": "CUSTOMER",
-    "description": "",
-    "_id": "6a54e01968156280715caeab",
-    "_parent": "6a54e019681562c3d75caea9",
-    "username": "qa-auto-ma-flow-question-1783947289405-1@relinns.com",
-    "role": "5fa913b09f70684af004db13",
-    "createdAt": "2026-07-13T12:54:49.641Z",
-    "updatedAt": "2026-07-13T12:54:49.641Z",
     "__v": 0,
-    "onboard": true
-  },
-  "code": 201,
-  "meta": ""
-}
-[AUTH] POST /auth/login -> 200
-[API] POST /messaging-automation/bots/v2 → 200
-[API DEBUG] POST /messaging-automation/bots/v2 response
-{
-  "success": true,
-  "message": "Success",
-  "data": {
-    "_id": "6a54e01a43133590f5824de7",
-    "_user": "6a54e019681562c3d75caea9",
-    "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
+    "createdAt": "2024-03-07T06:03:44.366Z",
+    "invoice": {
+      "companyName": "BotPenguin",
+      "streetAddress": "Rua Cap Pacheco e Chaves, 1004",
+      "city": "São Paulo",
+      "state": "São Paulo",
+      "country": "United States",
+      "currencyCode": "INR",
+      "zipCode": "13331292",
+      "contactNumber": {
+        "prefix": "91",
+        "number": "9876543211"
+      },
+      "contactEmail": "rootrel@relinns.com",
+      "taxIdentificationNumber": "53.960.918/0001-49",
+      "cityOfSupply": "punjab",
+      "countryOfSupply": "India",
+      "bankDetails": "Banco Inter.",
+      "logo": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1773734642203_zid.png",
+      "termsAndConditions": "Termos e Condições especificados em contrato.",
+      "disclaimer": "sdsd fgdfrr",
+      "_id": "69b93b2ce52b5017e1323f25"
     },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-question-1783947289405-1@relinns.com"
-        ]
-      },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
-    },
-    "leadTrigger": "end",
-    "status": "CREATED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-question-1783947289780",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
-          },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
-          }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
-        ]
-      },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
-      },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
-      },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
-      },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e01abc4ecaafd30d28fa"
-    },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
-    },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-question-1783947289780",
-    "createdAt": "2026-07-13T12:54:50.022Z",
-    "updatedAt": "2026-07-13T12:54:50.051Z",
-    "__v": 0
-  }
-}
-[API] POST /messaging-automation/flows/flow → 200
-[API DEBUG] POST /messaging-automation/flows/flow response
-{
-  "success": true,
-  "message": "Success",
-  "data": {
-    "_id": "6a54e01a43133590f5824df5",
-    "_user": "6a54e019681562c3d75caea9",
-    "_bot": "6a54e01a43133590f5824de7",
-    "name": "qa-ma-flow-question-1783947290033",
-    "questions": [
+    "taxes": [
       {
-        "id": "93d7d4a7-e5fe-4910-b2fa-241f0de01130",
-        "status": "ACTIVE",
-        "name": "statement",
-        "type": "statement",
-        "label": "Welcome to the new chatflow",
-        "isLabelVisible": true,
-        "icon": "",
-        "example": "",
-        "header": "",
-        "footer": "",
-        "button": "",
-        "required": false,
-        "skip": false,
-        "queriesToHandle": 10,
-        "sendNotifications": true,
-        "back": false,
-        "delay": 1,
-        "options": [],
-        "message": {
-          "error": "",
-          "success": "",
-          "unavailable": "",
-          "configureDomains": {
-            "selectedDomainsList": [],
-            "domainErrorMessage": "This domain is not Acceptable"
-          }
-        },
-        "links": [],
-        "validation": false,
-        "next": {
-          "type": "question",
-          "target": ""
-        },
-        "appointmentHandler": "google",
-        "chatAssignment": {
-          "logic": "roundRobin",
-          "assignBy": "departments",
-          "teamMembers": [],
-          "departments": [],
-          "doNotassignToOfflineUsers": true,
-          "assignInBusinessHours": false
-        },
-        "aiConfig": {
-          "skipStaticIntro": false
-        },
-        "_id": "6a54e01a43133590f5824df6"
+        "title": "GST",
+        "percentage": 18,
+        "amount": 0,
+        "type": "percentage",
+        "applicableOnExport": false,
+        "_id": "6662d5fbc1d237baab5ea52a"
+      },
+      {
+        "title": "qa-auto-tax-1784022999468",
+        "percentage": 1,
+        "amount": 0,
+        "type": "percentage",
+        "applicableOnExport": false,
+        "_id": "6a5607d705d62325b09ca2c3"
       }
     ],
-    "description": "",
-    "analytics": {
-      "triggeredCount": 0,
-      "finishedCount": 0
-    },
-    "default": false,
-    "status": "ACTIVE",
-    "platform": "INSTAGRAM",
-    "createdAt": "2026-07-13T12:54:50.124Z",
-    "updatedAt": "2026-07-13T12:54:50.130Z",
-    "__v": 0
-  }
-}
-[API] PUT /messaging-automation/flows/flow-question/6a54e01a43133590f5824df6 → 400
-[API DEBUG] PUT /messaging-automation/flows/flow-question/6a54e01a43133590f5824df6 response
-{
-  "success": false,
-  "message": "Cannot read properties of null (reading '_id')"
-}
-[API] DELETE /messaging-automation/flows/flow/6a54e01a43133590f5824df5 → 200
-[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01a43133590f5824df5 response
-{
-  "success": true,
-  "message": "Deleted successfully"
-}
-[API] DELETE /messaging-automation/bots/bot/6a54e01a43133590f5824de7 → 200
-[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01a43133590f5824de7 response
-{
-  "success": true,
-  "message": "Deleted successfully",
-  "data": {
-    "_id": "6a54e01a43133590f5824de7",
-    "_user": "6a54e019681562c3d75caea9",
-    "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
-    },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-question-1783947289405-1@relinns.com"
-        ]
+    "updatedAt": "2026-07-14T09:56:39.728Z",
+    "currencies": {
+      "code": [
+        "INR",
+        "USD"
+      ],
+      "default": "USD",
+      "isGraceApplicable": true,
+      "gracePeriod": 7,
+      "dunningRetryDelaysInDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "paymentGatewayConfig": {
+        "stripe": [
+          "USD"
+        ],
+        "razorpay": [
+          "INR"
+        ],
+        "paddle": [],
+        "paymob": [],
+        "moyasar": [],
+        "lemonsqueezy": [],
+        "ecom": [],
+        "worldPay": [],
+        "myFatoorah": [],
+        "payfast": []
       },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
+      "_id": "6a0ed79de8cd0171a11c0683"
     },
-    "leadTrigger": "end",
-    "status": "DELETED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-question-1783947289780",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
+    "pricing": {
+      "recommendedPlan": {
+        "isEnabled": true,
+        "_plan": "6666ea14ee5637f087d707b8"
+      },
+      "recommendedWaPlan": {
+        "isEnabled": true,
+        "_plan": "690dbe35b005f660fea59b9d"
+      },
+      "yearlyPlanBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "yearlyAddonBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "planFeatureDetails": {
+        "isEnabled": true,
+        "planFeatures": [
+          {
+            "_plan": "690dbe35b005f660fea59b9c",
+            "planName": "Little (WA)",
+            "planTagline": "This Plan includes",
+            "valueProposition": "For automating leads, bookings, and bulk messaging",
+            "features": [
+              "Appointment booking",
+              "WhatsApp Drip & Broadcast Campaigns",
+              "WhatsApp shop automation",
+              "Abandon cart Recovery",
+              "Order notification & tracking",
+              "Lead sync to CRM",
+              "WhatsApp widgets",
+              "Inbox suite for live agents",
+              "Custom attributes & tags",
+              "Reports & analytics"
+            ],
+            "featureTooltipText": [
+              "Let users schedule appointments directly on WhatsApp",
+              "Send messages to multiple users on WhatsApp at once",
+              "Let users view products, add to cart, and order on WhatsApp.",
+              "Send WhatsApp reminders to users with incomplete purchases",
+              "Keep customers informed with real-time order updates and tracking details",
+              "Automatically sync leads captured via chatbot to your connected CRM",
+              "Add WhatsApp chat widgets to your website for instant customer engagement",
+              "Manage all customer chats from multiple WhatsApp numbers in one unified inbox",
+              "Label and organize chats using tags or custom data fields for quick access",
+              "Track leads, resolution rate, escalation rate, message per session and more"
+            ],
+            "_id": "68ea9751b480503e74e27491"
           },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
+          {
+            "_plan": "690dbe35b005f660fea59b9d",
+            "planName": "King (WA)",
+            "planTagline": "Everything in Little Plan, Plus",
+            "valueProposition": "For Businesses handling high volumes and deeper integrations",
+            "features": [
+              "WhatsApp flows",
+              "Smart department routing",
+              "API integration in chatflows",
+              "Role-based access controls",
+              "Automatic ticket creation in help desk",
+              "Auto-response for live agent availability",
+              "Chatbot Engagement Reports",
+              "Chatflows Report",
+              "Free chatbot setup by our team",
+              "50+ integrations"
+            ],
+            "featureTooltipText": [
+              "Let users fill forms for sign up, shopping, appointment, survey & more without leaving WhatsApp",
+              "Automatically route user queries to the right department like Sales, Product, or Support based on issue type",
+              "Connect any external app to your chatflow using APIs",
+              "Assign platform access levels based on user roles",
+              "Create support tickets in your help desk or CRM automatically when customers message your bot.",
+              "Set live agent working hours and automatically notify users when they reach out beyond those hours.",
+              "Measure chatbot performance through detailed engagement metrics.",
+              "Review chatbot flow performance to identify improvement opportunities.",
+              "Get your chatbot created and configured by our expert team at no additional cost.",
+              "Connect with tools like Zapier, Razorpay, HubSpot, and Salesforce"
+            ],
+            "_id": "68ea9751b480503e74e27492"
+          },
+          {
+            "_plan": "6666e5e4ee5637f087d7071a",
+            "planName": "Baby",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abd9"
+          },
+          {
+            "_plan": "6666e9b1ee5637f087d70798",
+            "planName": "Little",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abda"
+          },
+          {
+            "_plan": "6666ea14ee5637f087d707b8",
+            "planName": "King",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abdb"
           }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
         ]
       },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
+      "enterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Chatbot Platforms",
+          "Customized as per your need",
+          "Advanced analytics & reporting",
+          "Custom integrations",
+          "Custom campaigns & tracking",
+          "FB e-commerce integration",
+          "We’ll build it for you",
+          "Advanced security modules",
+          "Integrate custom LLMs",
+          "Enterprise grade fine tuning",
+          "Train AI on your knowledge base"
+        ],
+        "featureTooltipText": [
+          "Deploy your chatbot on WeChat, LINE, Viber, Google My Business, SMS, and Slack",
+          "Personalised for your branding, processes, and CX",
+          "Get in-depth insights on chats, leads, and performance",
+          "On-demand integrations tailored to your business needs",
+          "Create and track personalized chatbot campaigns.",
+          "Integrate chatbot with Facebook Shop",
+          "Our team sets up your chatbot for you",
+          "Secure your platform with robust protection layers",
+          "Integrate your preferred AI model for personalized chatbot responses",
+          "Advanced training tools to control how your AI responds",
+          "Train your bot using content from YouTube, RSS feeds, Dropbox, and more"
+        ]
       },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
+      "whatsappOnlyEnterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ],
+        "featureTooltipText": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ]
       },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
+      "detailedPricing": {
+        "isEnabled": false
       },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e01abc4ecaafd30d28fa"
+      "_id": "693a6cb514590b038eb3abd6"
     },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
+    "trial": {
+      "behaviorAfterExpire": "MOVE_TO_DEFAULT",
+      "behaviorAfterSignup": "6666ea14ee5637f087d707b8",
+      "_plan": "67f8bb278fcdbaade89bfb40",
+      "_planWhatsappOnly": "68da59d66d2d60108c957816",
+      "trialPerCustomer": 1,
+      "_id": "694938b6ebf8e073f8efd104"
     },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-question-1783947289780",
-    "createdAt": "2026-07-13T12:54:50.022Z",
-    "updatedAt": "2026-07-13T12:54:50.734Z",
-    "__v": 0
-  }
+    "planVisibility": {
+      "enabledPlans": [
+        "WHATSAPP"
+      ],
+      "_id": "68d67e078e0b3ac3e0e08478"
+    }
+  },
+  "code": 200
 }
-[API] DELETE /customer/6a54e01968156280715caeab → 200
-[API DEBUG] DELETE /customer/6a54e01968156280715caeab response
-{
-  "success": true,
-  "message": "",
-  "code": 200,
-  "meta": ""
-}
-[API] DELETE /customer/6a54e019681562c3d75caea9 → 200
-[API DEBUG] DELETE /customer/6a54e019681562c3d75caea9 response
-{
-  "success": true,
-  "message": "",
-  "code": 200,
-  "meta": ""
-}
-
-[[ATTACHMENT|../../test-results/messaging-automation-smoke-ab5de-moke-functional-destructive-smoke/error-context.md]]
-]]>
-</system-out>
-</testcase>
-<testcase name="Messaging automation smoke - flows APIs › BP-TC-08388: DELETE /flows/flow/{id} deletes the flow created for a temporary messaging bot @smoke @functional @destructive" classname="tests/messaging-automation/smoke/flows/flows.spec.ts" time="1.583">
-<properties>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/bots/v2 returns success=true without an envelope code field on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: POST /messaging-automation/flows/flow returns success=true without an envelope code field on E2.">
-</property>
-<property name="spec-drift" value="Observed on July 13, 2026: GET /messaging-automation/flows/flow/{id} returns success=true with data=null after a successful delete on E2 instead of returning 404 as the manual matrix expects.">
-</property>
-</properties>
-<system-out>
-<![CDATA[[AUTH] POST /auth/agency-login -> 200
-[API] POST /customer → 201
-[API DEBUG] POST /customer response
+[API DEBUG] PUT /v2/subscription/configuration/ create tax qa-auto-tax-1784022999468
 {
   "success": true,
   "message": "",
   "data": {
-    "status": "ACTIVE",
-    "type": "CUSTOMER",
-    "description": "",
-    "_id": "6a54e01b68156249b25caeb7",
-    "_parent": "6a54e01b681562a80d5caeb5",
-    "username": "qa-auto-ma-flow-delete-1783947291127-1@relinns.com",
-    "role": "5fa913b09f70684af004db13",
-    "createdAt": "2026-07-13T12:54:51.604Z",
-    "updatedAt": "2026-07-13T12:54:51.604Z",
+    "_id": "65e958c0356846d6057817bf",
+    "_agency": "614c81464774d71b1fad621f",
     "__v": 0,
-    "onboard": true
-  },
-  "code": 201,
-  "meta": ""
-}
-[AUTH] POST /auth/login -> 200
-[API] POST /messaging-automation/bots/v2 → 200
-[API DEBUG] POST /messaging-automation/bots/v2 response
-{
-  "success": true,
-  "message": "Success",
-  "data": {
-    "_id": "6a54e01b43133590f5824e08",
-    "_user": "6a54e01b681562a80d5caeb5",
-    "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
+    "createdAt": "2024-03-07T06:03:44.366Z",
+    "invoice": {
+      "companyName": "BotPenguin",
+      "streetAddress": "Rua Cap Pacheco e Chaves, 1004",
+      "city": "São Paulo",
+      "state": "São Paulo",
+      "country": "United States",
+      "currencyCode": "INR",
+      "zipCode": "13331292",
+      "contactNumber": {
+        "prefix": "91",
+        "number": "9876543211"
+      },
+      "contactEmail": "rootrel@relinns.com",
+      "taxIdentificationNumber": "53.960.918/0001-49",
+      "cityOfSupply": "punjab",
+      "countryOfSupply": "India",
+      "bankDetails": "Banco Inter.",
+      "logo": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1773734642203_zid.png",
+      "termsAndConditions": "Termos e Condições especificados em contrato.",
+      "disclaimer": "sdsd fgdfrr",
+      "_id": "69b93b2ce52b5017e1323f25"
     },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-delete-1783947291127-1@relinns.com"
-        ]
-      },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
-    },
-    "leadTrigger": "end",
-    "status": "CREATED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-delete-1783947291687",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
-          },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
-          }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
-        ]
-      },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
-      },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
-      },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
-      },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e01bbc4ecaafd30d28fc"
-    },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
-    },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-delete-1783947291687",
-    "createdAt": "2026-07-13T12:54:51.774Z",
-    "updatedAt": "2026-07-13T12:54:51.807Z",
-    "__v": 0
-  }
-}
-[API] POST /messaging-automation/flows/flow → 200
-[API DEBUG] POST /messaging-automation/flows/flow response
-{
-  "success": true,
-  "message": "Success",
-  "data": {
-    "_id": "6a54e01b43133590f5824e16",
-    "_user": "6a54e01b681562a80d5caeb5",
-    "_bot": "6a54e01b43133590f5824e08",
-    "name": "qa-ma-flow-delete-1783947291881",
-    "questions": [
+    "taxes": [
       {
-        "id": "5a7026d7-a58e-42fe-8a49-cdb3c0b16546",
-        "status": "ACTIVE",
-        "name": "statement",
-        "type": "statement",
-        "label": "Welcome to the new chatflow",
-        "isLabelVisible": true,
-        "icon": "",
-        "example": "",
-        "header": "",
-        "footer": "",
-        "button": "",
-        "required": false,
-        "skip": false,
-        "queriesToHandle": 10,
-        "sendNotifications": true,
-        "back": false,
-        "delay": 1,
-        "options": [],
-        "message": {
-          "error": "",
-          "success": "",
-          "unavailable": "",
-          "configureDomains": {
-            "selectedDomainsList": [],
-            "domainErrorMessage": "This domain is not Acceptable"
-          }
-        },
-        "links": [],
-        "validation": false,
-        "next": {
-          "type": "question",
-          "target": ""
-        },
-        "appointmentHandler": "google",
-        "chatAssignment": {
-          "logic": "roundRobin",
-          "assignBy": "departments",
-          "teamMembers": [],
-          "departments": [],
-          "doNotassignToOfflineUsers": true,
-          "assignInBusinessHours": false
-        },
-        "aiConfig": {
-          "skipStaticIntro": false
-        },
-        "_id": "6a54e01b43133590f5824e17"
+        "title": "GST",
+        "percentage": 18,
+        "amount": 0,
+        "type": "percentage",
+        "applicableOnExport": false,
+        "_id": "6662d5fbc1d237baab5ea52a"
+      },
+      {
+        "title": "qa-auto-tax-1784022999468",
+        "percentage": 1,
+        "amount": 0,
+        "type": "percentage",
+        "applicableOnExport": false,
+        "_id": "6a5607d705d62325b09ca2c3"
       }
     ],
-    "description": "",
-    "analytics": {
-      "triggeredCount": 0,
-      "finishedCount": 0
-    },
-    "default": false,
-    "status": "ACTIVE",
-    "platform": "INSTAGRAM",
-    "createdAt": "2026-07-13T12:54:51.970Z",
-    "updatedAt": "2026-07-13T12:54:51.979Z",
-    "__v": 0
-  }
-}
-[API] DELETE /messaging-automation/flows/flow/6a54e01b43133590f5824e16 → 200
-[API DEBUG] DELETE /messaging-automation/flows/flow/6a54e01b43133590f5824e16 response
-{
-  "success": true,
-  "message": "Deleted successfully"
-}
-[API] GET /messaging-automation/flows/flow/6a54e01b43133590f5824e16 → 200
-[API DEBUG] GET /messaging-automation/flows/flow/6a54e01b43133590f5824e16 response
-{
-  "success": true,
-  "message": "Record(s) fetched successfully",
-  "data": null
-}
-[API] DELETE /messaging-automation/bots/bot/6a54e01b43133590f5824e08 → 200
-[API DEBUG] DELETE /messaging-automation/bots/bot/6a54e01b43133590f5824e08 response
-{
-  "success": true,
-  "message": "Deleted successfully",
-  "data": {
-    "_id": "6a54e01b43133590f5824e08",
-    "_user": "6a54e01b681562a80d5caeb5",
-    "_agency": "614c81464774d71b1fad621f",
-    "instagram": {
-      "tokenPermissions": []
-    },
-    "sms": {
-      "direction": []
-    },
-    "alertSettings": {
-      "email": {
-        "status": true,
-        "subject": "New lead from your Instagram Bot",
-        "emails": [
-          "qa-auto-ma-flow-delete-1783947291127-1@relinns.com"
-        ]
+    "updatedAt": "2026-07-14T09:56:39.728Z",
+    "currencies": {
+      "code": [
+        "INR",
+        "USD"
+      ],
+      "default": "USD",
+      "isGraceApplicable": true,
+      "gracePeriod": 7,
+      "dunningRetryDelaysInDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "paymentGatewayConfig": {
+        "stripe": [
+          "USD"
+        ],
+        "razorpay": [
+          "INR"
+        ],
+        "paddle": [],
+        "paymob": [],
+        "moyasar": [],
+        "lemonsqueezy": [],
+        "ecom": [],
+        "worldPay": [],
+        "myFatoorah": [],
+        "payfast": []
       },
-      "sendWeeklyReport": false,
-      "leadRevisitAlert": false
+      "_id": "6a0ed79de8cd0171a11c0683"
     },
-    "leadTrigger": "end",
-    "status": "DELETED",
-    "platform": "INSTAGRAM",
-    "description": "",
-    "iceBreaker": [],
-    "name": "qa-ma-flow-delete-1783947291687",
-    "counts": {
-      "subscribers": 0,
-      "messages": 0,
-      "subscribersCurrentCycle": 0,
-      "messagesCurrentCycle": 0
-    },
-    "useCase": "survey-feedback",
-    "isTokenExpiryMailSent": false,
-    "ai": {
-      "version": "v1",
-      "messages": {
-        "start": "Hey, I am conversational chatbot trained using Generative AI. How can I help you today?",
-        "noAnswer": "That’s a great question! But, I may not have the specific information you’re looking for at the moment, but I’m here to support you with other queries and ensure you get the best possible assistance. Please feel free to ask me something else, and I’ll do my best to provide a helpful response.",
-        "profanity": "I am not quite used to such language. I request you to be professional in our communication.",
-        "unusualChatHandling": {
-          "unableToAnswer": {
-            "showErrorMessage": true,
-            "rephraseErrorMessage": false
+    "pricing": {
+      "recommendedPlan": {
+        "isEnabled": true,
+        "_plan": "6666ea14ee5637f087d707b8"
+      },
+      "recommendedWaPlan": {
+        "isEnabled": true,
+        "_plan": "690dbe35b005f660fea59b9d"
+      },
+      "yearlyPlanBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "yearlyAddonBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "planFeatureDetails": {
+        "isEnabled": true,
+        "planFeatures": [
+          {
+            "_plan": "690dbe35b005f660fea59b9c",
+            "planName": "Little (WA)",
+            "planTagline": "This Plan includes",
+            "valueProposition": "For automating leads, bookings, and bulk messaging",
+            "features": [
+              "Appointment booking",
+              "WhatsApp Drip & Broadcast Campaigns",
+              "WhatsApp shop automation",
+              "Abandon cart Recovery",
+              "Order notification & tracking",
+              "Lead sync to CRM",
+              "WhatsApp widgets",
+              "Inbox suite for live agents",
+              "Custom attributes & tags",
+              "Reports & analytics"
+            ],
+            "featureTooltipText": [
+              "Let users schedule appointments directly on WhatsApp",
+              "Send messages to multiple users on WhatsApp at once",
+              "Let users view products, add to cart, and order on WhatsApp.",
+              "Send WhatsApp reminders to users with incomplete purchases",
+              "Keep customers informed with real-time order updates and tracking details",
+              "Automatically sync leads captured via chatbot to your connected CRM",
+              "Add WhatsApp chat widgets to your website for instant customer engagement",
+              "Manage all customer chats from multiple WhatsApp numbers in one unified inbox",
+              "Label and organize chats using tags or custom data fields for quick access",
+              "Track leads, resolution rate, escalation rate, message per session and more"
+            ],
+            "_id": "68ea9751b480503e74e27491"
           },
-          "inAppropriateLanguage": {
-            "showErrorMessage": true,
-            "stopChatBotResponse": false,
-            "rephraseErrorMessage": false
+          {
+            "_plan": "690dbe35b005f660fea59b9d",
+            "planName": "King (WA)",
+            "planTagline": "Everything in Little Plan, Plus",
+            "valueProposition": "For Businesses handling high volumes and deeper integrations",
+            "features": [
+              "WhatsApp flows",
+              "Smart department routing",
+              "API integration in chatflows",
+              "Role-based access controls",
+              "Automatic ticket creation in help desk",
+              "Auto-response for live agent availability",
+              "Chatbot Engagement Reports",
+              "Chatflows Report",
+              "Free chatbot setup by our team",
+              "50+ integrations"
+            ],
+            "featureTooltipText": [
+              "Let users fill forms for sign up, shopping, appointment, survey & more without leaving WhatsApp",
+              "Automatically route user queries to the right department like Sales, Product, or Support based on issue type",
+              "Connect any external app to your chatflow using APIs",
+              "Assign platform access levels based on user roles",
+              "Create support tickets in your help desk or CRM automatically when customers message your bot.",
+              "Set live agent working hours and automatically notify users when they reach out beyond those hours.",
+              "Measure chatbot performance through detailed engagement metrics.",
+              "Review chatbot flow performance to identify improvement opportunities.",
+              "Get your chatbot created and configured by our expert team at no additional cost.",
+              "Connect with tools like Zapier, Razorpay, HubSpot, and Salesforce"
+            ],
+            "_id": "68ea9751b480503e74e27492"
+          },
+          {
+            "_plan": "6666e5e4ee5637f087d7071a",
+            "planName": "Baby",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abd9"
+          },
+          {
+            "_plan": "6666e9b1ee5637f087d70798",
+            "planName": "Little",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abda"
+          },
+          {
+            "_plan": "6666ea14ee5637f087d707b8",
+            "planName": "King",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abdb"
           }
-        }
-      },
-      "knowledgeBase": "v2",
-      "hasTrainingError": false,
-      "letAIDecide": true,
-      "consumedFreeUsage": 0,
-      "allowedFreeUsage": 100,
-      "consumptionAlerts": [],
-      "contentLanguage": [],
-      "chatGPT": {
-        "model": "gpt-4.1",
-        "knowledgeMix": [
-          "KNOWLEDGEMIX"
         ]
       },
-      "claude": {
-        "model": "claude-sonnet-4-20250514",
-        "knowledgeMix": []
+      "enterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Chatbot Platforms",
+          "Customized as per your need",
+          "Advanced analytics & reporting",
+          "Custom integrations",
+          "Custom campaigns & tracking",
+          "FB e-commerce integration",
+          "We’ll build it for you",
+          "Advanced security modules",
+          "Integrate custom LLMs",
+          "Enterprise grade fine tuning",
+          "Train AI on your knowledge base"
+        ],
+        "featureTooltipText": [
+          "Deploy your chatbot on WeChat, LINE, Viber, Google My Business, SMS, and Slack",
+          "Personalised for your branding, processes, and CX",
+          "Get in-depth insights on chats, leads, and performance",
+          "On-demand integrations tailored to your business needs",
+          "Create and track personalized chatbot campaigns.",
+          "Integrate chatbot with Facebook Shop",
+          "Our team sets up your chatbot for you",
+          "Secure your platform with robust protection layers",
+          "Integrate your preferred AI model for personalized chatbot responses",
+          "Advanced training tools to control how your AI responds",
+          "Train your bot using content from YouTube, RSS feeds, Dropbox, and more"
+        ]
       },
-      "gemini": {
-        "model": "gemini-2.0-flash",
-        "knowledgeMix": []
+      "whatsappOnlyEnterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ],
+        "featureTooltipText": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ]
       },
-      "deepseek": {
-        "model": "deepseek-chat",
-        "knowledgeMix": []
+      "detailedPricing": {
+        "isEnabled": false
       },
-      "openRouter": {
-        "model": "gpt-5.1",
-        "knowledgeMix": []
-      },
-      "defaultLLM": "chat-gpt",
-      "sanitize": {
-        "formatting": "PARAGRAPH",
-        "language": "ENGLISH"
-      },
-      "config": {
-        "maxUserWords": 100,
-        "messageLimit": {
-          "count": 10,
-          "seconds": 60
-        },
-        "showReferenceLink": false,
-        "shouldUseChatHistory": false
-      },
-      "_persona": "6a54e01bbc4ecaafd30d28fc"
+      "_id": "693a6cb514590b038eb3abd6"
     },
-    "embeddingModel": "text-embedding-3-large",
-    "generalSettings": {
-      "sessionExpiry": {
-        "inactivityMessage": {
-          "active": false
-        },
-        "onEndChat": false,
-        "sessionUnit": "HOURS"
-      },
-      "revisitTriggerKeywords": [
-        "Restart"
-      ],
-      "liveChatTriggerKeywords": [
-        "Live Chat"
-      ],
-      "liveChatRequestExpiryTime": 300000
+    "trial": {
+      "behaviorAfterExpire": "MOVE_TO_DEFAULT",
+      "behaviorAfterSignup": "6666ea14ee5637f087d707b8",
+      "_plan": "67f8bb278fcdbaade89bfb40",
+      "_planWhatsappOnly": "68da59d66d2d60108c957816",
+      "trialPerCustomer": 1,
+      "_id": "694938b6ebf8e073f8efd104"
     },
-    "menusOpened": [],
-    "currentCreationStep": "SETUP",
-    "quickReplies": [],
-    "managementName": "qa-ma-flow-delete-1783947291687",
-    "createdAt": "2026-07-13T12:54:51.774Z",
-    "updatedAt": "2026-07-13T12:54:52.172Z",
-    "__v": 0
+    "planVisibility": {
+      "enabledPlans": [
+        "WHATSAPP"
+      ],
+      "_id": "68d67e078e0b3ac3e0e08478"
+    }
+  },
+  "code": 200
+}
+[API DEBUG] DELETE /v2/subscription/configuration/tax 6a5607d705d62325b09ca2c3 status=200
+{
+  "status": 200,
+  "envelope": {
+    "success": true,
+    "message": "",
+    "data": {
+      "_id": "65e958c0356846d6057817bf",
+      "_agency": "614c81464774d71b1fad621f",
+      "__v": 0,
+      "createdAt": "2024-03-07T06:03:44.366Z",
+      "invoice": {
+        "companyName": "BotPenguin",
+        "streetAddress": "Rua Cap Pacheco e Chaves, 1004",
+        "city": "São Paulo",
+        "state": "São Paulo",
+        "country": "United States",
+        "currencyCode": "INR",
+        "zipCode": "13331292",
+        "contactNumber": {
+          "prefix": "91",
+          "number": "9876543211"
+        },
+        "contactEmail": "rootrel@relinns.com",
+        "taxIdentificationNumber": "53.960.918/0001-49",
+        "cityOfSupply": "punjab",
+        "countryOfSupply": "India",
+        "bankDetails": "Banco Inter.",
+        "logo": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1773734642203_zid.png",
+        "termsAndConditions": "Termos e Condições especificados em contrato.",
+        "disclaimer": "sdsd fgdfrr",
+        "_id": "69b93b2ce52b5017e1323f25"
+      },
+      "taxes": [
+        {
+          "title": "GST",
+          "percentage": 18,
+          "amount": 0,
+          "type": "percentage",
+          "applicableOnExport": false,
+          "_id": "6662d5fbc1d237baab5ea52a"
+        }
+      ],
+      "updatedAt": "2026-07-14T09:56:39.814Z",
+      "currencies": {
+        "code": [
+          "INR",
+          "USD"
+        ],
+        "default": "USD",
+        "isGraceApplicable": true,
+        "gracePeriod": 7,
+        "dunningRetryDelaysInDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "paymentGatewayConfig": {
+          "stripe": [
+            "USD"
+          ],
+          "razorpay": [
+            "INR"
+          ],
+          "paddle": [],
+          "paymob": [],
+          "moyasar": [],
+          "lemonsqueezy": [],
+          "ecom": [],
+          "worldPay": [],
+          "myFatoorah": [],
+          "payfast": []
+        },
+        "_id": "6a0ed79de8cd0171a11c0683"
+      },
+      "pricing": {
+        "recommendedPlan": {
+          "isEnabled": true,
+          "_plan": "6666ea14ee5637f087d707b8"
+        },
+        "recommendedWaPlan": {
+          "isEnabled": true,
+          "_plan": "690dbe35b005f660fea59b9d"
+        },
+        "yearlyPlanBenefit": {
+          "isEnabled": true,
+          "message": "2 Months FREE"
+        },
+        "yearlyAddonBenefit": {
+          "isEnabled": true,
+          "message": "2 Months FREE"
+        },
+        "planFeatureDetails": {
+          "isEnabled": true,
+          "planFeatures": [
+            {
+              "_plan": "690dbe35b005f660fea59b9c",
+              "planName": "Little (WA)",
+              "planTagline": "This Plan includes",
+              "valueProposition": "For automating leads, bookings, and bulk messaging",
+              "features": [
+                "Appointment booking",
+                "WhatsApp Drip & Broadcast Campaigns",
+                "WhatsApp shop automation",
+                "Abandon cart Recovery",
+                "Order notification & tracking",
+                "Lead sync to CRM",
+                "WhatsApp widgets",
+                "Inbox suite for live agents",
+                "Custom attributes & tags",
+                "Reports & analytics"
+              ],
+              "featureTooltipText": [
+                "Let users schedule appointments directly on WhatsApp",
+                "Send messages to multiple users on WhatsApp at once",
+                "Let users view products, add to cart, and order on WhatsApp.",
+                "Send WhatsApp reminders to users with incomplete purchases",
+                "Keep customers informed with real-time order updates and tracking details",
+                "Automatically sync leads captured via chatbot to your connected CRM",
+                "Add WhatsApp chat widgets to your website for instant customer engagement",
+                "Manage all customer chats from multiple WhatsApp numbers in one unified inbox",
+                "Label and organize chats using tags or custom data fields for quick access",
+                "Track leads, resolution rate, escalation rate, message per session and more"
+              ],
+              "_id": "68ea9751b480503e74e27491"
+            },
+            {
+              "_plan": "690dbe35b005f660fea59b9d",
+              "planName": "King (WA)",
+              "planTagline": "Everything in Little Plan, Plus",
+              "valueProposition": "For Businesses handling high volumes and deeper integrations",
+              "features": [
+                "WhatsApp flows",
+                "Smart department routing",
+                "API integration in chatflows",
+                "Role-based access controls",
+                "Automatic ticket creation in help desk",
+                "Auto-response for live agent availability",
+                "Chatbot Engagement Reports",
+                "Chatflows Report",
+                "Free chatbot setup by our team",
+                "50+ integrations"
+              ],
+              "featureTooltipText": [
+                "Let users fill forms for sign up, shopping, appointment, survey & more without leaving WhatsApp",
+                "Automatically route user queries to the right department like Sales, Product, or Support based on issue type",
+                "Connect any external app to your chatflow using APIs",
+                "Assign platform access levels based on user roles",
+                "Create support tickets in your help desk or CRM automatically when customers message your bot.",
+                "Set live agent working hours and automatically notify users when they reach out beyond those hours.",
+                "Measure chatbot performance through detailed engagement metrics.",
+                "Review chatbot flow performance to identify improvement opportunities.",
+                "Get your chatbot created and configured by our expert team at no additional cost.",
+                "Connect with tools like Zapier, Razorpay, HubSpot, and Salesforce"
+              ],
+              "_id": "68ea9751b480503e74e27492"
+            },
+            {
+              "_plan": "6666e5e4ee5637f087d7071a",
+              "planName": "Baby",
+              "planTagline": "testing",
+              "valueProposition": "testing",
+              "features": [
+                "testing",
+                "testing"
+              ],
+              "featureTooltipText": [
+                "testing",
+                "testing"
+              ],
+              "_id": "693a6cb514590b038eb3abd9"
+            },
+            {
+              "_plan": "6666e9b1ee5637f087d70798",
+              "planName": "Little",
+              "planTagline": "testing",
+              "valueProposition": "testing",
+              "features": [
+                "testing",
+                "testing"
+              ],
+              "_id": "693a6cb514590b038eb3abda"
+            },
+            {
+              "_plan": "6666ea14ee5637f087d707b8",
+              "planName": "King",
+              "planTagline": "testing",
+              "valueProposition": "testing",
+              "features": [
+                "testing",
+                "testing"
+              ],
+              "featureTooltipText": [
+                "testing",
+                "testing"
+              ],
+              "_id": "693a6cb514590b038eb3abdb"
+            }
+          ]
+        },
+        "enterPrisePlan": {
+          "isEnabled": true,
+          "planName": "Emperor Plan",
+          "pricingText": "Custom Pricing",
+          "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+          "planTagline": "Everything in King Plan Plus",
+          "valueProposition": "For enterprises with custom needs & high volumes",
+          "messageLimitLabel": "As per Need",
+          "conversationLimitLabel": "As per Need",
+          "chatbotLimitLabel": "Unlimited",
+          "agentLimitLabel": "Unlimited",
+          "features": [
+            "Chatbot Platforms",
+            "Customized as per your need",
+            "Advanced analytics & reporting",
+            "Custom integrations",
+            "Custom campaigns & tracking",
+            "FB e-commerce integration",
+            "We’ll build it for you",
+            "Advanced security modules",
+            "Integrate custom LLMs",
+            "Enterprise grade fine tuning",
+            "Train AI on your knowledge base"
+          ],
+          "featureTooltipText": [
+            "Deploy your chatbot on WeChat, LINE, Viber, Google My Business, SMS, and Slack",
+            "Personalised for your branding, processes, and CX",
+            "Get in-depth insights on chats, leads, and performance",
+            "On-demand integrations tailored to your business needs",
+            "Create and track personalized chatbot campaigns.",
+            "Integrate chatbot with Facebook Shop",
+            "Our team sets up your chatbot for you",
+            "Secure your platform with robust protection layers",
+            "Integrate your preferred AI model for personalized chatbot responses",
+            "Advanced training tools to control how your AI responds",
+            "Train your bot using content from YouTube, RSS feeds, Dropbox, and more"
+          ]
+        },
+        "whatsappOnlyEnterPrisePlan": {
+          "isEnabled": true,
+          "planName": "Emperor Plan",
+          "pricingText": "Custom Pricing",
+          "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+          "planTagline": "Everything in King Plan Plus",
+          "valueProposition": "For enterprises with custom needs & high volumes",
+          "messageLimitLabel": "As per Need",
+          "conversationLimitLabel": "As per Need",
+          "chatbotLimitLabel": "Unlimited",
+          "agentLimitLabel": "Unlimited",
+          "features": [
+            "Custom integrations",
+            "Click-to-WhatsApp ad management",
+            "Advanced drip & broadcast campaigns",
+            "Repeat Purchase Reminders",
+            "Customer Success Officer",
+            "Export Reports in CSV",
+            "Customer Segment-based Reports",
+            "Tag-based Reports"
+          ],
+          "featureTooltipText": [
+            "Custom integrations",
+            "Click-to-WhatsApp ad management",
+            "Advanced drip & broadcast campaigns",
+            "Repeat Purchase Reminders",
+            "Customer Success Officer",
+            "Export Reports in CSV",
+            "Customer Segment-based Reports",
+            "Tag-based Reports"
+          ]
+        },
+        "detailedPricing": {
+          "isEnabled": false
+        },
+        "_id": "693a6cb514590b038eb3abd6"
+      },
+      "trial": {
+        "behaviorAfterExpire": "MOVE_TO_DEFAULT",
+        "behaviorAfterSignup": "6666ea14ee5637f087d707b8",
+        "_plan": "67f8bb278fcdbaade89bfb40",
+        "_planWhatsappOnly": "68da59d66d2d60108c957816",
+        "trialPerCustomer": 1,
+        "_id": "694938b6ebf8e073f8efd104"
+      },
+      "planVisibility": {
+        "enabledPlans": [
+          "WHATSAPP"
+        ],
+        "_id": "68d67e078e0b3ac3e0e08478"
+      }
+    },
+    "code": 200
   }
 }
-[API] DELETE /customer/6a54e01b68156249b25caeb7 → 200
-[API DEBUG] DELETE /customer/6a54e01b68156249b25caeb7 response
+[API] GET /v2/subscription/configuration → 200
+[API DEBUG] GET /v2/subscription/configuration response
 {
   "success": true,
   "message": "",
-  "code": 200,
-  "meta": ""
+  "data": {
+    "_id": "65e958c0356846d6057817bf",
+    "_agency": "614c81464774d71b1fad621f",
+    "__v": 0,
+    "createdAt": "2024-03-07T06:03:44.366Z",
+    "invoice": {
+      "companyName": "BotPenguin",
+      "streetAddress": "Rua Cap Pacheco e Chaves, 1004",
+      "city": "São Paulo",
+      "state": "São Paulo",
+      "country": "United States",
+      "currencyCode": "INR",
+      "zipCode": "13331292",
+      "contactNumber": {
+        "prefix": "91",
+        "number": "9876543211"
+      },
+      "contactEmail": "rootrel@relinns.com",
+      "taxIdentificationNumber": "53.960.918/0001-49",
+      "cityOfSupply": "punjab",
+      "countryOfSupply": "India",
+      "bankDetails": "Banco Inter.",
+      "logo": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1773734642203_zid.png",
+      "termsAndConditions": "Termos e Condições especificados em contrato.",
+      "disclaimer": "sdsd fgdfrr",
+      "_id": "69b93b2ce52b5017e1323f25"
+    },
+    "taxes": [
+      {
+        "title": "GST",
+        "percentage": 18,
+        "amount": 0,
+        "type": "percentage",
+        "applicableOnExport": false,
+        "_id": "6662d5fbc1d237baab5ea52a"
+      }
+    ],
+    "updatedAt": "2026-07-14T09:56:39.814Z",
+    "currencies": {
+      "code": [
+        "INR",
+        "USD"
+      ],
+      "default": "USD",
+      "isGraceApplicable": true,
+      "gracePeriod": 7,
+      "dunningRetryDelaysInDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "paymentGatewayConfig": {
+        "stripe": [
+          "USD"
+        ],
+        "razorpay": [
+          "INR"
+        ],
+        "paddle": [],
+        "paymob": [],
+        "moyasar": [],
+        "lemonsqueezy": [],
+        "ecom": [],
+        "worldPay": [],
+        "myFatoorah": [],
+        "payfast": []
+      },
+      "_id": "6a0ed79de8cd0171a11c0683"
+    },
+    "pricing": {
+      "recommendedPlan": {
+        "isEnabled": true,
+        "_plan": "6666ea14ee5637f087d707b8"
+      },
+      "recommendedWaPlan": {
+        "isEnabled": true,
+        "_plan": "690dbe35b005f660fea59b9d"
+      },
+      "yearlyPlanBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "yearlyAddonBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "planFeatureDetails": {
+        "isEnabled": true,
+        "planFeatures": [
+          {
+            "_plan": "690dbe35b005f660fea59b9c",
+            "planName": "Little (WA)",
+            "planTagline": "This Plan includes",
+            "valueProposition": "For automating leads, bookings, and bulk messaging",
+            "features": [
+              "Appointment booking",
+              "WhatsApp Drip & Broadcast Campaigns",
+              "WhatsApp shop automation",
+              "Abandon cart Recovery",
+              "Order notification & tracking",
+              "Lead sync to CRM",
+              "WhatsApp widgets",
+              "Inbox suite for live agents",
+              "Custom attributes & tags",
+              "Reports & analytics"
+            ],
+            "featureTooltipText": [
+              "Let users schedule appointments directly on WhatsApp",
+              "Send messages to multiple users on WhatsApp at once",
+              "Let users view products, add to cart, and order on WhatsApp.",
+              "Send WhatsApp reminders to users with incomplete purchases",
+              "Keep customers informed with real-time order updates and tracking details",
+              "Automatically sync leads captured via chatbot to your connected CRM",
+              "Add WhatsApp chat widgets to your website for instant customer engagement",
+              "Manage all customer chats from multiple WhatsApp numbers in one unified inbox",
+              "Label and organize chats using tags or custom data fields for quick access",
+              "Track leads, resolution rate, escalation rate, message per session and more"
+            ],
+            "_id": "68ea9751b480503e74e27491"
+          },
+          {
+            "_plan": "690dbe35b005f660fea59b9d",
+            "planName": "King (WA)",
+            "planTagline": "Everything in Little Plan, Plus",
+            "valueProposition": "For Businesses handling high volumes and deeper integrations",
+            "features": [
+              "WhatsApp flows",
+              "Smart department routing",
+              "API integration in chatflows",
+              "Role-based access controls",
+              "Automatic ticket creation in help desk",
+              "Auto-response for live agent availability",
+              "Chatbot Engagement Reports",
+              "Chatflows Report",
+              "Free chatbot setup by our team",
+              "50+ integrations"
+            ],
+            "featureTooltipText": [
+              "Let users fill forms for sign up, shopping, appointment, survey & more without leaving WhatsApp",
+              "Automatically route user queries to the right department like Sales, Product, or Support based on issue type",
+              "Connect any external app to your chatflow using APIs",
+              "Assign platform access levels based on user roles",
+              "Create support tickets in your help desk or CRM automatically when customers message your bot.",
+              "Set live agent working hours and automatically notify users when they reach out beyond those hours.",
+              "Measure chatbot performance through detailed engagement metrics.",
+              "Review chatbot flow performance to identify improvement opportunities.",
+              "Get your chatbot created and configured by our expert team at no additional cost.",
+              "Connect with tools like Zapier, Razorpay, HubSpot, and Salesforce"
+            ],
+            "_id": "68ea9751b480503e74e27492"
+          },
+          {
+            "_plan": "6666e5e4ee5637f087d7071a",
+            "planName": "Baby",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abd9"
+          },
+          {
+            "_plan": "6666e9b1ee5637f087d70798",
+            "planName": "Little",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abda"
+          },
+          {
+            "_plan": "6666ea14ee5637f087d707b8",
+            "planName": "King",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abdb"
+          }
+        ]
+      },
+      "enterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Chatbot Platforms",
+          "Customized as per your need",
+          "Advanced analytics & reporting",
+          "Custom integrations",
+          "Custom campaigns & tracking",
+          "FB e-commerce integration",
+          "We’ll build it for you",
+          "Advanced security modules",
+          "Integrate custom LLMs",
+          "Enterprise grade fine tuning",
+          "Train AI on your knowledge base"
+        ],
+        "featureTooltipText": [
+          "Deploy your chatbot on WeChat, LINE, Viber, Google My Business, SMS, and Slack",
+          "Personalised for your branding, processes, and CX",
+          "Get in-depth insights on chats, leads, and performance",
+          "On-demand integrations tailored to your business needs",
+          "Create and track personalized chatbot campaigns.",
+          "Integrate chatbot with Facebook Shop",
+          "Our team sets up your chatbot for you",
+          "Secure your platform with robust protection layers",
+          "Integrate your preferred AI model for personalized chatbot responses",
+          "Advanced training tools to control how your AI responds",
+          "Train your bot using content from YouTube, RSS feeds, Dropbox, and more"
+        ]
+      },
+      "whatsappOnlyEnterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ],
+        "featureTooltipText": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ]
+      },
+      "detailedPricing": {
+        "isEnabled": false
+      },
+      "_id": "693a6cb514590b038eb3abd6"
+    },
+    "trial": {
+      "behaviorAfterExpire": "MOVE_TO_DEFAULT",
+      "behaviorAfterSignup": "6666ea14ee5637f087d707b8",
+      "_plan": "67f8bb278fcdbaade89bfb40",
+      "_planWhatsappOnly": "68da59d66d2d60108c957816",
+      "trialPerCustomer": 1,
+      "_id": "694938b6ebf8e073f8efd104"
+    },
+    "planVisibility": {
+      "enabledPlans": [
+        "WHATSAPP"
+      ],
+      "_id": "68d67e078e0b3ac3e0e08478"
+    }
+  },
+  "code": 200
 }
-[API] DELETE /customer/6a54e01b681562a80d5caeb5 → 200
-[API DEBUG] DELETE /customer/6a54e01b681562a80d5caeb5 response
+[API DEBUG] GET /v2/subscription/configuration verify delete qa-auto-tax-1784022999468
 {
   "success": true,
   "message": "",
-  "code": 200,
-  "meta": ""
+  "data": {
+    "_id": "65e958c0356846d6057817bf",
+    "_agency": "614c81464774d71b1fad621f",
+    "__v": 0,
+    "createdAt": "2024-03-07T06:03:44.366Z",
+    "invoice": {
+      "companyName": "BotPenguin",
+      "streetAddress": "Rua Cap Pacheco e Chaves, 1004",
+      "city": "São Paulo",
+      "state": "São Paulo",
+      "country": "United States",
+      "currencyCode": "INR",
+      "zipCode": "13331292",
+      "contactNumber": {
+        "prefix": "91",
+        "number": "9876543211"
+      },
+      "contactEmail": "rootrel@relinns.com",
+      "taxIdentificationNumber": "53.960.918/0001-49",
+      "cityOfSupply": "punjab",
+      "countryOfSupply": "India",
+      "bankDetails": "Banco Inter.",
+      "logo": "https://common-internal.s3.ap-south-1.amazonaws.com/uploads/1773734642203_zid.png",
+      "termsAndConditions": "Termos e Condições especificados em contrato.",
+      "disclaimer": "sdsd fgdfrr",
+      "_id": "69b93b2ce52b5017e1323f25"
+    },
+    "taxes": [
+      {
+        "title": "GST",
+        "percentage": 18,
+        "amount": 0,
+        "type": "percentage",
+        "applicableOnExport": false,
+        "_id": "6662d5fbc1d237baab5ea52a"
+      }
+    ],
+    "updatedAt": "2026-07-14T09:56:39.814Z",
+    "currencies": {
+      "code": [
+        "INR",
+        "USD"
+      ],
+      "default": "USD",
+      "isGraceApplicable": true,
+      "gracePeriod": 7,
+      "dunningRetryDelaysInDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "paymentGatewayConfig": {
+        "stripe": [
+          "USD"
+        ],
+        "razorpay": [
+          "INR"
+        ],
+        "paddle": [],
+        "paymob": [],
+        "moyasar": [],
+        "lemonsqueezy": [],
+        "ecom": [],
+        "worldPay": [],
+        "myFatoorah": [],
+        "payfast": []
+      },
+      "_id": "6a0ed79de8cd0171a11c0683"
+    },
+    "pricing": {
+      "recommendedPlan": {
+        "isEnabled": true,
+        "_plan": "6666ea14ee5637f087d707b8"
+      },
+      "recommendedWaPlan": {
+        "isEnabled": true,
+        "_plan": "690dbe35b005f660fea59b9d"
+      },
+      "yearlyPlanBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "yearlyAddonBenefit": {
+        "isEnabled": true,
+        "message": "2 Months FREE"
+      },
+      "planFeatureDetails": {
+        "isEnabled": true,
+        "planFeatures": [
+          {
+            "_plan": "690dbe35b005f660fea59b9c",
+            "planName": "Little (WA)",
+            "planTagline": "This Plan includes",
+            "valueProposition": "For automating leads, bookings, and bulk messaging",
+            "features": [
+              "Appointment booking",
+              "WhatsApp Drip & Broadcast Campaigns",
+              "WhatsApp shop automation",
+              "Abandon cart Recovery",
+              "Order notification & tracking",
+              "Lead sync to CRM",
+              "WhatsApp widgets",
+              "Inbox suite for live agents",
+              "Custom attributes & tags",
+              "Reports & analytics"
+            ],
+            "featureTooltipText": [
+              "Let users schedule appointments directly on WhatsApp",
+              "Send messages to multiple users on WhatsApp at once",
+              "Let users view products, add to cart, and order on WhatsApp.",
+              "Send WhatsApp reminders to users with incomplete purchases",
+              "Keep customers informed with real-time order updates and tracking details",
+              "Automatically sync leads captured via chatbot to your connected CRM",
+              "Add WhatsApp chat widgets to your website for instant customer engagement",
+              "Manage all customer chats from multiple WhatsApp numbers in one unified inbox",
+              "Label and organize chats using tags or custom data fields for quick access",
+              "Track leads, resolution rate, escalation rate, message per session and more"
+            ],
+            "_id": "68ea9751b480503e74e27491"
+          },
+          {
+            "_plan": "690dbe35b005f660fea59b9d",
+            "planName": "King (WA)",
+            "planTagline": "Everything in Little Plan, Plus",
+            "valueProposition": "For Businesses handling high volumes and deeper integrations",
+            "features": [
+              "WhatsApp flows",
+              "Smart department routing",
+              "API integration in chatflows",
+              "Role-based access controls",
+              "Automatic ticket creation in help desk",
+              "Auto-response for live agent availability",
+              "Chatbot Engagement Reports",
+              "Chatflows Report",
+              "Free chatbot setup by our team",
+              "50+ integrations"
+            ],
+            "featureTooltipText": [
+              "Let users fill forms for sign up, shopping, appointment, survey & more without leaving WhatsApp",
+              "Automatically route user queries to the right department like Sales, Product, or Support based on issue type",
+              "Connect any external app to your chatflow using APIs",
+              "Assign platform access levels based on user roles",
+              "Create support tickets in your help desk or CRM automatically when customers message your bot.",
+              "Set live agent working hours and automatically notify users when they reach out beyond those hours.",
+              "Measure chatbot performance through detailed engagement metrics.",
+              "Review chatbot flow performance to identify improvement opportunities.",
+              "Get your chatbot created and configured by our expert team at no additional cost.",
+              "Connect with tools like Zapier, Razorpay, HubSpot, and Salesforce"
+            ],
+            "_id": "68ea9751b480503e74e27492"
+          },
+          {
+            "_plan": "6666e5e4ee5637f087d7071a",
+            "planName": "Baby",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abd9"
+          },
+          {
+            "_plan": "6666e9b1ee5637f087d70798",
+            "planName": "Little",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abda"
+          },
+          {
+            "_plan": "6666ea14ee5637f087d707b8",
+            "planName": "King",
+            "planTagline": "testing",
+            "valueProposition": "testing",
+            "features": [
+              "testing",
+              "testing"
+            ],
+            "featureTooltipText": [
+              "testing",
+              "testing"
+            ],
+            "_id": "693a6cb514590b038eb3abdb"
+          }
+        ]
+      },
+      "enterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Chatbot Platforms",
+          "Customized as per your need",
+          "Advanced analytics & reporting",
+          "Custom integrations",
+          "Custom campaigns & tracking",
+          "FB e-commerce integration",
+          "We’ll build it for you",
+          "Advanced security modules",
+          "Integrate custom LLMs",
+          "Enterprise grade fine tuning",
+          "Train AI on your knowledge base"
+        ],
+        "featureTooltipText": [
+          "Deploy your chatbot on WeChat, LINE, Viber, Google My Business, SMS, and Slack",
+          "Personalised for your branding, processes, and CX",
+          "Get in-depth insights on chats, leads, and performance",
+          "On-demand integrations tailored to your business needs",
+          "Create and track personalized chatbot campaigns.",
+          "Integrate chatbot with Facebook Shop",
+          "Our team sets up your chatbot for you",
+          "Secure your platform with robust protection layers",
+          "Integrate your preferred AI model for personalized chatbot responses",
+          "Advanced training tools to control how your AI responds",
+          "Train your bot using content from YouTube, RSS feeds, Dropbox, and more"
+        ]
+      },
+      "whatsappOnlyEnterPrisePlan": {
+        "isEnabled": true,
+        "planName": "Emperor Plan",
+        "pricingText": "Custom Pricing",
+        "contactUsUrl": "https://api.whatsapp.com/send/?phone=919740374298&text=Hey+BotPenguin%21+I+am+interested+in+hiring+you+to+serve+my+enterprise+needs.++++++I+used+developer%40botpenguin.com+as+an+email+to+sign+up+on+BotPenguin.Please+share+more+details+on+the+enterprise+plan+and+pricing.&type=phone_number&app_absent=0",
+        "planTagline": "Everything in King Plan Plus",
+        "valueProposition": "For enterprises with custom needs & high volumes",
+        "messageLimitLabel": "As per Need",
+        "conversationLimitLabel": "As per Need",
+        "chatbotLimitLabel": "Unlimited",
+        "agentLimitLabel": "Unlimited",
+        "features": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ],
+        "featureTooltipText": [
+          "Custom integrations",
+          "Click-to-WhatsApp ad management",
+          "Advanced drip & broadcast campaigns",
+          "Repeat Purchase Reminders",
+          "Customer Success Officer",
+          "Export Reports in CSV",
+          "Customer Segment-based Reports",
+          "Tag-based Reports"
+        ]
+      },
+      "detailedPricing": {
+        "isEnabled": false
+      },
+      "_id": "693a6cb514590b038eb3abd6"
+    },
+    "trial": {
+      "behaviorAfterExpire": "MOVE_TO_DEFAULT",
+      "behaviorAfterSignup": "6666ea14ee5637f087d707b8",
+      "_plan": "67f8bb278fcdbaade89bfb40",
+      "_planWhatsappOnly": "68da59d66d2d60108c957816",
+      "trialPerCustomer": 1,
+      "_id": "694938b6ebf8e073f8efd104"
+    },
+    "planVisibility": {
+      "enabledPlans": [
+        "WHATSAPP"
+      ],
+      "_id": "68d67e078e0b3ac3e0e08478"
+    }
+  },
+  "code": 200
 }
 ]]>
 </system-out>
