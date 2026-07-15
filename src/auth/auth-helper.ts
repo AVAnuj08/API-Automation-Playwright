@@ -1,4 +1,5 @@
 import type { APIRequestContext } from '@playwright/test';
+import { logApiCall } from '../core/api-logger';
 
 export interface AuthCredentials {
   username: string;
@@ -152,12 +153,19 @@ export class AuthHelper implements AuthTokenProvider {
 
   private async login(): Promise<string> {
     const path = this.loginPath;
+    const startedAt = Date.now();
     const response = await this.context.post(this.url(path), {
       data: this.loginPayload(),
       headers: { 'Content-Type': 'application/json' },
     });
 
-    console.log(`[AUTH] POST ${path} -> ${response.status()}`);
+    logApiCall({
+      kind: 'AUTH',
+      method: 'POST',
+      path,
+      status: response.status(),
+      durationMs: Date.now() - startedAt,
+    });
 
     if (!response.ok()) {
       throw new Error(`AuthHelper: login failed with HTTP ${response.status()}.`);
@@ -230,6 +238,7 @@ export class AuthHelper implements AuthTokenProvider {
     }
 
     const path = '/auth/verify-otp/super-admin';
+    const startedAt = Date.now();
     const response = await this.context.post(this.url(path), {
       data: {
         username: this.credentials.username,
@@ -239,7 +248,13 @@ export class AuthHelper implements AuthTokenProvider {
       headers: { 'Content-Type': 'application/json' },
     });
 
-    console.log(`[AUTH] POST ${path} -> ${response.status()}`);
+    logApiCall({
+      kind: 'AUTH',
+      method: 'POST',
+      path,
+      status: response.status(),
+      durationMs: Date.now() - startedAt,
+    });
 
     if (!response.ok()) {
       throw new Error(`AuthHelper: super-admin OTP verification failed with HTTP ${response.status()}.`);
