@@ -12,10 +12,10 @@
 | Integration | 7 |
 | Messaging | 2 |
 | Messaging Automation | 19 |
-| Subscription V2 | 16 |
+| Subscription V2 | 21 |
 | Upload | 3 |
 | User | 63 |
-| Total | 146 |
+| Total | 151 |
 
 ## Bot Builder
 
@@ -126,6 +126,11 @@
 | BP-TC-13455 | GET /v2/subscription/partner/configuration/used-currencies returns 200 with used currency data | @smoke @functional | /v2/subscription/partner/configuration/used-currencies |
 | BP-TC-13559 | GET /v2/subscription/partner/plan returns 200 with partner plan data | @smoke @functional | /v2/subscription/partner/plan |
 | BP-TC-13628 | GET /v2/subscription/partner/plan/available-plan returns 200 with available plan data | @smoke @functional | /v2/subscription/partner/plan/available-plan |
+| BP-TC-13868 | GET /v2/subscription/partner/subscription returns 200 with partner subscription data | @smoke @functional | /v2/subscription/partner/subscription |
+| BP-TC-13937 | POST /v2/subscription/partner/subscription/addon creates addon subscription payment flow | @smoke @functional @destructive | /v2/subscription/partner/subscription/addon |
+| BP-TC-13971 | GET /v2/subscription/partner/subscription/addon-subscription returns 200 with addon subscription data | @smoke @functional | /v2/subscription/partner/subscription/addon-subscription |
+| BP-TC-14006 | POST /v2/subscription/partner/subscription/addon/direct creates direct addon subscription flow | @smoke @functional @destructive | /v2/subscription/partner/subscription/addon/direct |
+| BP-TC-14142 | GET /v2/subscription/partner/subscription/view-subscription returns 200 with subscription data | @smoke @functional | /v2/subscription/partner/subscription/view-subscription |
 
 ## Upload
 
