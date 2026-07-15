@@ -1,9 +1,14 @@
 import { defineConfig } from '@playwright/test';
 import * as dotenv from 'dotenv';
+import * as fs from 'fs';
 import * as path from 'path';
 
-// Load .env from workspace root (the "API Testing" directory)
+// Load local .env first, then a GitLab file-type variable path when CI provides API_ENV.
 dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+if (process.env.API_ENV && fs.existsSync(process.env.API_ENV)) {
+  dotenv.config({ path: process.env.API_ENV, override: true });
+}
 
 export default defineConfig({
   // Global timeout per test — generous for network API calls
