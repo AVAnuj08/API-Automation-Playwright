@@ -17,12 +17,12 @@ smoke-tests:
     PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
   before_script:
     - |
-      ENV_FILE_PATH="${QA_ENV_FILE:-${ENV_FILE:-${DOTENV_FILE:-${PLAYWRIGHT_ENV_FILE:-}}}}"
+      ENV_FILE_PATH="${API_ENV:-${QA_ENV_FILE:-${ENV_FILE:-${DOTENV_FILE:-${PLAYWRIGHT_ENV_FILE:-}}}}}"
 
       if [ -n "$ENV_FILE_PATH" ]; then
         if [ ! -f "$ENV_FILE_PATH" ]; then
           echo "Configured env file variable does not point to a readable file."
-          echo "Expected one of QA_ENV_FILE, ENV_FILE, DOTENV_FILE, or PLAYWRIGHT_ENV_FILE to be a GitLab file-type variable."
+          echo "Expected one of API_ENV, QA_ENV_FILE, ENV_FILE, DOTENV_FILE, or PLAYWRIGHT_ENV_FILE to be a GitLab file-type variable."
           exit 1
         fi
 
@@ -83,7 +83,7 @@ smoke-tests:
 
       if (failed) {
         console.error('Required auth variables are missing before Playwright starts.');
-        console.error('If you use a GitLab file-type variable, set it as QA_ENV_FILE and store KEY=value lines inside it.');
+        console.error('If you use a GitLab file-type variable, set it as API_ENV and store KEY=value lines inside it.');
         process.exit(1);
       }
       NODE
