@@ -24,6 +24,7 @@ export default defineConfig({
   reporter: [
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
     ['junit', { outputFile: 'reports/playwright/junit.xml' }],
+    ['json', { outputFile: 'reports/playwright/results.json' }],
     ['./src/reporters/api-pipeline-reporter.ts'],
   ],
 

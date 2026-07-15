@@ -1,5 +1,6 @@
 stages:
   - test
+  - send-email
 
 smoke-tests:
   stage: test
@@ -76,6 +77,47 @@ smoke-tests:
     paths:
       - playwright-report/
       - reports/playwright/junit.xml
+      - reports/playwright/results.json
       - test-results/
     reports:
       junit: reports/playwright/junit.xml
+
+send-test-summary-email:
+  stage: send-email
+  tags:
+    - bp-pw-qa
+  needs:
+    - job: smoke-tests
+      artifacts: true
+      optional: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "pipeline"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: manual
+    - when: never
+  variables:
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+  before_script:
+    - |
+      if [ -z "$SMTP_CREDS" ]; then
+        echo "SMTP_CREDS file-type CI/CD variable is required for the email summary job."
+        exit 1
+      fi
+
+      if [ ! -f "$SMTP_CREDS" ]; then
+        echo "SMTP_CREDS is set, but it does not point to a readable file."
+        exit 1
+      fi
+
+      echo "SMTP credentials file variable is available."
+    - npm ci
+  script:
+    - npm run send:test-summary-email
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - reports/email/
