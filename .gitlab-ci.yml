@@ -16,6 +16,7 @@ smoke-tests:
   variables:
     PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
   before_script:
+    - mkdir -p playwright-report reports/playwright test-results
     - |
       if [ -z "$API_ENV" ]; then
         echo "API_ENV file-type CI/CD variable is required for Playwright API tests."
@@ -62,6 +63,13 @@ smoke-tests:
       echo "Running smoke tests for SERVICE_NAME=$SERVICE_NAME at $SMOKE_TEST_PATH"
       node scripts/generate-api-automation-test-doc.js
       npx playwright test --project=smoke "$SMOKE_TEST_PATH"
+  after_script:
+    - mkdir -p playwright-report reports/playwright test-results
+    - |
+      if [ ! -f reports/playwright/junit.xml ]; then
+        printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<testsuites name="playwright" tests="0" failures="0" errors="0" skipped="0"></testsuites>' > reports/playwright/junit.xml
+        echo "Created fallback JUnit artifact because Playwright did not generate one."
+      fi
   artifacts:
     when: always
     expire_in: 7 days
