@@ -100,8 +100,15 @@ send-test-summary-email:
     - when: never
   variables:
     PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    TZ: 'Asia/Kolkata'
   before_script:
+    - mkdir -p reports/email
     - |
+      if [ -z "$SERVICE_NAME" ]; then
+        echo "SERVICE_NAME is required for the email summary job."
+        exit 1
+      fi
+
       if [ -z "$SMTP_CREDS" ]; then
         echo "SMTP_CREDS file-type CI/CD variable is required for the email summary job."
         exit 1
@@ -113,6 +120,12 @@ send-test-summary-email:
       fi
 
       echo "SMTP credentials file variable is available."
+
+      if [ -n "$API_ENV" ] && [ -f "$API_ENV" ]; then
+        cp "$API_ENV" .env
+        chmod 600 .env
+        echo "Loaded email environment metadata from API_ENV file variable."
+      fi
     - npm ci
   script:
     - npm run send:test-summary-email
