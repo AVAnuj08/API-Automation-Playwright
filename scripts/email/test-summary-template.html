@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{emailSubject}}</title>
+  </head>
+  <body style="margin:0;padding:0;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#111827;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f4f6;margin:0;padding:24px 0;">
+      <tr>
+        <td align="center" style="padding:0 12px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:900px;background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;">
+            <tr>
+              <td style="padding:24px 28px;background:#111827;color:#ffffff;">
+                <div style="font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#d1d5db;">BotPenguin API Automation</div>
+                <h1 style="margin:8px 0 0;font-size:24px;line-height:1.25;font-weight:700;">{{serviceName}} QA {{status}}</h1>
+                <div style="margin-top:8px;font-size:13px;color:#d1d5db;">Run date: {{subjectDate}}</div>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:22px 28px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td data-summary-block="status" style="padding:12px;background:#f9fafb;border-left:4px solid #059669;">
+                      <div style="font-size:13px;color:#6b7280;">Status</div>
+                      <div style="font-size:22px;font-weight:700;color:#059669;">{{status}}</div>
+                    </td>
+                    <td style="width:14px;"></td>
+                    <td style="padding:12px;background:#f9fafb;">
+                      <div style="font-size:13px;color:#6b7280;">Total tests</div>
+                      <div style="font-size:22px;font-weight:700;">{{totalTests}}</div>
+                    </td>
+                    <td style="width:14px;"></td>
+                    <td style="padding:12px;background:#f9fafb;">
+                      <div style="font-size:13px;color:#6b7280;">Duration</div>
+                      <div style="font-size:22px;font-weight:700;">{{duration}}</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:0 28px 22px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td style="padding:10px 12px;background:#ecfdf5;border:1px solid #d1fae5;font-size:13px;">
+                      <strong style="font-size:18px;color:#047857;">{{passedCount}}</strong><br>Passed
+                    </td>
+                    <td style="width:10px;"></td>
+                    <td style="padding:10px 12px;background:#fef2f2;border:1px solid #fee2e2;font-size:13px;">
+                      <strong style="font-size:18px;color:#b91c1c;">{{failedCount}}</strong><br>Failed
+                    </td>
+                    <td style="width:10px;"></td>
+                    <td style="padding:10px 12px;background:#fffbeb;border:1px solid #fef3c7;font-size:13px;">
+                      <strong style="font-size:18px;color:#b45309;">{{flakyCount}}</strong><br>Flaky
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:0 28px 24px;">
+                <h2 style="font-size:16px;margin:0 0 10px;">Run Details</h2>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;font-size:13px;">
+                  <tr>
+                    <td style="padding:8px 0;color:#6b7280;width:160px;">Run type</td>
+                    <td style="padding:8px 0;">{{runType}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 0;color:#6b7280;">Environment</td>
+                    <td style="padding:8px 0;">{{environment}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 0;color:#6b7280;">Pipeline status</td>
+                    <td style="padding:8px 0;">{{pipelineStatus}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 0;color:#6b7280;">Report link</td>
+                    <td style="padding:8px 0;">{{reportLink}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 0;color:#6b7280;">CSV attachment</td>
+                    <td style="padding:8px 0;">{{csvFileName}} ({{csvRowCount}} rows)</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:0 28px 24px;">
+                <h2 style="font-size:16px;margin:0 0 10px;">Module Summary</h2>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e5e7eb;border-collapse:collapse;">
+                  <thead>
+                    <tr>
+                      <th align="left" style="padding:10px 12px;background:#f9fafb;font-size:12px;color:#374151;">Suite</th>
+                      <th align="center" style="padding:10px 12px;background:#f9fafb;font-size:12px;color:#374151;">Passed</th>
+                      <th align="center" style="padding:10px 12px;background:#f9fafb;font-size:12px;color:#374151;">Failed</th>
+                      <th align="center" style="padding:10px 12px;background:#f9fafb;font-size:12px;color:#374151;">Flaky</th>
+                      <th align="center" style="padding:10px 12px;background:#f9fafb;font-size:12px;color:#374151;">Total</th>
+                      <th align="left" style="padding:10px 12px;background:#f9fafb;font-size:12px;color:#374151;">Duration</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-summary-rows="module">
+                      <td colspan="6" style="padding:10px 12px;border-top:1px solid #e5e7eb;font-size:13px;">Module rows render here.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:0 28px 24px;">
+                <h2 style="font-size:16px;margin:0 0 10px;">Failures</h2>
+                <div style="border:1px solid #fee2e2;background:#fffafa;">
+                  {{failureRows}}
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:0 28px 24px;">
+                <h2 style="font-size:16px;margin:0 0 10px;">Flaky Tests</h2>
+                <div style="border:1px solid #fef3c7;background:#fffdf5;">
+                  {{flakyRows}}
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:0 28px 28px;">
+                <h2 style="font-size:16px;margin:0 0 10px;">Slowest Tests</h2>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                  <tbody>
+                    <tr data-summary-rows="slowest">
+                      <td colspan="2" style="padding:8px 0;border-bottom:1px solid #e5e7eb;font-size:13px;">Slowest test rows render here.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:16px 28px;background:#f9fafb;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280;">
+                Generated at {{runAt}}. Artifact count: {{receivedArtifactCount}}/{{expectedArtifactCount}}.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
