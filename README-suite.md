@@ -31,6 +31,23 @@ Reports are written to:
 - `playwright-report/index.html` — rich HTML report, open in any browser
 - `reports/playwright/junit.xml` — JUnit XML for GitLab CI
 
+## GitLab CI environment file
+
+The pipeline expects a GitLab CI/CD **file** variable named `API_ENV`.
+Its file content should use the same `KEY=value` format as local `.env`, for example:
+
+```bash
+E2_BASE_URL=https://e2-api.botpenguin.com
+QA_EMAIL=...
+QA_PASSWORD=...
+QA_AGENCY_EMAIL=...
+QA_AGENCY_PASSWORD=...
+QA_AGENCY_ID=...
+```
+
+During the CI job, `.gitlab-ci.yml` copies that temporary file to `.env` before Playwright starts.
+`playwright.config.ts` also loads `API_ENV` directly when the variable is present.
+
 ---
 
 ## Directory structure

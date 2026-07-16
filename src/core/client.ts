@@ -6,11 +6,12 @@
  *  - Parse JSON responses into the standard BotPenguin envelope
  *    { success: boolean; message: string; code: number; data: T; meta?: unknown }.
  *  - Provide assertOk() to hard-fail when HTTP status or envelope.success is wrong.
- *  - Log method + path + status and the sanitised response body (never the token value).
+ *  - Log compact request metadata by default; sanitized response bodies are debug-only.
  */
 
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 import type { AuthTokenProvider } from '../auth/auth-helper';
+import { logApiCall, shouldLogApiDebug } from './api-logger';
 import { sanitizeForLogs } from './redaction';
 
 /** Standard BotPenguin API response envelope */
@@ -75,21 +76,15 @@ export class BotPenguinClient {
     return this.tokenSource.refreshAuthToken();
   }
 
-  private log(method: string, path: string, status: number): void {
-    // Never log the token; only method, path, and HTTP status
-    console.log(`[API] ${method.toUpperCase()} ${path} → ${status}`);
-  }
-
-  private logEnvelope(method: string, path: string, body: unknown): void {
-    console.log(`[API DEBUG] ${method.toUpperCase()} ${path} response`);
-    console.log(JSON.stringify(this.redactForLogs(body), null, 2));
-  }
-
   redactForLogs<T>(value: T): T {
     return sanitizeForLogs(value);
   }
 
   debugResponse(label: string, value: unknown): void {
+    if (!shouldLogApiDebug()) {
+      return;
+    }
+
     console.log(`[API DEBUG] ${label}`);
     console.log(JSON.stringify(this.redactForLogs(value), null, 2));
   }
@@ -100,10 +95,22 @@ export class BotPenguinClient {
     return `${this.baseURL}${path}`;
   }
 
-  private async parseEnvelope<T>(response: APIResponse, path: string, method: string): Promise<Envelope<T>> {
-    this.log(method, path, response.status());
+  private async parseEnvelope<T>(
+    response: APIResponse,
+    path: string,
+    method: string,
+    durationMs: number,
+  ): Promise<Envelope<T>> {
     const body = await response.json() as Envelope<T>;
-    this.logEnvelope(method, path, body);
+    logApiCall({
+      method,
+      path,
+      status: response.status(),
+      code: body.code,
+      success: body.success,
+      durationMs,
+    });
+    this.debugResponse(`${method.toUpperCase()} ${path} response:`, body);
     return body;
   }
 
@@ -161,23 +168,27 @@ export class BotPenguinClient {
   // ---------------------------------------------------------------------- HTTP verbs
 
   async get<T = unknown>(path: string, opts: RequestOptions = {}): Promise<Envelope<T>> {
+    const startedAt = Date.now();
     const response = await this.sendWithAuth('GET', path, opts);
-    return this.parseEnvelope<T>(response, path, 'GET');
+    return this.parseEnvelope<T>(response, path, 'GET', Date.now() - startedAt);
   }
 
   async post<T = unknown>(path: string, opts: RequestOptions = {}): Promise<Envelope<T>> {
+    const startedAt = Date.now();
     const response = await this.sendWithAuth('POST', path, opts);
-    return this.parseEnvelope<T>(response, path, 'POST');
+    return this.parseEnvelope<T>(response, path, 'POST', Date.now() - startedAt);
   }
 
   async put<T = unknown>(path: string, opts: RequestOptions = {}): Promise<Envelope<T>> {
+    const startedAt = Date.now();
     const response = await this.sendWithAuth('PUT', path, opts);
-    return this.parseEnvelope<T>(response, path, 'PUT');
+    return this.parseEnvelope<T>(response, path, 'PUT', Date.now() - startedAt);
   }
 
   async delete<T = unknown>(path: string, opts: RequestOptions = {}): Promise<Envelope<T>> {
+    const startedAt = Date.now();
     const response = await this.sendWithAuth('DELETE', path, opts);
-    return this.parseEnvelope<T>(response, path, 'DELETE');
+    return this.parseEnvelope<T>(response, path, 'DELETE', Date.now() - startedAt);
   }
 
   /**
@@ -186,10 +197,18 @@ export class BotPenguinClient {
    * or when you need to inspect the raw status before touching JSON.
    */
   async rawGet(path: string, opts: { headers?: Record<string, string>; params?: Record<string, string | number | boolean> } = {}): Promise<APIResponse> {
-    return this.context.get(this.url(path), {
+    const startedAt = Date.now();
+    const response = await this.context.get(this.url(path), {
       headers: opts.headers ?? {},
       params: opts.params,
     });
+    logApiCall({
+      method: 'GET',
+      path,
+      status: response.status(),
+      durationMs: Date.now() - startedAt,
+    });
+    return response;
   }
 
   // ---------------------------------------------------------------------- assertions

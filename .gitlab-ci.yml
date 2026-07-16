@@ -1,5 +1,6 @@
 stages:
   - test
+  - send-email
 
 smoke-tests:
   stage: test
@@ -16,7 +17,23 @@ smoke-tests:
   variables:
     PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
   before_script:
+    - mkdir -p playwright-report reports/playwright test-results
+    - |
+      if [ -z "$API_ENV" ]; then
+        echo "API_ENV file-type CI/CD variable is required for Playwright API tests."
+        exit 1
+      fi
+
+      if [ ! -f "$API_ENV" ]; then
+        echo "API_ENV is set, but it does not point to a readable file."
+        exit 1
+      fi
+
+      cp "$API_ENV" .env
+      chmod 600 .env
+      echo "Loaded Playwright environment from API_ENV file variable."
     - npm ci
+
   script:
     - |
       if [ -z "$SERVICE_NAME" ]; then
@@ -47,12 +64,73 @@ smoke-tests:
       echo "Running smoke tests for SERVICE_NAME=$SERVICE_NAME at $SMOKE_TEST_PATH"
       node scripts/generate-api-automation-test-doc.js
       npx playwright test --project=smoke "$SMOKE_TEST_PATH"
+  after_script:
+    - mkdir -p playwright-report reports/playwright test-results
+    - |
+      if [ ! -f reports/playwright/junit.xml ]; then
+        printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<testsuites name="playwright" tests="0" failures="0" errors="0" skipped="0"></testsuites>' > reports/playwright/junit.xml
+        echo "Created fallback JUnit artifact because Playwright did not generate one."
+      fi
   artifacts:
     when: always
     expire_in: 7 days
     paths:
       - playwright-report/
       - reports/playwright/junit.xml
+      - reports/playwright/results.json
       - test-results/
     reports:
       junit: reports/playwright/junit.xml
+
+send-test-summary-email:
+  stage: send-email
+  tags:
+    - bp-pw-qa
+  needs:
+    - job: smoke-tests
+      artifacts: true
+      optional: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "pipeline"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: manual
+    - when: never
+  variables:
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    TZ: 'Asia/Kolkata'
+  before_script:
+    - mkdir -p reports/email
+    - |
+      if [ -z "$SERVICE_NAME" ]; then
+        echo "SERVICE_NAME is required for the email summary job."
+        exit 1
+      fi
+
+      if [ -z "$SMTP_CREDS" ]; then
+        echo "SMTP_CREDS file-type CI/CD variable is required for the email summary job."
+        exit 1
+      fi
+
+      if [ ! -f "$SMTP_CREDS" ]; then
+        echo "SMTP_CREDS is set, but it does not point to a readable file."
+        exit 1
+      fi
+
+      echo "SMTP credentials file variable is available."
+
+      if [ -n "$API_ENV" ] && [ -f "$API_ENV" ]; then
+        cp "$API_ENV" .env
+        chmod 600 .env
+        echo "Loaded email environment metadata from API_ENV file variable."
+      fi
+    - npm ci
+  script:
+    - npm run send:test-summary-email
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - reports/email/

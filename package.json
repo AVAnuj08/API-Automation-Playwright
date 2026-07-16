@@ -8,6 +8,7 @@
   },
   "scripts": {
     "generate:api-automation-test-doc": "node scripts/generate-api-automation-test-doc.js",
+    "send:test-summary-email": "node scripts/send-test-summary-email.js",
     "test": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test",
     "test:smoke": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --grep @smoke",
     "test:smoke:service": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=smoke",
