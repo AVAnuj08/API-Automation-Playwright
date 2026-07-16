@@ -70,7 +70,7 @@ function main() {
   fs.writeFileSync(csvPath, csv, 'utf8');
   fs.writeFileSync(htmlPath, html, 'utf8');
 
-  const subject = `${serviceName} QA ${summary.status} - ${summary.totalTests} tests`;
+  const subject = buildEmailSubject(summary, report);
   const message = buildMimeMessage({
     from: smtpConfig.from,
     to: smtpConfig.to,
@@ -384,8 +384,15 @@ function resolveReportUrl() {
   return process.env.CI_PIPELINE_URL || process.env.CI_JOB_URL || '';
 }
 
+function buildEmailSubject(summary, report) {
+  const reportKind = process.env.REPORT_KIND || process.env.TEST_REPORT_KIND || 'smoke';
+  const artifactNote = report.artifactHealth?.isComplete ? '' : ', partial results';
+  return `BP Customer Panel ${toTitleWords(reportKind)} Test Report - ${formatServiceLabel(summary.serviceName)}: ${summary.status} (${summary.totalTests} tests${artifactNote})`;
+}
+
 function renderEmailHtml(summary, rows, options) {
   const reportKind = process.env.REPORT_KIND || process.env.TEST_REPORT_KIND || 'smoke';
+  const summaryRows = buildModuleRows(rows);
   const report = {
     status: summary.status,
     reportKind,
@@ -402,8 +409,7 @@ function renderEmailHtml(summary, rows, options) {
       failed: summary.failedCount,
       flaky: summary.flakyCount,
     },
-    moduleRows: buildModuleRows(rows),
-    jobRows: buildModuleRows(rows).map((row) => ({ ...row, name: path.basename(row.name) || row.name })),
+    jobRows: summaryRows.map((row) => ({ ...row, name: controllerNameFromSuite(row.name) })),
     failedTests: rows.filter(isRealFailureRow).map(rowToDisplayTest),
     flakyTests: rows.filter((row) => row.flaky).map(rowToDisplayTest),
     retriedPassing: [],
@@ -412,10 +418,9 @@ function renderEmailHtml(summary, rows, options) {
     csvFileName: options.csvFileName,
     csvRowCount: rows.length,
   };
-  const subject = `${summary.serviceName} QA ${summary.status}`;
+  const subject = buildEmailSubject(summary, { artifactHealth: summary.artifactHealth });
   const statusBg = report.status === 'Passed' ? COLOR.pass : COLOR.fail;
   const artifactHealthHtml = renderArtifactHealth(report.artifactHealth);
-  const moduleTableHtml = renderModuleTable(report.moduleRows);
   const jobTableHtml = renderJobTable(report.jobRows);
   const failuresHtml = renderFailures(report.failedTests);
   const flakyHtml = renderFlaky(report.flakyTests);
@@ -466,11 +471,6 @@ function renderEmailHtml(summary, rows, options) {
         <tr><td style="padding:16px 22px 0 22px;">${artifactHealthHtml}</td></tr>
 
         <tr><td style="padding:24px 22px 0 22px;">
-          <h3 style="margin:0 0 12px 0;font-size:16px;color:${COLOR.text};">Per-module breakdown</h3>
-          ${moduleTableHtml}
-        </td></tr>
-
-        <tr><td style="padding:24px 22px 0 22px;">
           <h3 style="margin:0 0 10px 0;font-size:16px;color:${COLOR.text};">Failures <span style="color:${COLOR.muted};font-weight:400;">(${report.totals.failed})</span></h3>
           ${failuresHtml}
         </td></tr>
@@ -490,7 +490,7 @@ function renderEmailHtml(summary, rows, options) {
         </td></tr>
 
         <tr><td style="padding:24px 22px 0 22px;">
-          <h3 style="margin:0 0 12px 0;font-size:16px;color:${COLOR.text};">Module job summary</h3>
+          <h3 style="margin:0 0 12px 0;font-size:16px;color:${COLOR.text};">Controller summary</h3>
           ${jobTableHtml}
         </td></tr>
 
@@ -519,7 +519,7 @@ function kpiCard(label, value, accentColor) {
 }
 
 function tableHeader(label) {
-  const align = label === 'Module' || label === 'Duration' ? 'left' : 'center';
+  const align = ['Module', 'Controller', 'Duration', 'Test'].includes(label) ? 'left' : 'center';
   return `<th align="${align}" style="background:${COLOR.headerBg};color:${COLOR.headerText};padding:10px 12px;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">${escapeHtml(label)}</th>`;
 }
 
@@ -580,37 +580,11 @@ function buildModuleRows(rows) {
     }));
 }
 
-function renderModuleTable(moduleRows) {
-  return `
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid ${COLOR.border};border-radius:8px;overflow:hidden;">
-    <thead><tr>
-      ${['Module', 'Passed', 'Failed', 'Flaky', 'Total', 'Duration'].map(tableHeader).join('')}
-    </tr></thead>
-    <tbody>
-      ${moduleRows.map((row, index) => {
-        const bg = index % 2 === 0 ? COLOR.card : COLOR.zebra;
-        const border = index === 0 ? '' : `border-top:1px solid ${COLOR.border};`;
-        const failedStyle = row.failed > 0 ? `color:${COLOR.fail};font-weight:700;` : `color:${COLOR.text};`;
-        const flakyStyle = row.flaky > 0 ? `color:${COLOR.flaky};font-weight:600;` : `color:${COLOR.text};`;
-
-        return `<tr style="background:${bg};">
-          <td style="padding:10px 12px;font-size:13px;${border}color:${COLOR.text};font-weight:600;">${escapeHtml(row.name)}</td>
-          <td align="center" style="padding:10px 12px;font-size:13px;${border}color:${COLOR.text};">${row.passed}</td>
-          <td align="center" style="padding:10px 12px;font-size:13px;${border}${failedStyle}">${row.failed}</td>
-          <td align="center" style="padding:10px 12px;font-size:13px;${border}${flakyStyle}">${row.flaky}</td>
-          <td align="center" style="padding:10px 12px;font-size:13px;${border}color:${COLOR.text};">${row.total}</td>
-          <td style="padding:10px 12px;font-size:13px;${border}color:${COLOR.muted};">${escapeHtml(row.duration)}</td>
-        </tr>`;
-      }).join('')}
-    </tbody>
-  </table>`;
-}
-
 function renderJobTable(jobRows) {
   return `
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid ${COLOR.border};border-radius:8px;overflow:hidden;">
     <thead><tr>
-      ${['Slice', 'Passed', 'Failed', 'Flaky', 'Duration'].map(tableHeader).join('')}
+      ${['Controller', 'Passed', 'Failed', 'Flaky', 'Duration'].map(tableHeader).join('')}
     </tr></thead>
     <tbody>
       ${jobRows.map((row, index) => {
@@ -620,7 +594,7 @@ function renderJobTable(jobRows) {
         const flakyStyle = row.flaky > 0 ? `color:${COLOR.flaky};font-weight:600;` : `color:${COLOR.text};`;
 
         return `<tr style="background:${bg};">
-          <td style="padding:10px 12px;font-size:13px;${border}color:${COLOR.text};">${escapeHtml(row.name)}</td>
+          <td style="padding:10px 12px;font-size:13px;${border}color:${COLOR.text};font-weight:600;">${escapeHtml(row.name)}</td>
           <td align="center" style="padding:10px 12px;font-size:13px;${border}color:${COLOR.text};">${row.passed}</td>
           <td align="center" style="padding:10px 12px;font-size:13px;${border}${failedStyle}">${row.failed}</td>
           <td align="center" style="padding:10px 12px;font-size:13px;${border}${flakyStyle}">${row.flaky}</td>
@@ -637,14 +611,19 @@ function renderSlowest(slowTests) {
   }
 
   return `
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid ${COLOR.border};border-radius:8px;overflow:hidden;">
+    <thead><tr>
+      ${['Duration', 'TC ID', 'Controller', 'Test'].map(tableHeader).join('')}
+    </tr></thead>
+    <tbody>
     ${slowTests.map((test, index) => `
-      <tr><td style="padding:6px 0;font-size:13px;color:${COLOR.text};${index > 0 ? `border-top:1px solid ${COLOR.border};` : ''}">
-        <span style="display:inline-block;background:${COLOR.zebra};color:${COLOR.text};font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;font-family:Menlo,Consolas,monospace;margin-right:8px;">${escapeHtml(test.duration)}</span>
-        ${test.tcId ? `<code style="background:${COLOR.zebra};color:${COLOR.muted};font-size:11px;padding:2px 6px;border-radius:4px;margin-right:6px;">${escapeHtml(test.tcId)}</code>` : ''}
-        <span style="color:${COLOR.muted};font-size:12px;">[${escapeHtml(test.module)}]</span>
-        ${escapeHtml(test.title)}
-      </td></tr>`).join('')}
+      <tr style="background:${index % 2 === 0 ? COLOR.card : COLOR.zebra};">
+        <td style="padding:10px 12px;font-size:13px;${index > 0 ? `border-top:1px solid ${COLOR.border};` : ''}color:${COLOR.text};font-family:Menlo,Consolas,monospace;font-weight:700;white-space:nowrap;">${escapeHtml(test.duration)}</td>
+        <td align="center" style="padding:10px 12px;font-size:12px;${index > 0 ? `border-top:1px solid ${COLOR.border};` : ''}color:${COLOR.muted};font-family:Menlo,Consolas,monospace;white-space:nowrap;">${escapeHtml(test.tcId || '-')}</td>
+        <td style="padding:10px 12px;font-size:13px;${index > 0 ? `border-top:1px solid ${COLOR.border};` : ''}color:${COLOR.muted};white-space:nowrap;">${escapeHtml(test.module)}</td>
+        <td style="padding:10px 12px;font-size:13px;${index > 0 ? `border-top:1px solid ${COLOR.border};` : ''}color:${COLOR.text};line-height:1.45;">${escapeHtml(test.title)}</td>
+      </tr>`).join('')}
+    </tbody>
   </table>`;
 }
 
@@ -753,9 +732,25 @@ function rowToSetAsideItem(row) {
 }
 
 function moduleNameFromSuite(testSuite) {
+  return controllerNameFromSuite(testSuite);
+}
+
+function controllerNameFromSuite(testSuite) {
   const normalized = normalizePath(testSuite);
-  const withoutExtension = normalized.replace(/\.[jt]s$/, '');
-  return path.basename(withoutExtension) || testSuite || 'unknown';
+  const withoutExtension = path.basename(normalized).replace(/\.spec\.[jt]s$/, '').replace(/\.[jt]s$/, '');
+  return toTitleWords(withoutExtension || testSuite || 'unknown');
+}
+
+function formatServiceLabel(serviceName) {
+  return toTitleWords(String(serviceName || '').replace(/-service$/, ''));
+}
+
+function toTitleWords(value) {
+  return String(value || '')
+    .replace(/[_-]+/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
 function extractTcId(value) {
