@@ -409,7 +409,7 @@ function renderEmailHtml(summary, rows, options) {
       failed: summary.failedCount,
       flaky: summary.flakyCount,
     },
-    jobRows: summaryRows.map((row) => ({ ...row, name: controllerNameFromSuite(row.name) })),
+    moduleRows: summaryRows.map((row) => ({ ...row, name: controllerNameFromSuite(row.name) })),
     failedTests: rows.filter(isRealFailureRow).map(rowToDisplayTest),
     flakyTests: rows.filter((row) => row.flaky).map(rowToDisplayTest),
     retriedPassing: [],
@@ -421,7 +421,7 @@ function renderEmailHtml(summary, rows, options) {
   const subject = buildEmailSubject(summary, { artifactHealth: summary.artifactHealth });
   const statusBg = report.status === 'Passed' ? COLOR.pass : COLOR.fail;
   const artifactHealthHtml = renderArtifactHealth(report.artifactHealth);
-  const jobTableHtml = renderJobTable(report.jobRows);
+  const moduleTableHtml = renderModuleTable(report.moduleRows);
   const failuresHtml = renderFailures(report.failedTests);
   const flakyHtml = renderFlaky(report.flakyTests);
   const retriedHtml = renderRetriedPassing(report.retriedPassing);
@@ -471,6 +471,11 @@ function renderEmailHtml(summary, rows, options) {
         <tr><td style="padding:16px 22px 0 22px;">${artifactHealthHtml}</td></tr>
 
         <tr><td style="padding:24px 22px 0 22px;">
+          <h3 style="margin:0 0 12px 0;font-size:16px;color:${COLOR.text};">Per-module breakdown</h3>
+          ${moduleTableHtml}
+        </td></tr>
+
+        <tr><td style="padding:24px 22px 0 22px;">
           <h3 style="margin:0 0 10px 0;font-size:16px;color:${COLOR.text};">Failures <span style="color:${COLOR.muted};font-weight:400;">(${report.totals.failed})</span></h3>
           ${failuresHtml}
         </td></tr>
@@ -487,11 +492,6 @@ function renderEmailHtml(summary, rows, options) {
         <tr><td style="padding:24px 22px 0 22px;">
           <h3 style="margin:0 0 10px 0;font-size:16px;color:${COLOR.text};">Top 10 slowest tests</h3>
           ${slowestHtml}
-        </td></tr>
-
-        <tr><td style="padding:24px 22px 0 22px;">
-          <h3 style="margin:0 0 12px 0;font-size:16px;color:${COLOR.text};">Controller summary</h3>
-          ${jobTableHtml}
         </td></tr>
 
         <tr><td style="background:${COLOR.zebra};padding:18px 22px;font-size:12px;color:${COLOR.muted};border-top:1px solid ${COLOR.border};margin-top:24px;">
@@ -580,14 +580,14 @@ function buildModuleRows(rows) {
     }));
 }
 
-function renderJobTable(jobRows) {
+function renderModuleTable(moduleRows) {
   return `
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid ${COLOR.border};border-radius:8px;overflow:hidden;">
     <thead><tr>
-      ${['Controller', 'Passed', 'Failed', 'Flaky', 'Duration'].map(tableHeader).join('')}
+      ${['Module', 'Passed', 'Failed', 'Flaky', 'Total', 'Duration'].map(tableHeader).join('')}
     </tr></thead>
     <tbody>
-      ${jobRows.map((row, index) => {
+      ${moduleRows.map((row, index) => {
         const bg = index % 2 === 0 ? COLOR.card : COLOR.zebra;
         const border = index === 0 ? '' : `border-top:1px solid ${COLOR.border};`;
         const failedStyle = row.failed > 0 ? `color:${COLOR.fail};font-weight:700;` : `color:${COLOR.text};`;
@@ -598,6 +598,7 @@ function renderJobTable(jobRows) {
           <td align="center" style="padding:10px 12px;font-size:13px;${border}color:${COLOR.text};">${row.passed}</td>
           <td align="center" style="padding:10px 12px;font-size:13px;${border}${failedStyle}">${row.failed}</td>
           <td align="center" style="padding:10px 12px;font-size:13px;${border}${flakyStyle}">${row.flaky}</td>
+          <td align="center" style="padding:10px 12px;font-size:13px;${border}color:${COLOR.text};">${row.total}</td>
           <td style="padding:10px 12px;font-size:13px;${border}color:${COLOR.muted};">${escapeHtml(row.duration)}</td>
         </tr>`;
       }).join('')}
