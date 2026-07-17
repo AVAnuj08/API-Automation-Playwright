@@ -7,15 +7,44 @@
 
 | Service | Automated APIs Count |
 | --- | --- |
+| AI Agents Automation | 23 |
 | Bot Builder | 7 |
 | Inbox | 29 |
 | Integration | 7 |
 | Messaging | 2 |
 | Messaging Automation | 19 |
-| Subscription V2 | 21 |
+| Subscription V2 | 38 |
 | Upload | 3 |
 | User | 63 |
-| Total | 151 |
+| Total | 191 |
+
+## AI Agents Automation
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-00378 | DELETE /ai-agents-automation/templates removes a created template | @smoke @functional @destructive | /ai-agents-automation/templates |
+| BP-TC-00411 | GET /ai-agents-automation/templates returns agency templates for an agency token | @smoke @functional | /ai-agents-automation/templates |
+| BP-TC-00446 | POST /ai-agents-automation/templates creates a template and cleanup deletes it | @smoke @functional @destructive | /ai-agents-automation/templates |
+| BP-TC-00514 | GET /ai-agents-automation/templates/list returns public templates for a customer token | @smoke @functional | /ai-agents-automation/templates/list |
+| TC-AA-SMOKE-AGENTS-CREATE | POST /ai-agents-automation/agents creates an agent with the live payload contract | @smoke @functional @destructive | /ai-agents-automation/agents |
+| TC-AA-SMOKE-AGENTS-DELETE | DELETE /ai-agents-automation/agents/{id} deletes a created agent | @smoke @functional @destructive | /ai-agents-automation/agents/{id} |
+| TC-AA-SMOKE-AGENTS-LIST | GET /ai-agents-automation/agents/list?page=1 returns the agent list envelope | @smoke @functional @destructive | /ai-agents-automation/agents/list?page=1 |
+| TC-AA-SMOKE-INSTALLATION-GET | GET /ai-agents-automation/installation/{id} returns the installation envelope | @smoke @functional | /ai-agents-automation/installation/{id} |
+| TC-AA-SMOKE-INSTALLATION-WHATSAPP-PROFILE | GET /ai-agents-automation/installation/whatsapp-profile/{id} returns the WhatsApp profile envelope | @smoke @functional | /ai-agents-automation/installation/whatsapp-profile/{id} |
+| TC-AA-SMOKE-SETTINGS-GET | GET /ai-agents-automation/settings/{id} returns the settings envelope | @smoke @functional | /ai-agents-automation/settings/{id} |
+| TC-AA-SMOKE-TOOLS-LIST | GET /ai-agents-automation/tools?page=1&limit=50 returns the tools envelope | @smoke @functional | /ai-agents-automation/tools?page=1&limit=50 |
+| TC-AA-SMOKE-TRAINING-CATEGORIES-CREATE | POST /ai-agents-automation/training/categories/{agentId} creates and cleanup deletes a website category | @smoke @functional @destructive | /ai-agents-automation/training/categories/{agentId} |
+| TC-AA-SMOKE-TRAINING-CATEGORIES-DELETE | DELETE /ai-agents-automation/training/categories/{agentId} deletes a created website category | @smoke @functional @destructive | /ai-agents-automation/training/categories/{agentId} |
+| TC-AA-SMOKE-TRAINING-CATEGORIES-LIST | GET /ai-agents-automation/training/categories/{agentId}?type=WEBSITE returns website categories | @smoke @functional @destructive | /ai-agents-automation/training/categories/{agentId}?type=WEBSITE |
+| TC-AA-SMOKE-TRAINING-CATEGORIES-UPDATE | PUT /ai-agents-automation/training/categories/{agentId}/{categoryId} updates category name | @smoke @functional @destructive | /ai-agents-automation/training/categories/{agentId}/{categoryId} |
+| TC-AA-SMOKE-TRAINING-CATEGORIZATION-GET | GET /ai-agents-automation/training/categorization/{agentId} returns the categorization envelope | @smoke @functional | /ai-agents-automation/training/categorization/{agentId} |
+| TC-AA-SMOKE-TRAINING-FAQ-CREATE | POST /ai-agents-automation/training/faqs/{agentId} creates and cleanup deletes an FAQ | @smoke @functional @destructive | /ai-agents-automation/training/faqs/{agentId} |
+| TC-AA-SMOKE-TRAINING-FAQ-DELETE | DELETE /ai-agents-automation/training/faqs/{agentId} deletes a created FAQ | @smoke @functional @destructive | /ai-agents-automation/training/faqs/{agentId} |
+| TC-AA-SMOKE-TRAINING-FAQ-LIST | GET /ai-agents-automation/training/faqs/{agentId}/{categoryId} returns category FAQs | @smoke @functional @destructive | /ai-agents-automation/training/faqs/{agentId}/{categoryId} |
+| TC-AA-SMOKE-TRAINING-FILE-CREATE | POST /ai-agents-automation/training/file/{agentId} creates and cleanup deletes a file | @smoke @functional @destructive | /ai-agents-automation/training/file/{agentId} |
+| TC-AA-SMOKE-TRAINING-FILE-DELETE | DELETE /ai-agents-automation/training/file/{agentId} deletes a created training file | @smoke @functional @destructive | /ai-agents-automation/training/file/{agentId} |
+| TC-AA-SMOKE-TRAINING-FILE-LIST | GET /ai-agents-automation/training/file/{agentId} returns training files | @smoke @functional @destructive | /ai-agents-automation/training/file/{agentId} |
+| TC-AA-SMOKE-TRAINING-WEBSITE-SYNC | POST /ai-agents-automation/training/website/sync/{agentId} accepts known E2 website document ids | @smoke @functional @destructive | /ai-agents-automation/training/website/sync/{agentId} |
 
 ## Bot Builder
 
@@ -126,11 +155,28 @@
 | BP-TC-13455 | GET /v2/subscription/partner/configuration/used-currencies returns 200 with used currency data | @smoke @functional | /v2/subscription/partner/configuration/used-currencies |
 | BP-TC-13559 | GET /v2/subscription/partner/plan returns 200 with partner plan data | @smoke @functional | /v2/subscription/partner/plan |
 | BP-TC-13628 | GET /v2/subscription/partner/plan/available-plan returns 200 with available plan data | @smoke @functional | /v2/subscription/partner/plan/available-plan |
+| BP-TC-13799 | GET /v2/subscription/partner/request returns 200 with partner request data | @smoke @functional | /v2/subscription/partner/request |
 | BP-TC-13868 | GET /v2/subscription/partner/subscription returns 200 with partner subscription data | @smoke @functional | /v2/subscription/partner/subscription |
 | BP-TC-13937 | POST /v2/subscription/partner/subscription/addon creates addon subscription payment flow | @smoke @functional @destructive | /v2/subscription/partner/subscription/addon |
 | BP-TC-13971 | GET /v2/subscription/partner/subscription/addon-subscription returns 200 with addon subscription data | @smoke @functional | /v2/subscription/partner/subscription/addon-subscription |
 | BP-TC-14006 | POST /v2/subscription/partner/subscription/addon/direct creates direct addon subscription flow | @smoke @functional @destructive | /v2/subscription/partner/subscription/addon/direct |
 | BP-TC-14142 | GET /v2/subscription/partner/subscription/view-subscription returns 200 with subscription data | @smoke @functional | /v2/subscription/partner/subscription/view-subscription |
+| BP-TC-14177 | GET /v2/subscription/partner/transaction/agencies returns 200 with agency transaction data | @smoke @functional | /v2/subscription/partner/transaction/agencies |
+| BP-TC-14212 | GET /v2/subscription/partner/transaction/download-invoice/{transactionId} returns downloadable invoice response | @smoke @functional | /v2/subscription/partner/transaction/download-invoice/{transactionId} |
+| BP-TC-14247 | GET /v2/subscription/partner/transaction/invoice returns 200 with invoice data | @smoke @functional | /v2/subscription/partner/transaction/invoice |
+| BP-TC-14351 | GET /v2/subscription/payment-method returns 200 for customer and agency tokens | @smoke @functional | /v2/subscription/payment-method |
+| BP-TC-14558 | GET /v2/subscription/plan returns 200 with plan data | @smoke @functional | /v2/subscription/plan |
+| BP-TC-14627 | GET /v2/subscription/plan/available-plan returns 200 with available plan data | @smoke @functional | /v2/subscription/plan/available-plan |
+| BP-TC-14662 | GET /v2/subscription/plan/check-version returns 200 with version details | @smoke @functional | /v2/subscription/plan/check-version |
+| BP-TC-15039 | GET /v2/subscription/reseller/addon returns 200 with reseller addon data | @smoke @functional | /v2/subscription/reseller/addon |
+| BP-TC-15074 | POST /v2/subscription/reseller/addon creates and archives reseller addon | @smoke @functional @destructive | /v2/subscription/reseller/addon |
+| BP-TC-15108 | GET /v2/subscription/reseller/addon/available-addons returns 200 with available addon data | @smoke @functional | /v2/subscription/reseller/addon/available-addons |
+| BP-TC-15245 | GET /v2/subscription/reseller/plan returns 200 with reseller plan data | @smoke @functional | /v2/subscription/reseller/plan |
+| BP-TC-15314 | GET /v2/subscription/reseller/plan/available-plan returns 200 with available plan data | @smoke @functional | /v2/subscription/reseller/plan/available-plan |
+| BP-TC-15485 | GET /v2/subscription/bot-mapping returns 200 for QA customer bot | @smoke @functional | /v2/subscription/bot-mapping |
+| BP-TC-15554 | GET /v2/subscription/subscription returns 200 with subscription data | @smoke @functional | /v2/subscription/subscription |
+| BP-TC-15725 | POST /v2/subscription/addon creates a new addon and archives it | @smoke @functional @destructive | /v2/subscription/addon |
+| BP-TC-15760 | POST /v2/subscription/subscription/addon/direct creates direct addon subscription flow | @smoke @functional @destructive | /v2/subscription/subscription/addon/direct |
 
 ## Upload
 
