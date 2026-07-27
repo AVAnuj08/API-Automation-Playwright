@@ -47,7 +47,7 @@ function expectNoSensitiveFields(value: unknown): void {
 
 function logResponse(client: BotPenguinClient, label: string, value: unknown): void {
   console.log(`[API RESPONSE] ${label}`);
-  console.log(JSON.stringify(client.redactForLogs(value), null, 2));
+  console.log(JSON.stringify(value, null, 2));
 }
 
 function getAgencyAuthSource(ctx: APIRequestContext): AuthHelper {
