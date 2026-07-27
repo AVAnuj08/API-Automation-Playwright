@@ -20,11 +20,40 @@ interface SummaryCounts {
   unexpectedPassed: number;
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 15 July 2026
+ *
+ * - Summary: Custom Playwright reporter for compact API pipeline logs.
+ *
+ * - Description:
+ * - This reporter prints a run header, per-test status lines, failure diagnostics,
+ * - recent API/auth calls for failed tests, and a final summary suitable for CI logs.
+ * - It keeps detailed HTML/JUnit/JSON artifacts separate from concise terminal output.
+ *
+ * - Usage:
+ * - Registered in playwright.config.ts alongside HTML, JUnit, and JSON reporters.
+ * - Used automatically by Playwright test runs in local and GitLab execution.
+ */
 class ApiPipelineReporter implements Reporter {
   private suite?: Suite;
   private startedAt = Date.now();
   private readonly recentApiLogs = new Map<TestResult, string[]>();
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Print run metadata when Playwright starts.
+   *
+   * - Description:
+   * - This hook captures the active suite, start time, project names, base URLs,
+   * - worker count, and retry policy for the current test run.
+   *
+   * - Usage:
+   * - Invoked by Playwright before test execution begins.
+   * - Helps CI users confirm which project/environment actually ran.
+   */
   onBegin(config: FullConfig, suite: Suite): void {
     this.suite = suite;
     this.startedAt = Date.now();
@@ -55,6 +84,20 @@ class ApiPipelineReporter implements Reporter {
     console.log(`[RUN ] ${this.testTitle(test)}${retry}`);
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Mirror stdout and retain recent API/auth log lines per test result.
+   *
+   * - Description:
+   * - This hook forwards normal stdout to the terminal and stores the last five
+   * - framework API/AUTH log lines for each running test result.
+   *
+   * - Usage:
+   * - Invoked by Playwright whenever a test writes to stdout.
+   * - Stored log lines are printed later when a test fails.
+   */
   onStdOut(chunk: string | Buffer, test?: TestCase, result?: TestResult): void {
     const text = chunk.toString();
     process.stdout.write(text);
@@ -79,6 +122,20 @@ class ApiPipelineReporter implements Reporter {
     process.stderr.write(chunk);
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Print the final status line and diagnostics for one test.
+   *
+   * - Description:
+   * - This hook classifies the Playwright result, prints duration and retry details,
+   * - includes skip reasons, and emits failure diagnostics when the failure is real.
+   *
+   * - Usage:
+   * - Invoked by Playwright after each test attempt completes.
+   * - Keeps failure context close to the failing test in CI output.
+   */
   onTestEnd(test: TestCase, result: TestResult): void {
     const label = this.statusLabel(test, result);
     const retry = result.retry > 0 ? ` | retry=${result.retry}` : '';
@@ -95,6 +152,20 @@ class ApiPipelineReporter implements Reporter {
     console.log('');
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Print aggregate test-run counts and artifact locations.
+   *
+   * - Description:
+   * - This hook calculates pass/fail/skip/flaky/timeout totals from the completed
+   * - Playwright suite and prints known report artifact paths for review.
+   *
+   * - Usage:
+   * - Invoked by Playwright once the run has completed.
+   * - Use alongside generated HTML, JUnit, and JSON reports for full triage.
+   */
   onEnd(result: FullResult): void {
     const counts = this.summaryCounts();
     const duration = formatDuration(result.duration || Date.now() - this.startedAt);
@@ -154,6 +225,20 @@ class ApiPipelineReporter implements Reporter {
     return result.status === 'failed' || result.status === 'timedOut' || result.status === 'interrupted';
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Print concise failure diagnostics for a failed test result.
+   *
+   * - Description:
+   * - This helper removes noisy stack frames from the error message, prints the test
+   * - file location, and appends recent API/auth call metadata captured from stdout.
+   *
+   * - Usage:
+   * - Called by onTestEnd for failed, timed-out, or interrupted tests.
+   * - Keeps tokens and passwords out of the log by relying on sanitized API logs.
+   */
   private printFailure(test: TestCase, result: TestResult): void {
     const message = result.error?.message ?? result.error?.value;
 
@@ -186,6 +271,20 @@ class ApiPipelineReporter implements Reporter {
       .trim();
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Calculate final status counts from the Playwright suite.
+   *
+   * - Description:
+   * - This helper walks all tests and classifies expected failures, unexpected passes,
+   * - flaky tests, timeouts, skipped tests, and ordinary pass/fail outcomes.
+   *
+   * - Usage:
+   * - Called by onEnd before printing the final summary.
+   * - Mirrors Playwright outcome semantics while keeping pipeline output readable.
+   */
   private summaryCounts(): SummaryCounts {
     const counts: SummaryCounts = {
       passed: 0,

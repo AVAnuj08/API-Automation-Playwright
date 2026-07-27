@@ -10,6 +10,21 @@ if (process.env.API_ENV && fs.existsSync(process.env.API_ENV)) {
   dotenv.config({ path: process.env.API_ENV, override: true });
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 15 July 2026
+ *
+ * - Summary: Playwright runtime configuration for the API automation framework.
+ *
+ * - Description:
+ * - This configuration loads environment variables, sets global API-test timeouts,
+ * - configures HTML/JUnit/JSON/custom reporters, defines the E2 base URL, and maps
+ * - maintained framework projects such as functional, smoke, and service-structure.
+ *
+ * - Usage:
+ * - Used automatically by all npm test scripts and direct npx playwright test runs.
+ * - Keep this API-only unless the repository intentionally adds browser coverage.
+ */
 export default defineConfig({
   // Global timeout per test — generous for network API calls
   timeout: 30_000,

@@ -13,6 +13,20 @@ const TAG_PATTERN = /@[A-Za-z0-9_-]+/g;
 const TITLE_ENDPOINT_PATTERN = /\b(?:GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD)\s+([^\s]+)/;
 const BODY_ENDPOINT_PATTERN = /(?:\.|(?:\bctx\b\s*\.\s*)|(?:\bapi\b\s*\.\s*)|(?:\btestUser\.api\b\s*\.\s*))(?:rawGet|get|post|put|patch|delete)\(\s*(["'`])([^"'`\n]+)\1/;
 
+/**
+ * - Author: Anuj
+ * - Date: 07 July 2026
+ *
+ * - Summary: Recursively collect automated test files.
+ *
+ * - Description:
+ * - This function walks the tests directory and returns files that match maintained
+ * - Playwright spec naming patterns used by the API automation framework.
+ *
+ * - Usage:
+ * - Used by main before parsing test titles.
+ * - Keep the file filter aligned with TEST_FILE_PATTERN when adding new spec types.
+ */
 function walk(dirPath) {
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
   const files = [];
@@ -32,6 +46,20 @@ function walk(dirPath) {
   return files;
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 07 July 2026
+ *
+ * - Summary: Derive a service name from a test file path.
+ *
+ * - Description:
+ * - This function maps both tests/<service>/... and tests/functional/<service>/...
+ * - layouts into one normalized service key for the generated coverage document.
+ *
+ * - Usage:
+ * - Used for grouping parsed test cases by service.
+ * - Keep mappings simple so the generated document reflects repository structure.
+ */
 function normalizeServiceName(filePath) {
   const relativePath = path.relative(TESTS_DIR, filePath);
   const segments = relativePath.split(path.sep);
@@ -57,6 +85,20 @@ function escapeMarkdownCell(value) {
   return value.replace(/\|/g, '\\|').replace(/\n/g, ' ').trim();
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 07 July 2026
+ *
+ * - Summary: Extract structured automated test cases from one spec file.
+ *
+ * - Description:
+ * - This parser reads Playwright test titles, keeps titles that begin with a TC case
+ * - id, extracts tags, and infers an API endpoint from the title or test body.
+ *
+ * - Usage:
+ * - Used by main for every discovered spec file.
+ * - Keep test titles in the TC-... format so automation coverage is documented.
+ */
 function parseTestCases(filePath) {
   const source = fs.readFileSync(filePath, 'utf8');
   const matches = [...source.matchAll(TEST_TITLE_PATTERN)];
@@ -97,6 +139,20 @@ function compareCases(a, b) {
   return a.caseId.localeCompare(b.caseId, undefined, { numeric: true }) || a.description.localeCompare(b.description);
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 07 July 2026
+ *
+ * - Summary: Render the generated API automation coverage markdown.
+ *
+ * - Description:
+ * - This function groups parsed test cases by service, builds a summary table, and
+ * - renders one detailed markdown table per service.
+ *
+ * - Usage:
+ * - Used by main before writing docs/api-documentation/api-automation-test-doc.md.
+ * - Regenerate the document after adding or changing automated test coverage.
+ */
 function renderDocument(cases) {
   const groupedCases = new Map();
 
@@ -155,6 +211,20 @@ function renderDocument(cases) {
   return `${lines.join('\n')}\n`;
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 07 July 2026
+ *
+ * - Summary: Generate the API automation test documentation artifact.
+ *
+ * - Description:
+ * - This script entrypoint discovers spec files, parses structured test-case titles,
+ * - renders markdown coverage, and writes the generated document under docs.
+ *
+ * - Usage:
+ * - Run through npm run generate:api-automation-test-doc or the existing test scripts.
+ * - The script is also executed by the GitLab smoke pipeline before tests run.
+ */
 function main() {
   const testFiles = walk(TESTS_DIR);
   const cases = testFiles.flatMap(parseTestCases);

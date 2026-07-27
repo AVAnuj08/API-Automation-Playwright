@@ -39,6 +39,22 @@ function firstNonEmpty(...values: Array<string | undefined>): string | undefined
   return values.find((value) => typeof value === 'string' && value.trim().length > 0);
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 15 July 2026
+ *
+ * - Summary: Authentication helper and token provider for API test clients.
+ *
+ * - Description:
+ * - This class performs login requests for shared QA, agency, and super-admin users.
+ * - It caches the bearer token, exposes the login session, serializes concurrent login
+ * - attempts, and can refresh credentials when BotPenguinClient receives a 401.
+ *
+ * - Usage:
+ * - Use fromEnv for shared read-only QA authentication.
+ * - Use fromAgencyEnv for disposable user creation and teardown.
+ * - Use fromSuperAdminEnv only for super-admin scoped smoke coverage.
+ */
 export class AuthHelper implements AuthTokenProvider {
   private token?: string;
   private session?: LoginSession;
@@ -60,6 +76,20 @@ export class AuthHelper implements AuthTokenProvider {
     };
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Build an AuthHelper from shared QA seed credentials.
+   *
+   * - Description:
+   * - This factory reads QA_EMAIL or QA_USERNAME and QA_PASSWORD from the environment.
+   * - It also accepts optional QA_AGENCY_ID and QA_LOGIN_PATH configuration.
+   *
+   * - Usage:
+   * - Used by the worker-scoped api fixture for read-only API access.
+   * - Do not use this shared account for destructive test flows.
+   */
   static fromEnv(context: APIRequestContext, baseURL: string): AuthHelper {
     const username = firstNonEmpty(process.env.QA_EMAIL, process.env.QA_USERNAME);
     const password = process.env.QA_PASSWORD;
@@ -79,6 +109,21 @@ export class AuthHelper implements AuthTokenProvider {
     });
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Build an AuthHelper from agency credentials.
+   *
+   * - Description:
+   * - This factory reads QA_AGENCY_EMAIL or QA_AGENCY_USERNAME with QA_AGENCY_PASSWORD.
+   * - It defaults to the agency-login endpoint so the fixture layer can create and
+   * - delete disposable customer users through agency-scoped permissions.
+   *
+   * - Usage:
+   * - Used by userFactory and cleanup routines.
+   * - Prefer this path for setup/teardown that needs agency privileges.
+   */
   static fromAgencyEnv(context: APIRequestContext, baseURL: string): AuthHelper {
     const username = firstNonEmpty(process.env.QA_AGENCY_EMAIL, process.env.QA_AGENCY_USERNAME);
     const password = process.env.QA_AGENCY_PASSWORD;
@@ -98,6 +143,21 @@ export class AuthHelper implements AuthTokenProvider {
     });
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Build an AuthHelper from super-admin credentials.
+   *
+   * - Description:
+   * - This factory reads QA_SUPER_ADMIN_EMAIL or QA_SUPER_ADMIN_USERNAME with
+   * - QA_SUPER_ADMIN_PASSWORD and defaults to the super-admin login route.
+   * - When the login response requires OTP, verifySuperAdminOtp completes that flow.
+   *
+   * - Usage:
+   * - Use only for super-admin scoped endpoints and smoke tests.
+   * - Configure QA_SUPER_ADMIN_OTP when the live login requires OTP verification.
+   */
   static fromSuperAdminEnv(context: APIRequestContext, baseURL: string): AuthHelper {
     const username = firstNonEmpty(process.env.QA_SUPER_ADMIN_EMAIL, process.env.QA_SUPER_ADMIN_USERNAME);
     const password = process.env.QA_SUPER_ADMIN_PASSWORD;
@@ -116,11 +176,40 @@ export class AuthHelper implements AuthTokenProvider {
     });
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Return a cached token or perform login once.
+   *
+   * - Description:
+   * - This method is the AuthTokenProvider entrypoint used by BotPenguinClient.
+   * - It avoids duplicate login calls by reusing the cached token when available.
+   *
+   * - Usage:
+   * - Called automatically by BotPenguinClient before authenticated requests.
+   * - Tests should rarely need to call this directly.
+   */
   async getAuthToken(): Promise<string> {
     if (this.token) return this.token;
     return this.loginOnce();
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Return token and canonical user id from the login response.
+   *
+   * - Description:
+   * - This method ensures login has completed and returns the stored LoginSession.
+   * - The fixture layer uses this to capture login.data.userId for cleanup-sensitive
+   * - tests where customer creation id and login user id can differ.
+   *
+   * - Usage:
+   * - Use when setup needs both the bearer token and the canonical user id.
+   * - Throws if login completes without a usable session.
+   */
   async getLoginSession(): Promise<LoginSession> {
     if (this.session) return this.session;
     await this.loginOnce();
@@ -130,6 +219,20 @@ export class AuthHelper implements AuthTokenProvider {
     return this.session;
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Clear cached auth state and perform a fresh login.
+   *
+   * - Description:
+   * - This method resets cached token/session values before re-authenticating.
+   * - BotPenguinClient uses it for a single retry after authenticated requests return 401.
+   *
+   * - Usage:
+   * - Used automatically by BotPenguinClient when token refresh is supported.
+   * - Can be called manually in tests that deliberately invalidate a token.
+   */
   async refreshAuthToken(): Promise<string> {
     this.token = undefined;
     this.session = undefined;
@@ -151,6 +254,21 @@ export class AuthHelper implements AuthTokenProvider {
     return this.loginPromise;
   }
 
+  /**
+   * - Author: Anuj
+   * - Date: 15 July 2026
+   *
+   * - Summary: Execute the configured login request and store the session.
+   *
+   * - Description:
+   * - This method posts credentials to the selected login endpoint, logs safe request
+   * - metadata, validates the response, extracts the bearer token, and stores the
+   * - login session for later reuse.
+   *
+   * - Usage:
+   * - Called internally through loginOnce.
+   * - Keeps credential and token handling out of individual test files.
+   */
   private async login(): Promise<string> {
     const path = this.loginPath;
     const startedAt = Date.now();

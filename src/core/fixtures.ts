@@ -1,31 +1,19 @@
 /**
- * Playwright test fixtures for BotPenguin API testing.
+ * - Author: Anuj
+ * - Date: 27 July 2026
  *
- * Fixtures provided:
+ * - Summary: Shared Playwright fixtures for BotPenguin API automation.
  *
- *  api         — BotPenguinClient authenticated through AuthHelper using QA_EMAIL/QA_PASSWORD.
- *                Safe for read-only calls. Never use to change password / disable account.
+ * - Description:
+ * - This module defines the framework's safety boundary between shared read-only
+ * - access and destructive test execution. It provides an authenticated api fixture
+ * - for read-only calls, a userFactory fixture for disposable customer users, and a
+ * - testUser convenience fixture for tests that need one isolated user.
  *
- *  userFactory — Async factory: `userFactory(purpose)` creates a fresh disposable user
- *                (qa-auto-<purpose>-<timestamp>-<counter>@relinns.com) on each call.
- *                Returns { email, password, userId, customerId, createdParentId, token, client }.
- *                All factory-created users are deleted in fixture teardown via an agency-admin client,
- *                using the POST /customer `_id` with follow-up deletion verification.
- *
- *  testUser    — Creates a single fresh disposable user via userFactory("fixture");
- *                exposes { userId, customerId, createdParentId, email, api } for backwards compatibility
- *                with smoke.spec.ts.
- *                Teardown handled by userFactory.
- *
- * ENV VARS required:
- *   QA_EMAIL        — Username/email for the shared QA seed account used by the `api` fixture.
- *   QA_PASSWORD     — Password for the shared QA seed account used by the `api` fixture.
- *   QA_AGENCY_EMAIL / QA_AGENCY_USERNAME + QA_AGENCY_PASSWORD
- *                  — Preferred way for userFactory/testUser to log in as an agency user and obtain
- *                    an access token for POST /customer.
- *   QA_AGENCY_ID    — _id of the parent agency (614c81464774d71b1fad621f for E2).
- *                     Preferred explicit value for agency-scoped logins.
- *   E2_BASE_URL     — (optional) defaults to https://e2-api.botpenguin.com
+ * - Usage:
+ * - Use api only for read-only calls against the shared QA seed account.
+ * - Use userFactory or testUser for any mutation, security probe, or tenant-isolated flow.
+ * - Created users are tracked and cleaned up through agency-authenticated teardown.
  */
 
 import type { APIRequestContext } from '@playwright/test';
@@ -101,6 +89,20 @@ interface CleanupTrackedUser extends DisposableUser {
 
 type AuthSource = AuthTokenProvider;
 
+/**
+ * - Author: Anuj
+ * - Date: 27 July 2026
+ *
+ * - Summary: Resolve the agency id used for disposable customer creation.
+ *
+ * - Description:
+ * - This helper reads QA_AGENCY_ID or E2_AGENCY_ID from the environment and falls
+ * - back to the known E2 agency id when no explicit value is configured.
+ *
+ * - Usage:
+ * - Used by userFactory before creating test customers.
+ * - Keep this centralized so agency-scoped login behavior stays consistent.
+ */
 function resolveAgencyId(): string {
   const envId = process.env.QA_AGENCY_ID ?? process.env.E2_AGENCY_ID;
   if (envId) return envId;
@@ -115,6 +117,21 @@ function getRequiredStringField(data: Record<string, unknown>, fieldName: string
   return value;
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 27 July 2026
+ *
+ * - Summary: Validate the POST /customer response used by disposable-user setup.
+ *
+ * - Description:
+ * - This function checks that customer creation returned a successful envelope,
+ * - validates the expected 201 code, and extracts the required customer fields.
+ * - It also guards against unexpected username, status, or type drift.
+ *
+ * - Usage:
+ * - Called immediately after userFactory creates a customer.
+ * - Throws descriptive setup errors so tests do not continue with unsafe state.
+ */
 export function validateCreatedCustomerEnvelope(
   envelope: Envelope<Record<string, unknown>>,
   expectedEmail: string,
@@ -165,6 +182,20 @@ export function validateCreatedCustomerEnvelope(
   };
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 27 July 2026
+ *
+ * - Summary: Determine whether a customer lookup represents a deleted user.
+ *
+ * - Description:
+ * - This helper normalizes multiple live E2 deletion signals, including 404,
+ * - envelope code 404, "No customer found", and data.status=DELETED.
+ *
+ * - Usage:
+ * - Used by teardown verification after customer delete requests.
+ * - Allows cleanup to handle service drift without hiding failed cleanup.
+ */
 export function isCustomerLookupDeleted(status: number, envelope?: Envelope<unknown> | null): boolean {
   if (status === 404) {
     return true;
@@ -187,6 +218,21 @@ export function areAllCustomerLookupsDeleted(
   return lookups.every((lookup) => isCustomerLookupDeleted(lookup.status, lookup.envelope));
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 27 July 2026
+ *
+ * - Summary: Build the unique customer identifiers attempted during teardown.
+ *
+ * - Description:
+ * - The live service can return different identifiers from POST /customer and
+ * - login.data.userId. This helper keeps both ids available for cleanup while
+ * - removing duplicates.
+ *
+ * - Usage:
+ * - Used by userFactory teardown before deleteAndVerifyCustomer.
+ * - Preserves cleanup coverage for the known customer-id/user-id mismatch.
+ */
 export function resolveCustomerCleanupIds(customerId: string, userId?: string): string[] {
   const ids = [customerId, userId].filter((value): value is string => typeof value === 'string' && value.length > 0);
   return [...new Set(ids)];
@@ -239,6 +285,22 @@ async function rawGetWithAuth(
   return { status: response.status(), envelope };
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 27 July 2026
+ *
+ * - Summary: Delete a customer and verify the record is no longer active.
+ *
+ * - Description:
+ * - This helper performs customer deletion through the agency client and then
+ * - verifies the result with an authenticated lookup. If the normal delete path
+ * - does not remove the customer, it tries the alternate hard-delete route used
+ * - by the live E2 service and verifies again.
+ *
+ * - Usage:
+ * - Used by userFactory teardown for every disposable user id.
+ * - Return values are logged by teardown when cleanup cannot be confirmed.
+ */
 export async function deleteAndVerifyCustomer(
   agencyClient: BotPenguinClient,
   agencyCtx: APIRequestContext,
@@ -267,8 +329,19 @@ export async function deleteAndVerifyCustomer(
 
 export const test = base.extend<BotPenguinFixtures, BotPenguinWorkerFixtures>({
   /**
-   * "api" fixture — authenticated client using AuthHelper credentials from .env
-  */
+   * - Author: Anuj
+   * - Date: 27 July 2026
+   *
+   * - Summary: Worker-scoped shared QA authenticated API client.
+   *
+   * - Description:
+   * - This fixture creates one APIRequestContext per worker and authenticates it
+   * - through AuthHelper using QA seed credentials from the environment.
+   *
+   * - Usage:
+   * - Use for read-only bootstrap and safe list/read assertions.
+   * - Do not use this fixture for destructive tests or account mutations.
+   */
   // eslint-disable-next-line no-empty-pattern
   api: [async ({}, use) => {
     const baseURL = process.env.E2_BASE_URL ?? 'https://e2-api.botpenguin.com';
@@ -283,10 +356,19 @@ export const test = base.extend<BotPenguinFixtures, BotPenguinWorkerFixtures>({
   }, { scope: 'worker' }],
 
   /**
-   * "userFactory" fixture
+   * - Author: Anuj
+   * - Date: 27 July 2026
    *
-   * Returns an async factory function. Each invocation creates one disposable user.
-   * All created users are deleted during fixture teardown.
+   * - Summary: Create disposable customer users for isolated API tests.
+   *
+   * - Description:
+   * - This fixture authenticates as an agency user, creates test customers with
+   * - timestamped emails, logs in each created user, and returns a user-scoped
+   * - BotPenguinClient. All created users are cleaned up after the test.
+   *
+   * - Usage:
+   * - Use for destructive tests, cross-tenant tests, and mutation flows.
+   * - Call userFactory more than once in the same test for attacker/victim scenarios.
    */
   userFactory: async ({}, use) => {
     const baseURL = process.env.E2_BASE_URL ?? 'https://e2-api.botpenguin.com';
@@ -381,8 +463,18 @@ export const test = base.extend<BotPenguinFixtures, BotPenguinWorkerFixtures>({
   },
 
   /**
-   * "testUser" fixture — convenience wrapper over userFactory for single-user tests.
-   * Re-implements on top of userFactory so teardown is handled there.
+   * - Author: Anuj
+   * - Date: 27 July 2026
+   *
+   * - Summary: Convenience disposable user fixture for single-user tests.
+   *
+   * - Description:
+   * - This fixture creates one disposable user by calling userFactory("fixture").
+   * - It delegates teardown to userFactory so cleanup remains centralized.
+   *
+   * - Usage:
+   * - Use when a test needs exactly one mutable customer account.
+   * - Use userFactory directly when a test needs multiple users.
    */
   testUser: async ({ userFactory }, use) => {
     const user = await userFactory('fixture');
