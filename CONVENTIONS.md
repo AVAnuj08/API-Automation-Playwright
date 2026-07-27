@@ -25,12 +25,12 @@ Each rule is labeled as one of:
 
 - This is an API automation repository, not a UI automation repository.
 - The maintained framework is TypeScript + Playwright API testing.
-- The active suite lives under `tests/functional/`.
-- `tests/user/` and `tests/inbox/` are legacy JavaScript tests and should not be treated as the primary standard.
+- Active TypeScript coverage lives under `tests/functional/` and service smoke folders such as `tests/user/smoke/`, `tests/inbox/smoke/`, `tests/subscription-v2/smoke/`, and similar `tests/<service>/smoke/` paths.
+- A small amount of legacy or placeholder JavaScript still exists and should not be treated as the primary standard.
 
 ### Interpretation rule
 
-- `Mandatory`: derive standards from `src/`, `tests/functional/`, `playwright.config.ts`, and current operational docs.
+- `Mandatory`: derive standards from `src/`, `tests/functional/`, active TypeScript smoke suites, `playwright.config.ts`, and current operational docs.
 - `Recommended`: when the codebase is inconsistent, use the standard defined here for all new work.
 
 ---
@@ -55,16 +55,18 @@ Each rule is labeled as one of:
 
 ### Folder naming
 
-- `Mandatory`: maintained tests are organized by service under `tests/functional/<service>/`.
-  Current services:
-  - `user-service`
-  - `bot-builder-service`
-  - `ai-agent-automation-service`
-  - `inbox-service`
+- `Mandatory`: maintained tests are organized either under `tests/functional/<service>/` for framework-level functional work or under `tests/<service>/smoke/` for the current service smoke pipeline.
+  Current examples:
+  - `tests/functional/user-service/`
+  - `tests/user/smoke/`
+  - `tests/inbox/smoke/`
+  - `tests/bot-builder/smoke/`
+  - `tests/ai-agents-automation/smoke/`
+  - `tests/subscription-v2/smoke/`
 
 - `Recommended`: put new tests in the existing service folder whenever possible instead of creating new cross-cutting folders.
 
-- `Recommended`: treat `tests/user/` and `tests/inbox/` as legacy structure unless a task explicitly targets them.
+- `Recommended`: treat JavaScript tests and placeholder regression files as legacy unless a task explicitly targets them.
 
 ---
 

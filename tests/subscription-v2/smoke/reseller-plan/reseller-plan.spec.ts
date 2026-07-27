@@ -41,7 +41,7 @@ function expectNoSensitiveFields(value: unknown): void {
 
 function logResponse(session: ApiSession, label: string, value: unknown): void {
   console.log(`[API RESPONSE] ${label}`);
-  console.log(JSON.stringify(session.client.redactForLogs(value), null, 2));
+  console.log(JSON.stringify(value, null, 2));
 }
 
 function getAgencyAuthSource(ctx: APIRequestContext): AuthHelper {

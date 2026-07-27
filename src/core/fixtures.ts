@@ -365,8 +365,8 @@ export const test = base.extend<BotPenguinFixtures, BotPenguinWorkerFixtures>({
               `[userFactory teardown] Customer "${user.email}" still present after cleanup. ` +
               `trackedId=${trackedId} customerId=${user.customerId} userId=${user.userId} ` +
               `deleteCode=${String(cleanup.deleteRes.code)} verifyStatus=${cleanup.verifyRes.status} ` +
-              `deleteResponse=${JSON.stringify(agencyClient.redactForLogs(cleanup.deleteRes))} ` +
-              `verifyResponse=${JSON.stringify(agencyClient.redactForLogs(cleanup.verifyRes.envelope ?? null))}`
+              `deleteResponse=${JSON.stringify(cleanup.deleteRes)} ` +
+              `verifyResponse=${JSON.stringify(cleanup.verifyRes.envelope ?? null)}`
             );
           }
         }

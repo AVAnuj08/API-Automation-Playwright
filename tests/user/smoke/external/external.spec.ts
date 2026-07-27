@@ -1,7 +1,6 @@
 import { request as pwRequest, type APIRequestContext, type APIResponse } from '@playwright/test';
 import { AuthHelper } from '../../../../src/auth/auth-helper';
 import { test, expect } from '../../../../src/core/fixtures';
-import { sanitizeForLogs } from '../../../../src/core/redaction';
 
 interface ExtEnvelope {
   success?: boolean;
@@ -115,7 +114,7 @@ function maskTokenForLogs(value: unknown): unknown {
 function logApiResponse(label: string, status: number, envelope: ExtEnvelope): void {
   console.log(`[API] ${label} -> ${status}`);
   console.log(`[API DEBUG] ${label}`);
-  console.log(JSON.stringify(redactExternalTokenFields(sanitizeForLogs(envelope)), null, 2));
+  console.log(JSON.stringify(redactExternalTokenFields(envelope), null, 2));
 }
 
 function extractToken(value: unknown): string | undefined {

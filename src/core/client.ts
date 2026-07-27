@@ -6,13 +6,12 @@
  *  - Parse JSON responses into the standard BotPenguin envelope
  *    { success: boolean; message: string; code: number; data: T; meta?: unknown }.
  *  - Provide assertOk() to hard-fail when HTTP status or envelope.success is wrong.
- *  - Log compact request metadata by default; sanitized response bodies are debug-only.
+ *  - Log compact request metadata by default; response bodies are debug-only.
  */
 
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 import type { AuthTokenProvider } from '../auth/auth-helper';
 import { logApiCall, shouldLogApiDebug } from './api-logger';
-import { sanitizeForLogs } from './redaction';
 
 /** Standard BotPenguin API response envelope */
 export interface Envelope<T = unknown> {
@@ -76,17 +75,13 @@ export class BotPenguinClient {
     return this.tokenSource.refreshAuthToken();
   }
 
-  redactForLogs<T>(value: T): T {
-    return sanitizeForLogs(value);
-  }
-
   debugResponse(label: string, value: unknown): void {
     if (!shouldLogApiDebug()) {
       return;
     }
 
     console.log(`[API DEBUG] ${label}`);
-    console.log(JSON.stringify(this.redactForLogs(value), null, 2));
+    console.log(JSON.stringify(value, null, 2));
   }
 
   private url(path: string): string {
