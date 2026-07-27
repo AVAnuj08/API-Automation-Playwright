@@ -6,7 +6,6 @@ Before executing any actions in this repository, also read and use these compani
 
 - `ARCHITECTURE.md` for the current framework structure and runtime boundaries
 - `CONVENTIONS.md` for coding, naming, and repository working conventions
-- `CLAUDE.md` for local repo guidance, including `graphify` usage and repository-specific workflow notes
 - `docs/test-cases/` for manual API test cases that should drive test implementation when relevant to the user query
 - `docs/api-documentation/` for API-level documentation that should be treated as the documentation source of truth when relevant to the user query
 
@@ -20,9 +19,10 @@ This repository is an API automation framework for BotPenguin backend services. 
 
 The current checked-in implementation focuses on:
 
-- TypeScript-based functional API tests under `tests/functional/`
+- TypeScript-based API tests under `tests/functional/` and service smoke folders under `tests/<service>/smoke/`
 - Shared request/fixture utilities under `src/`
 - Service-specific helper modules for proven live contracts
+- GitLab smoke execution and report/email artifacts
 - Documentation and planning artifacts describing current coverage and future expansion
 
 
@@ -32,8 +32,8 @@ The current checked-in implementation focuses on:
 - It is not a UI automation framework
 - It does not currently implement Page Objects
 - It does not currently contain active `tests/e2e/` specs, even though an `e2e` Playwright project exists in config
-- It does not currently contain lint or formatting configuration
-- It does not currently contain a checked-in CI pipeline file such as `.gitlab-ci.yml`
+- It does not currently contain an ESLint or Prettier configuration
+- It does not currently contain a dedicated contract-testing or load-testing implementation
 
 
 
@@ -90,15 +90,15 @@ This repository assumes a shared QA environment and is designed to avoid damagin
   - timeout: `30_000`
   - retries: `1`
   - workers: `4`
-  - reporters: `html`, `junit`, `line`
+  - reporters: `html`, `junit`, `json`, and a custom API pipeline reporter
 - `tsconfig.json` is strict and targets `ES2020`
 - `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` is used in npm scripts because this is API-only
 
 
 
-### Important caveat
+### Important configuration boundary
 
-`tsconfig.json` currently sets `compilerOptions.baseUrl` to `https://e2-api.botpenguin.com`. That is unusual for TypeScript module resolution and is not the same thing as Playwright's runtime `baseURL`. Do not assume it is a recommended pattern just because it exists.
+`tsconfig.json` uses repository-local module resolution. Playwright's runtime API base URL is configured separately in `playwright.config.ts` through `E2_BASE_URL`, with a fallback to `https://e2-api.botpenguin.com`.
 
 ---
 
@@ -112,9 +112,10 @@ This repository assumes a shared QA environment and is designed to avoid damagin
 | Path                   | Purpose                                                 |
 | ---------------------- | ------------------------------------------------------- |
 | `src/`                 | Shared runtime utilities, fixtures, and service helpers |
-| `tests/functional/`    | Main maintained TypeScript functional suite             |
-| `tests/user/`          | Legacy JavaScript tests still wired into Playwright     |
-| `tests/inbox/`         | Legacy JavaScript tests still wired into Playwright     |
+| `tests/functional/`    | Maintained TypeScript functional and framework-focused specs |
+| `tests/<service>/smoke/` | Broad service smoke suites wired through the `smoke` Playwright project |
+| `tests/user/`          | User-service smoke/regression tests and legacy-compatible structure |
+| `tests/inbox/`         | Inbox smoke/regression tests and legacy-compatible structure |
 | `docs/`                | Documentation source of truth for API coverage inputs   |
 | `docs/test-cases/`     | Test-case design and planning documents                 |
 | `docs/api-documentation/` | API-level documentation and endpoint references      |
@@ -127,8 +128,7 @@ This repository assumes a shared QA environment and is designed to avoid damagin
 | `ARCHITECTURE.md`      | Current architecture summary                            |
 | `CONVENTIONS.md`       | Coding and repository conventions                       |
 | `STRATEGY.md`          | Broader testing strategy and future-state roadmap       |
-| `DECISIONS.md`         | Locked project decisions and safety rules               |
-| `CLAUDE.md`            | Local repo guidance, including `graphify` guidance      |
+| `.gitlab-ci.yml`       | GitLab smoke test and email summary pipeline            |
 
 
 
@@ -147,27 +147,31 @@ This repository assumes a shared QA environment and is designed to avoid damagin
 
 
 
-### `tests/functional/` service layout
+### Current test layout
 
 
-| Folder                                          | Current focus                                                                             |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `tests/functional/user-service/`                | Authentication, customer, roles, admin/team, profile, permissions, public flows, and more |
-| `tests/functional/bot-builder-service/`         | Bots, admin endpoints, flow behavior, analytics, vulnerability probes                     |
-| `tests/functional/ai-agent-automation-service/` | Agents, training, templates, tools, messaging                                             |
-| `tests/functional/inbox-service/`               | Tags, segments, attributes, filter, quick reply, status                                   |
+| Folder                         | Current focus                                                            |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| `tests/functional/`            | Framework-focused and maintained functional specs                        |
+| `tests/user/smoke/`            | User-service smoke coverage                                              |
+| `tests/inbox/smoke/`           | Inbox-service smoke coverage                                             |
+| `tests/bot-builder/smoke/`     | Bot-builder and admin smoke coverage                                     |
+| `tests/ai-agents-automation/smoke/` | AI-agent automation smoke coverage                                  |
+| `tests/subscription-v2/smoke/` | Subscription v2 smoke coverage                                           |
+| Other `tests/<service>/smoke/` folders | Additional service smoke coverage such as upload, messaging, and integration |
 
 
 
 
 ### Transitional state
 
-This repository currently has two generations of tests:
+This repository currently has mixed generations and structures:
 
 - Maintained TypeScript tests in `tests/functional/`
-- Placeholder or legacy JavaScript tests in `tests/user/` and `tests/inbox/`
+- Broad TypeScript smoke suites under `tests/<service>/smoke/`
+- A small amount of legacy or placeholder JavaScript still wired into Playwright
 
-When adding new work, prefer the TypeScript `tests/functional/` structure unless the task explicitly targets legacy cleanup.
+When adding new work, prefer TypeScript and follow the closest existing service structure. Use `tests/functional/` for framework-level or explicitly functional-suite work, and use `tests/<service>/smoke/` when extending the current service smoke pipeline.
 
 ### Documentation source of truth
 
