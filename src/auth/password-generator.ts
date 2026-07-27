@@ -17,6 +17,21 @@ function shuffle(values: string[]): string[] {
   return values;
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 03 July 2026
+ *
+ * - Summary: Generate a password that satisfies the BotPenguin password policy.
+ *
+ * - Description:
+ * - This function guarantees at least one lowercase letter, uppercase letter, digit,
+ * - and special character. It appends a timestamp suffix to reduce collisions across
+ * - repeated API test runs in the shared E2 environment.
+ *
+ * - Usage:
+ * - Use for disposable accounts or password-change tests that need valid passwords.
+ * - Pass a larger length when a test needs to exercise longer accepted passwords.
+ */
 export function generatePolicyPassword(length = 18): string {
   const timestampSuffix = Date.now().toString(36);
   const targetLength = Math.max(length, 16, timestampSuffix.length + 4);

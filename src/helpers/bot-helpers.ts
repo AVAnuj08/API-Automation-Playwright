@@ -1,15 +1,18 @@
 /**
- * Shared bot-builder test helpers.
+ * - Author: Anuj
+ * - Date: 02 July 2026
  *
- * The POST /bots contract is NOT accurately described by the OpenAPI spec.
- * The server runs Mongoose validation requiring a nested configuration block;
- * the spec marks no fields required. This helper encodes the VERIFIED working
- * body (discovered live on E2, 2026-06-11) so every bot-builder spec creates
- * bots the same correct way instead of re-discovering it.
+ * - Summary: Shared bot-builder service helper contracts.
  *
- * Verified working minimal body → HTTP 201:
- *   { name, type:"website",
- *     configuration:{ alertSettings:{ email:{emails:[...],enabled:true}, enabled:true } } }
+ * - Description:
+ * - This module stores the verified E2 create/delete behavior for bot-builder tests.
+ * - The live POST /bots contract requires a nested configuration block even though
+ * - the OpenAPI documentation does not mark those fields as required.
+ *
+ * - Usage:
+ * - Use botCreateBody for any test that needs the known-working bot payload.
+ * - Use createBot and deleteBot to keep setup and teardown consistent across specs.
+ * - Keep spec-drift notes in tests when asserting documented versus live behavior.
  */
 import type { BotPenguinClient, Envelope } from '../core/client';
 
@@ -18,7 +21,20 @@ export interface CreatedBot {
   name: string;
 }
 
-/** Build the verified-working POST /bots request body. */
+/**
+ * - Author: Anuj
+ * - Date: 02 July 2026
+ *
+ * - Summary: Build the verified-working POST /bots request body.
+ *
+ * - Description:
+ * - This helper returns the minimal live-working bot payload, including website type
+ * - and alertSettings configuration required by server-side validation.
+ *
+ * - Usage:
+ * - Use for bot creation in smoke and functional tests.
+ * - Pass overrides to exercise validation drift or alternate fields deliberately.
+ */
 export function botCreateBody(name: string, overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     name,
@@ -34,9 +50,18 @@ export function botCreateBody(name: string, overrides: Record<string, unknown> =
 }
 
 /**
- * Create a bot with the given client and return its id.
- * Throws with the server message if creation fails, so callers can
- * test.skip(...) with an accurate reason instead of silently failing.
+ * - Author: Anuj
+ * - Date: 02 July 2026
+ *
+ * - Summary: Create a bot and return the created bot id.
+ *
+ * - Description:
+ * - This helper posts the verified bot payload and accepts the live success codes
+ * - observed on E2. It throws with the server message when setup cannot create a bot.
+ *
+ * - Usage:
+ * - Use before tests that need an existing bot resource.
+ * - Pair with deleteBot in finally blocks to avoid leaving shared-environment data.
  */
 export async function createBot(client: BotPenguinClient, name: string, overrides: Record<string, unknown> = {}): Promise<CreatedBot> {
   const res = await client.post<Record<string, unknown>>('/bots', { data: botCreateBody(name, overrides), timeout: 20000 });
@@ -47,7 +72,20 @@ export async function createBot(client: BotPenguinClient, name: string, override
   return { botId: id, name };
 }
 
-/** Delete a bot. DELETE /bots/{id} requires rating/reason/description query params on E2. */
+/**
+ * - Author: Anuj
+ * - Date: 02 July 2026
+ *
+ * - Summary: Delete a bot using the live E2 teardown contract.
+ *
+ * - Description:
+ * - The live DELETE /bots/{id} route requires rating, reason, and description query
+ * - parameters. This helper supplies those values consistently for cleanup.
+ *
+ * - Usage:
+ * - Use in finally blocks after createBot.
+ * - Return the envelope to allow tests to log observed cleanup behavior when needed.
+ */
 export async function deleteBot(client: BotPenguinClient, botId: string): Promise<Envelope<unknown>> {
   return client.delete(`/bots/${botId}`, { params: { rating: '5', reason: 'qa-teardown', description: 'qa-teardown' } });
 }

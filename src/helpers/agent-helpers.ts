@@ -1,13 +1,18 @@
 /**
- * Shared ai-agent-automation-service test helpers.
+ * - Author: Anuj
+ * - Date: 02 July 2026
  *
- * Verified working minimal POST /agents body (discovered live on E2, 2026-06-16):
- *   { name, instruction }  →  HTTP 200, data: { _id, _customer, status, name }
+ * - Summary: Shared AI-agent automation service helper contracts.
  *
- * Notes:
- *  - spec says welcomeNote is allowed — server rejects it ("is not allowed")
- *  - GET /agents limit must be one of [10, 20, 50, 100]
- *  - all paths use the /ai-agents-automation prefix
+ * - Description:
+ * - This module stores the verified E2 request contract for AI agent creation and
+ * - teardown. The live POST /agents endpoint accepts a minimal body with name and
+ * - instruction, while some documented fields such as welcomeNote are rejected.
+ *
+ * - Usage:
+ * - Use AA_PREFIX for ai-agents-automation routes.
+ * - Use createAgent and deleteAgent in tests that need disposable AI agents.
+ * - Prefer agentCreateBody instead of rebuilding the live contract in each spec.
  */
 import type { BotPenguinClient, Envelope } from '../core/client';
 
@@ -18,6 +23,20 @@ export interface CreatedAgent {
   name: string;
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 02 July 2026
+ *
+ * - Summary: Build the verified POST /agents request body.
+ *
+ * - Description:
+ * - This helper encodes the live-working AI agent creation payload discovered on E2.
+ * - Overrides allow tests to add or replace fields for focused validation coverage.
+ *
+ * - Usage:
+ * - Use for happy-path creation and negative payload variations.
+ * - Keep the default instruction stable so generated agents are clearly test-owned.
+ */
 export function agentCreateBody(name: string, overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     name,
@@ -26,6 +45,20 @@ export function agentCreateBody(name: string, overrides: Record<string, unknown>
   };
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 02 July 2026
+ *
+ * - Summary: Create a disposable AI agent and return its id.
+ *
+ * - Description:
+ * - This helper posts the verified creation body, validates that the API returned
+ * - success and an _id, and throws a concise setup error when creation fails.
+ *
+ * - Usage:
+ * - Use in tests that need an existing AI agent before exercising read/update/delete.
+ * - Delete created agents in finally blocks with deleteAgent.
+ */
 export async function createAgent(client: BotPenguinClient, name: string, overrides: Record<string, unknown> = {}): Promise<CreatedAgent> {
   const res = await client.post<Record<string, unknown>>(`${AA_PREFIX}/agents`, {
     data: agentCreateBody(name, overrides),
@@ -37,6 +70,20 @@ export async function createAgent(client: BotPenguinClient, name: string, overri
   return { agentId: id, name };
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 02 July 2026
+ *
+ * - Summary: Delete an AI agent by id.
+ *
+ * - Description:
+ * - This helper centralizes the delete route for AI-agent teardown and returns the
+ * - service envelope so tests can assert or log observed cleanup behavior.
+ *
+ * - Usage:
+ * - Call from finally blocks after createAgent.
+ * - Keep cleanup best-effort when setup failed before an id was created.
+ */
 export async function deleteAgent(client: BotPenguinClient, agentId: string): Promise<Envelope<unknown>> {
   return client.delete(`${AA_PREFIX}/agents/${agentId}`);
 }

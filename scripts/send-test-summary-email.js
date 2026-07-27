@@ -43,6 +43,21 @@ const COLOR = {
   neutralBar: '#6b7280',
 };
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Build and send the Playwright API test summary email.
+ *
+ * - Description:
+ * - This script entrypoint validates SMTP configuration, loads Playwright JSON
+ * - results, filters rows for SERVICE_NAME, writes CSV/HTML artifacts, builds a MIME
+ * - email, and sends it through the configured SMTP server.
+ *
+ * - Usage:
+ * - Run through npm run send:test-summary-email from the GitLab email job.
+ * - Set EMAIL_DRY_RUN=1 to generate artifacts without sending SMTP email.
+ */
 function main() {
   const smtpConfig = validateSmtpConfig(process.env);
   const serviceName = requireEnv('SERVICE_NAME');
@@ -109,6 +124,20 @@ function requireEnv(name) {
   return value.trim();
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Validate SMTP environment variables and normalize recipients.
+ *
+ * - Description:
+ * - This function ensures all required SMTP settings are present, verifies the port,
+ * - and splits SMTP_TO_EMAILS into a clean recipient list.
+ *
+ * - Usage:
+ * - Called before any email artifact is built or sent.
+ * - Keep validation early so CI fails with actionable configuration errors.
+ */
 function validateSmtpConfig(env) {
   const missing = REQUIRED_SMTP_ENV.filter((name) => !env[name] || env[name].trim() === '');
   if (missing.length) {
@@ -139,6 +168,21 @@ function validateSmtpConfig(env) {
   };
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Load Playwright JSON results with artifact-health metadata.
+ *
+ * - Description:
+ * - This function reads reports/playwright/results.json when available and attaches
+ * - health information used by the email summary to distinguish complete, missing,
+ * - and parse-failed report artifacts.
+ *
+ * - Usage:
+ * - Called by main before collecting service-specific test rows.
+ * - Allows partial-result emails when artifacts are missing or malformed.
+ */
 function loadPlaywrightReport(filePath) {
   if (!fs.existsSync(filePath)) {
     return {
@@ -178,6 +222,21 @@ function loadPlaywrightReport(filePath) {
   }
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Collect email/CSV rows for one service from Playwright results.
+ *
+ * - Description:
+ * - This function walks the Playwright suite tree, filters specs by SERVICE_NAME,
+ * - classifies each test result, calculates duration/retry/flaky data, and preserves
+ * - the test file path for traceability.
+ *
+ * - Usage:
+ * - Called by main after loading reports/playwright/results.json.
+ * - Update this function when SERVICE_NAME support changes from single to multi-service.
+ */
 function collectTestRows(report, serviceName) {
   const rows = [];
   const suites = Array.isArray(report.suites) ? report.suites : [];
@@ -215,6 +274,20 @@ function collectTestRows(report, serviceName) {
   return rows;
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Walk the nested Playwright suite tree.
+ *
+ * - Description:
+ * - This helper traverses suites and child suites while preserving parent titles and
+ * - file names so spec rows can be converted into readable email entries.
+ *
+ * - Usage:
+ * - Used by collectTestRows.
+ * - Keep traversal generic because Playwright JSON nesting can vary by project/file.
+ */
 function visitSuite(suite, parentTitles, onSpec) {
   const titlePath = suite.title ? [...parentTitles, suite.title] : parentTitles;
   const fileName = suite.file || '';
@@ -228,6 +301,20 @@ function visitSuite(suite, parentTitles, onSpec) {
   }
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Check whether a Playwright result file belongs to a service.
+ *
+ * - Description:
+ * - This helper maps SERVICE_NAME to supported test folder layouts, including smoke
+ * - folders and functional service folders, then matches normalized file paths.
+ *
+ * - Usage:
+ * - Used by collectTestRows before adding rows to the email report.
+ * - Keep serviceToDirectory aligned with .gitlab-ci.yml service-folder mapping.
+ */
 function isServiceFile(fileName, serviceName) {
   const normalized = normalizePath(fileName);
   const serviceDir = serviceToDirectory(serviceName);
@@ -337,6 +424,20 @@ function sumDurations(results) {
   return results.reduce((total, result) => total + (Number(result.duration) || 0), 0);
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Calculate high-level email summary counts for a service.
+ *
+ * - Description:
+ * - This function counts passed, failed, flaky, and skipped tests, computes total
+ * - duration, resolves pipeline status, and attaches artifact-health metadata.
+ *
+ * - Usage:
+ * - Used by main before rendering HTML, CSV, and the email subject.
+ * - Failed rows exclude expected failures and other set-aside outcomes.
+ */
 function summarizeRows(rows, serviceName, report) {
   const failedRows = rows.filter(isRealFailureRow);
   const artifactHealth = report.artifactHealth;
@@ -390,6 +491,21 @@ function buildEmailSubject(summary, report) {
   return `BP Customer Panel ${toTitleWords(reportKind)} Test Report - ${formatServiceLabel(summary.serviceName)}: ${summary.status} (${summary.totalTests} tests${artifactNote})`;
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Render the HTML body for the API test summary email.
+ *
+ * - Description:
+ * - This function converts summary counts and test rows into the HTML report model,
+ * - then renders KPI cards, module results, failures, flaky tests, slow tests, and
+ * - artifact-health information for email recipients.
+ *
+ * - Usage:
+ * - Called by main after rows are summarized.
+ * - Keep this renderer data-driven so email layout changes do not affect test parsing.
+ */
 function renderEmailHtml(summary, rows, options) {
   const reportKind = process.env.REPORT_KIND || process.env.TEST_REPORT_KIND || 'smoke';
   const summaryRows = buildModuleRows(rows);
@@ -544,6 +660,20 @@ function renderArtifactHealth(artifactHealth) {
     </table>`;
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Aggregate test rows by module/controller for the email table.
+ *
+ * - Description:
+ * - This helper groups rows by suite, totals pass/fail/flaky/skip counts, records slow
+ * - tests, and determines the module status displayed in the email.
+ *
+ * - Usage:
+ * - Used by renderEmailHtml before rendering the module summary table.
+ * - Module names are later normalized to controller-style labels.
+ */
 function buildModuleRows(rows) {
   const bySuite = new Map();
   for (const row of rows) {
@@ -786,6 +916,20 @@ function isRealFailureRow(row) {
   return isFailureStatus(row.status) && !isSetAsideFailureRow(row);
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Convert collected test rows into a CSV attachment.
+ *
+ * - Description:
+ * - This function emits the service name, suite, test case, status, duration, retry
+ * - count, flaky flag, error message, and source file for each collected row.
+ *
+ * - Usage:
+ * - Called by main to create the CSV file attached to the email.
+ * - Keep columns stable because recipients may use this output for tracking.
+ */
 function toCsv(rows) {
   const headers = [
     'Service name',
@@ -820,6 +964,20 @@ function csvCell(value) {
   return `"${text.replace(/"/g, '""')}"`;
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Build the MIME email message with HTML and CSV attachment.
+ *
+ * - Description:
+ * - This helper creates a multipart MIME payload containing the HTML summary and a
+ * - base64-encoded CSV attachment, with generated boundaries for each email.
+ *
+ * - Usage:
+ * - Called by main immediately before SMTP send.
+ * - Keep attachment content type text/csv for compatibility with email clients.
+ */
 function buildMimeMessage({ from, to, subject, html, attachment }) {
   const boundary = `bp-api-summary-${Date.now()}`;
   const encodedAttachment = Buffer.from(attachment.content, 'utf8')
@@ -852,6 +1010,21 @@ function buildMimeMessage({ from, to, subject, html, attachment }) {
   ].join('\r\n');
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Send the prepared MIME message through SMTP.
+ *
+ * - Description:
+ * - This function performs the SMTP handshake, enforces encrypted transport before
+ * - sending credentials, authenticates with AUTH LOGIN, writes recipients, sends the
+ * - DATA payload, and closes the connection cleanly.
+ *
+ * - Usage:
+ * - Called by main after the HTML and CSV report artifacts are generated.
+ * - Use EMAIL_DRY_RUN=1 to skip this transport step during local validation.
+ */
 async function sendMail(config, message) {
   let socket = await connect(config);
   let reader = createSmtpReader(socket);
@@ -887,6 +1060,20 @@ async function sendMail(config, message) {
   socket.end();
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Open the SMTP socket connection.
+ *
+ * - Description:
+ * - This helper creates either a TLS socket or a plain TCP socket depending on the
+ * - configured port and resolves once the connection is ready for SMTP commands.
+ *
+ * - Usage:
+ * - Used by sendMail before SMTP handshake and authentication.
+ * - Port 465 uses implicit TLS; other ports start plain and may upgrade with STARTTLS.
+ */
 function connect(config) {
   return new Promise((resolve, reject) => {
     const onError = (error) => reject(new Error(`SMTP connection failed: ${error.message}`));
@@ -898,6 +1085,20 @@ function connect(config) {
   });
 }
 
+/**
+ * - Author: Anuj
+ * - Date: 16 July 2026
+ *
+ * - Summary: Create a line-aware SMTP response reader.
+ *
+ * - Description:
+ * - This helper buffers socket data and resolves SMTP responses only after complete
+ * - response lines are available, including multi-line SMTP replies.
+ *
+ * - Usage:
+ * - Used by sendMail to sequence SMTP commands safely.
+ * - Keep response parsing strict so failed SMTP commands surface clear errors.
+ */
 function createSmtpReader(socket) {
   const pending = [];
   const waiting = [];
