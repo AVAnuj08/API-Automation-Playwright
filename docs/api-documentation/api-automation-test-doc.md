@@ -7,7 +7,7 @@
 
 | Service | Automated APIs Count |
 | --- | --- |
-| AI Agents Automation | 23 |
+| AI Agents Automation | 27 |
 | Bot Builder | 7 |
 | Inbox | 29 |
 | Integration | 7 |
@@ -16,7 +16,7 @@
 | Subscription V2 | 38 |
 | Upload | 3 |
 | User | 63 |
-| Total | 191 |
+| Total | 195 |
 
 ## AI Agents Automation
 
@@ -44,7 +44,11 @@
 | TC-AA-SMOKE-TRAINING-FILE-CREATE | POST /ai-agents-automation/training/file/{agentId} creates and cleanup deletes a file | @smoke @functional @destructive | /ai-agents-automation/training/file/{agentId} |
 | TC-AA-SMOKE-TRAINING-FILE-DELETE | DELETE /ai-agents-automation/training/file/{agentId} deletes a created training file | @smoke @functional @destructive | /ai-agents-automation/training/file/{agentId} |
 | TC-AA-SMOKE-TRAINING-FILE-LIST | GET /ai-agents-automation/training/file/{agentId} returns training files | @smoke @functional @destructive | /ai-agents-automation/training/file/{agentId} |
+| TC-AA-SMOKE-TRAINING-WEBSITE-CREATE | POST /ai-agents-automation/training/website/{agentId} adds a website training record | @smoke @functional @destructive | /ai-agents-automation/training/website/{agentId} |
+| TC-AA-SMOKE-TRAINING-WEBSITE-DELETE | DELETE /ai-agents-automation/training/website/{agentId} removes a created website training record | @smoke @functional @destructive | /ai-agents-automation/training/website/{agentId} |
+| TC-AA-SMOKE-TRAINING-WEBSITE-LIST | GET /ai-agents-automation/training/website/{agentId}/{categoryId} lists created website training records | @smoke @functional @destructive | /ai-agents-automation/training/website/{agentId}/{categoryId} |
 | TC-AA-SMOKE-TRAINING-WEBSITE-SYNC | POST /ai-agents-automation/training/website/sync/{agentId} accepts known E2 website document ids | @smoke @functional @destructive | /ai-agents-automation/training/website/sync/{agentId} |
+| TC-AA-SMOKE-TRAINING-WEBSITE-SYNC-CREATED | POST /ai-agents-automation/training/website/sync/{agentId} syncs a created website training record | @smoke @functional @destructive | /ai-agents-automation/training/website/sync/{agentId} |
 
 ## Bot Builder
 
