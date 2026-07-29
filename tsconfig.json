@@ -9,8 +9,7 @@
     "outDir": "dist",
     "rootDir": ".",
     "resolveJsonModule": true,
-    "baseUrl": ".",
-    "ignoreDeprecations" : "6.0"
+    "baseUrl": "."
   },
   "include": ["src/**/*", "tests/**/*", "playwright.config.ts"],
   "exclude": ["node_modules", "dist"]
