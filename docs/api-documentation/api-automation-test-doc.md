@@ -5,18 +5,21 @@
 
 ## Automated API Coverage Summary
 
-| Service | Automated APIs Count |
-| --- | --- |
-| AI Agents Automation | 27 |
-| Bot Builder | 7 |
-| Inbox | 29 |
-| Integration | 7 |
-| Messaging | 2 |
-| Messaging Automation | 19 |
-| Subscription V2 | 38 |
-| Upload | 3 |
-| User | 63 |
-| Total | 195 |
+| Service | Automated APIs Count | Automated Test Cases Count |
+| --- | --- | --- |
+| AI Agents Automation | 26 | 27 |
+| Bot Builder | 7 | 7 |
+| Common Features | 1 | 1 |
+| Facebook Automation | 14 | 19 |
+| Help Center | 7 | 7 |
+| Inbox | 29 | 29 |
+| Integration | 7 | 7 |
+| Messaging | 2 | 2 |
+| Messaging Automation | 19 | 19 |
+| Subscription V2 | 37 | 38 |
+| Upload | 3 | 3 |
+| User | 58 | 63 |
+| Total | 210 | 222 |
 
 ## AI Agents Automation
 
@@ -61,6 +64,48 @@
 | TC-BB-SMOKE-GET-BOTS-LIST | GET /bots/list returns the authenticated user bot list | @smoke @functional @destructive | /bots/list |
 | TC-BB-SMOKE-POST-BOTS | POST /bots creates a bot with the verified live contract | @smoke @functional @destructive | /bots |
 | TC-BB-SMOKE-VERIFY-INSTALLATION | GET /bots/verify/installation/{id} returns the live installation verification envelope | @smoke @functional @destructive | /bots/verify/installation/{id} |
+
+## Common Features
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-03822 | GET /common-features/bots returns active bots for the authenticated customer | @smoke @functional | /common-features/bots |
+
+## Facebook Automation
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-03993 | GET /auto-reply/bot/{bot} lists created auto reply | @smoke @functional @destructive | /auto-reply/bot/{bot} |
+| BP-TC-04028 | POST /auto-reply/create creates auto reply | @smoke @functional @destructive | /auto-reply/create |
+| BP-TC-04098 | DELETE /auto-reply/{id} removes created auto reply | @smoke @functional @destructive | /auto-reply/{id} |
+| BP-TC-04132 | PUT /auto-reply/{id} updates created auto reply | @smoke @functional @destructive | /auto-reply/{id} |
+| BP-TC-04166 | DELETE /facebook-automation/drips removes a created drip | @smoke @functional @destructive | /facebook-automation/drips |
+| BP-TC-04199 | POST /facebook-automation/drips creates APPOINTMENT reminder completion drip | @smoke @functional @destructive | /facebook-automation/drips |
+| BP-TC-04199 | POST /facebook-automation/drips creates BOOKING reminder custom-rule drip | @smoke @functional @destructive | /facebook-automation/drips |
+| BP-TC-04199 | POST /facebook-automation/drips creates NEW_SUBSCRIBER completion drip | @smoke @functional @destructive | /facebook-automation/drips |
+| BP-TC-04199 | POST /facebook-automation/drips creates NEW_SUBSCRIBER custom-rule drip | @smoke @functional @destructive | /facebook-automation/drips |
+| BP-TC-04199 | POST /facebook-automation/drips creates SEGMENT completion drip | @smoke @functional @destructive | /facebook-automation/drips |
+| BP-TC-04199 | POST /facebook-automation/drips creates SEGMENT custom-rule email drip | @smoke @functional @destructive | /facebook-automation/drips |
+| TC-FB-BOTS-CREATE | POST /facebook-automation/bot/v2 creates a Facebook bot | @smoke @functional @destructive | /facebook-automation/bot/v2 |
+| TC-FB-BOTS-DELETE | DELETE /facebook-automation/bots/bot/{id} removes the created Facebook bot | @smoke @functional @destructive | /facebook-automation/bots/bot/{id} |
+| TC-FB-BOTS-GET-BY-ID | GET /facebook-automation/bots/bot/{id} returns the seeded bot | @smoke @functional | /facebook-automation/bots/bot/{id} |
+| TC-FB-BOTS-LIST | GET /facebook-automation/bots returns bots for the social-bot user | @smoke @functional | /facebook-automation/bots |
+| TC-FB-FLOWS-CREATE | POST /facebook-automation/flows/flow creates a flow | @smoke @functional @destructive | /facebook-automation/flows/flow |
+| TC-FB-FLOWS-GET-BY-ID | GET /facebook-automation/flows/flow/{flowId} returns the seeded flow | @smoke @functional | /facebook-automation/flows/flow/{flowId} |
+| TC-FB-FLOWS-LIFECYCLE | create, update name, and delete the same Facebook flow | @smoke @functional @destructive | - |
+| TC-FB-FLOWS-LIST | GET /facebook-automation/flows/bot/{botId} returns flows for the social-bot user | @smoke @functional | /facebook-automation/flows/bot/{botId} |
+
+## Help Center
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-04755 | POST /help-center/collection creates ${type} collection | @smoke @functional @destructive | /help-center/collection |
+| BP-TC-04824 | PUT /help-center/collection/status/{id} deletes ${type} collection | @smoke @functional @destructive | /help-center/collection/status/{id} |
+| BP-TC-04891 | GET /help-center/collection returns ${type} collections for an agency token | @smoke @functional | /help-center/collection |
+| BP-TC-04926 | GET /help-center/help-links returns ${type} links for an agency token | @smoke @functional | /help-center/help-links |
+| BP-TC-04961 | POST /help-center/resource creates a resource | @smoke @functional @destructive | /help-center/resource |
+| BP-TC-05030 | PUT /help-center/resource/status/{id} deletes a resource | @smoke @functional @destructive | /help-center/resource/status/{id} |
+| BP-TC-05097 | GET /help-center/resource/${READ_COLLECTION_ID} returns resources for an agency token | @smoke @functional | /help-center/resource/${READ_COLLECTION_ID} |
 
 ## Inbox
 
