@@ -10,7 +10,7 @@ const TEST_FILE_PATTERN = /\.(spec\.ts|js)$/;
 const TEST_TITLE_PATTERN = /test(?:\.(?:skip|only|fixme|fail))?\(\s*(["'`])([\s\S]*?)\1\s*,/g;
 const CASE_ID_PATTERN = /^((?:[A-Z]+-)?TC-[A-Z0-9-]+)\s*:\s*(.+)$/;
 const TAG_PATTERN = /@[A-Za-z0-9_-]+/g;
-const TITLE_ENDPOINT_PATTERN = /\b(?:GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD)\s+([^\s]+)/;
+const TITLE_ENDPOINT_PATTERN = /\b(GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD)\s+([^\s]+)/;
 const BODY_ENDPOINT_PATTERN = /(?:\.|(?:\bctx\b\s*\.\s*)|(?:\bapi\b\s*\.\s*)|(?:\btestUser\.api\b\s*\.\s*))(?:rawGet|get|post|put|patch|delete)\(\s*(["'`])([^"'`\n]+)\1/;
 
 /**
@@ -117,7 +117,9 @@ function parseTestCases(filePath) {
     const detail = caseIdMatch[2].trim();
     const tags = detail.match(TAG_PATTERN) ?? [];
     const description = detail.replace(TAG_PATTERN, '').replace(/\s{2,}/g, ' ').trim();
-    const titleEndpoint = description.match(TITLE_ENDPOINT_PATTERN)?.[1];
+    const titleEndpointMatch = description.match(TITLE_ENDPOINT_PATTERN);
+    const titleMethod = titleEndpointMatch?.[1];
+    const titleEndpoint = titleEndpointMatch?.[2];
     const bodyStart = match.index + match[0].length;
     const bodyEnd = index + 1 < matches.length ? matches[index + 1].index : source.length;
     const body = source.slice(bodyStart, bodyEnd);
@@ -128,6 +130,7 @@ function parseTestCases(filePath) {
       caseId,
       description,
       tags: tags.join(' ') || '-',
+      method: titleMethod ?? '-',
       endpoint: titleEndpoint ?? bodyEndpoint ?? '-',
     });
   }
@@ -137,6 +140,10 @@ function parseTestCases(filePath) {
 
 function compareCases(a, b) {
   return a.caseId.localeCompare(b.caseId, undefined, { numeric: true }) || a.description.localeCompare(b.description);
+}
+
+function countAutomatedApis(cases) {
+  return new Set(cases.map((testCase) => `${testCase.method} ${testCase.endpoint}`)).size;
 }
 
 /**
@@ -180,15 +187,19 @@ function renderDocument(cases) {
 
   lines.push('## Automated API Coverage Summary');
   lines.push('');
-  lines.push('| Service | Automated APIs Count |');
-  lines.push('| --- | --- |');
+  lines.push('| Service | Automated APIs Count | Automated Test Cases Count |');
+  lines.push('| --- | --- | --- |');
+
+  let totalApiCount = 0;
 
   for (const service of services) {
     const serviceCases = groupedCases.get(service);
-    lines.push(`| ${escapeMarkdownCell(formatServiceHeading(service))} | ${serviceCases.length} |`);
+    const apiCount = countAutomatedApis(serviceCases);
+    totalApiCount += apiCount;
+    lines.push(`| ${escapeMarkdownCell(formatServiceHeading(service))} | ${apiCount} | ${serviceCases.length} |`);
   }
 
-  lines.push(`| Total | ${cases.length} |`);
+  lines.push(`| Total | ${totalApiCount} | ${cases.length} |`);
   lines.push('');
 
   for (const service of services) {
