@@ -11,7 +11,8 @@
  * Notes:
  * - The manual docs list help-center routes without the service mount.
  * - The requested live routes use the /help-center prefix.
- * - Destructive coverage creates one resource and deletes that same resource in finally.
+ * - Destructive create coverage cleans up with status=DELETED in finally.
+ * - Destructive status coverage creates its own resource setup, then tests status deletion.
  */
 
 import { request as pwRequest, type APIRequestContext, type TestInfo } from '@playwright/test';
@@ -196,74 +197,120 @@ async function deleteResource(
   return res;
 }
 
-async function createAndDeleteResource(
+async function expectDeletedResource(
+  res: HelpCenterEnvelope,
+  resourceId: string,
+): Promise<void> {
+  expect(res.success).toBe(true);
+  expect(res.code ?? 200).toBe(200);
+
+  const deletedRecord = asRecord(res.data);
+  if (deletedRecord?._id !== undefined) {
+    expect(deletedRecord._id).toBe(resourceId);
+  }
+  if (deletedRecord?.status !== undefined) {
+    expect(deletedRecord.status).toBe('DELETED');
+  }
+
+  expectNoSensitiveFields(res);
+}
+
+async function createResource(
+  session: AgencySession,
+): Promise<string> {
+  const ts = Date.now();
+  const body = buildResourceBody(ts);
+
+  const res = await session.client.post(RESOURCE_PATH, {
+    data: body,
+    headers: browserLikeHeaders(),
+  });
+
+  session.client.debugResponse('POST /help-center/resource create resource', res);
+
+  expect(res.success).toBe(true);
+  expect([200, 201]).toContain(res.code ?? 200);
+  expect(typeof res.message).toBe('string');
+  expect(res.data).toBeTruthy();
+
+  const createdResourceId = resolveResourceId(res.data);
+  expect(createdResourceId, 'created resource response should contain a resource id').toBeDefined();
+
+  const createdRecord = asRecord(res.data);
+  if (createdRecord?.title !== undefined) {
+    expect(createdRecord.title).toBe(body.title);
+  }
+  if (createdRecord?._collection !== undefined) {
+    expect(createdRecord._collection).toBe(CREATE_COLLECTION_ID);
+  }
+
+  expectNoSensitiveFields(res);
+
+  return createdResourceId!;
+}
+
+async function cleanupResource(
+  session: AgencySession,
+  resourceId: string | undefined,
+  testInfo: TestInfo,
+): Promise<void> {
+  if (!resourceId) {
+    return;
+  }
+
+  try {
+    await deleteResource(session, resourceId);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn(`[CLEANUP] Failed to delete help-center resource ${resourceId}: ${message}`);
+    testInfo.annotations.push({
+      type: 'observed',
+      description: `Cleanup failed while deleting help-center resource ${resourceId}: ${message}`,
+    });
+  }
+}
+
+async function expectResourceCreate(
   session: AgencySession,
   testInfo: TestInfo,
 ): Promise<void> {
-  const ts = Date.now();
-  const body = buildResourceBody(ts);
   let createdResourceId: string | undefined;
-  let primaryError: unknown;
 
   try {
-    const res = await session.client.post(RESOURCE_PATH, {
-      data: body,
-      headers: browserLikeHeaders(),
-    });
-
-    session.client.debugResponse('POST /help-center/resource create resource', res);
-
-    expect(res.success).toBe(true);
-    expect([200, 201]).toContain(res.code ?? 200);
-    expect(typeof res.message).toBe('string');
-    expect(res.data).toBeTruthy();
-
-    createdResourceId = resolveResourceId(res.data);
-    expect(createdResourceId, 'created resource response should contain a resource id').toBeDefined();
-
-    const createdRecord = asRecord(res.data);
-    if (createdRecord?.title !== undefined) {
-      expect(createdRecord.title).toBe(body.title);
-    }
-    if (createdRecord?._collection !== undefined) {
-      expect(createdRecord._collection).toBe(CREATE_COLLECTION_ID);
-    }
-
-    expectNoSensitiveFields(res);
-  } catch (error) {
-    primaryError = error;
-    throw error;
+    createdResourceId = await createResource(session);
   } finally {
-    if (createdResourceId) {
-      try {
-        const cleanupRes = await deleteResource(session, createdResourceId);
-
-        expect(cleanupRes.success).toBe(true);
-        expect(cleanupRes.code ?? 200).toBe(200);
-
-        const deletedRecord = asRecord(cleanupRes.data);
-        if (deletedRecord?._id !== undefined) {
-          expect(deletedRecord._id).toBe(createdResourceId);
-        }
-        if (deletedRecord?.status !== undefined) {
-          expect(deletedRecord.status).toBe('DELETED');
-        }
-
-        expectNoSensitiveFields(cleanupRes);
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        if (primaryError) {
-          console.warn(`[CLEANUP] Failed to delete help-center resource ${createdResourceId} after test failure: ${message}`);
-          testInfo.annotations.push({
-            type: 'observed',
-            description: `Cleanup also failed while deleting created help-center resource ${createdResourceId}: ${message}`,
-          });
-        } else {
-          throw error;
-        }
-      }
-    }
+    await cleanupResource(session, createdResourceId, testInfo);
   }
+}
+
+async function expectResourceStatusDelete(
+  session: AgencySession,
+  testInfo: TestInfo,
+): Promise<void> {
+  let createdResourceId: string | undefined;
+
+  try {
+    createdResourceId = await createResource(session);
+    const deleteRes = await deleteResource(session, createdResourceId);
+    await expectDeletedResource(deleteRes, createdResourceId);
+    createdResourceId = undefined;
+  } finally {
+    await cleanupResource(session, createdResourceId, testInfo);
+  }
+}
+
+function addResourceSpecDrift(testInfo: TestInfo, manualCase: string, liveRoute: string): void {
+  testInfo.annotations.push({
+    type: 'spec-drift',
+    description: `Manual case ${manualCase} documents ${liveRoute.replace('/help-center', '')}, while requested live smoke coverage targets ${liveRoute}.`,
+  });
+}
+
+function addResourceMutationObservation(testInfo: TestInfo, action: string): void {
+  testInfo.annotations.push({
+    type: 'observed',
+    description: `This destructive smoke test ${action} one resource under collection ${CREATE_COLLECTION_ID}.`,
+  });
 }
 
 test.describe.configure({ mode: 'serial' });
@@ -271,10 +318,7 @@ test.describe.configure({ mode: 'serial' });
 test.describe('Help Center - Resource smoke tests', () => {
   test(`BP-TC-05097: GET /help-center/resource/${READ_COLLECTION_ID} returns resources for an agency token @smoke @functional`, async ({ }, testInfo) => {
     skipWhenMissingAgencyAuth();
-    testInfo.annotations.push({
-      type: 'spec-drift',
-      description: 'Manual case BP-TC-05097 documents GET /resource/{id}, while requested live smoke coverage targets GET /help-center/resource/{id}.',
-    });
+    addResourceSpecDrift(testInfo, 'BP-TC-05097', 'GET /help-center/resource/{id}');
 
     const session = await newAgencySession();
 
@@ -285,21 +329,29 @@ test.describe('Help Center - Resource smoke tests', () => {
     }
   });
 
-  test('BP-TC-04961/BP-TC-05030: POST then DELETE help-center resource @smoke @functional @destructive', async ({ }, testInfo) => {
+  test('BP-TC-04961: POST /help-center/resource creates a resource @smoke @functional @destructive', async ({ }, testInfo) => {
     skipWhenMissingAgencyAuth();
-    testInfo.annotations.push({
-      type: 'spec-drift',
-      description: 'Manual cases document POST /resource and PUT /resource/status/{id}, while requested live smoke coverage targets /help-center/resource routes.',
-    });
-    testInfo.annotations.push({
-      type: 'observed',
-      description: `This destructive smoke test creates one resource under collection ${CREATE_COLLECTION_ID} and deletes that same resource with status=DELETED.`,
-    });
+    addResourceSpecDrift(testInfo, 'BP-TC-04961', 'POST /help-center/resource');
+    addResourceMutationObservation(testInfo, 'creates');
 
     const session = await newAgencySession();
 
     try {
-      await createAndDeleteResource(session, testInfo);
+      await expectResourceCreate(session, testInfo);
+    } finally {
+      await session.ctx.dispose();
+    }
+  });
+
+  test('BP-TC-05030: PUT /help-center/resource/status/{id} deletes a resource @smoke @functional @destructive', async ({ }, testInfo) => {
+    skipWhenMissingAgencyAuth();
+    addResourceSpecDrift(testInfo, 'BP-TC-05030', 'PUT /help-center/resource/status/{id}');
+    addResourceMutationObservation(testInfo, 'sets status=DELETED on');
+
+    const session = await newAgencySession();
+
+    try {
+      await expectResourceStatusDelete(session, testInfo);
     } finally {
       await session.ctx.dispose();
     }

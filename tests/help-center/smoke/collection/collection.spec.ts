@@ -11,7 +11,8 @@
  * Notes:
  * - The manual docs list help-center routes without the service mount.
  * - The requested live routes use the /help-center prefix.
- * - Destructive tests create one collection and delete that same collection in finally.
+ * - Destructive create tests clean up with status=DELETED in finally.
+ * - Destructive status tests create their own collection setup, then test status deletion.
  */
 
 import { request as pwRequest, type APIRequestContext, type TestInfo } from '@playwright/test';
@@ -235,75 +236,123 @@ async function deleteCollection(
   return res;
 }
 
-async function createAndDeleteCollection(
+async function expectDeletedCollection(
+  res: HelpCenterEnvelope,
+  collectionId: string,
+): Promise<void> {
+  expect(res.success).toBe(true);
+  expect(res.code ?? 200).toBe(200);
+
+  const deletedRecord = asRecord(res.data);
+  if (deletedRecord?._id !== undefined) {
+    expect(deletedRecord._id).toBe(collectionId);
+  }
+  if (deletedRecord?.status !== undefined) {
+    expect(deletedRecord.status).toBe('DELETED');
+  }
+
+  expectNoSensitiveFields(res);
+}
+
+async function createCollection(
+  session: AgencySession,
+  type: CollectionType,
+): Promise<string> {
+  const ts = Date.now();
+  const body = buildCollectionBody(type, ts);
+
+  const res = await session.client.post(COLLECTION_PATH, {
+    data: body,
+    headers: { accept: 'application/json' },
+  });
+
+  session.client.debugResponse(`POST /help-center/collection create ${type}`, res);
+
+  expect(res.success).toBe(true);
+  expect([200, 201]).toContain(res.code ?? 200);
+  expect(typeof res.message).toBe('string');
+  expect(res.data).toBeTruthy();
+
+  const createdCollectionId = resolveCollectionId(res.data);
+  expect(createdCollectionId, 'created collection response should contain a resource id').toBeDefined();
+
+  const createdRecord = asRecord(res.data);
+  if (createdRecord?.title !== undefined) {
+    expect(createdRecord.title).toBe(body.title);
+  }
+  if (createdRecord?.type !== undefined) {
+    expect(createdRecord.type).toBe(type);
+  }
+
+  expectNoSensitiveFields(res);
+
+  return createdCollectionId!;
+}
+
+async function cleanupCollection(
+  session: AgencySession,
+  collectionId: string | undefined,
+  testInfo: TestInfo,
+): Promise<void> {
+  if (!collectionId) {
+    return;
+  }
+
+  try {
+    await deleteCollection(session, collectionId);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn(`[CLEANUP] Failed to delete help-center collection ${collectionId}: ${message}`);
+    testInfo.annotations.push({
+      type: 'observed',
+      description: `Cleanup failed while deleting help-center collection ${collectionId}: ${message}`,
+    });
+  }
+}
+
+async function expectCollectionCreate(
   session: AgencySession,
   type: CollectionType,
   testInfo: TestInfo,
 ): Promise<void> {
-  const ts = Date.now();
-  const body = buildCollectionBody(type, ts);
   let createdCollectionId: string | undefined;
-  let primaryError: unknown;
 
   try {
-    const res = await session.client.post(COLLECTION_PATH, {
-      data: body,
-      headers: { accept: 'application/json' },
-    });
-
-    session.client.debugResponse(`POST /help-center/collection create ${type}`, res);
-
-    expect(res.success).toBe(true);
-    expect([200, 201]).toContain(res.code ?? 200);
-    expect(typeof res.message).toBe('string');
-    expect(res.data).toBeTruthy();
-
-    createdCollectionId = resolveCollectionId(res.data);
-    expect(createdCollectionId, 'created collection response should contain a resource id').toBeDefined();
-
-    const createdRecord = asRecord(res.data);
-    if (createdRecord?.title !== undefined) {
-      expect(createdRecord.title).toBe(body.title);
-    }
-    if (createdRecord?.type !== undefined) {
-      expect(createdRecord.type).toBe(type);
-    }
-
-    expectNoSensitiveFields(res);
-  } catch (error) {
-    primaryError = error;
-    throw error;
+    createdCollectionId = await createCollection(session, type);
   } finally {
-    if (createdCollectionId) {
-      try {
-        const cleanupRes = await deleteCollection(session, createdCollectionId);
-
-        expect(cleanupRes.success).toBe(true);
-        expect(cleanupRes.code ?? 200).toBe(200);
-
-        const deletedRecord = asRecord(cleanupRes.data);
-        if (deletedRecord?._id !== undefined) {
-          expect(deletedRecord._id).toBe(createdCollectionId);
-        }
-        if (deletedRecord?.status !== undefined) {
-          expect(deletedRecord.status).toBe('DELETED');
-        }
-
-        expectNoSensitiveFields(cleanupRes);
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        if (primaryError) {
-          console.warn(`[CLEANUP] Failed to delete help-center collection ${createdCollectionId} after test failure: ${message}`);
-          testInfo.annotations.push({
-            type: 'observed',
-            description: `Cleanup also failed while deleting created help-center collection ${createdCollectionId}: ${message}`,
-          });
-        } else {
-          throw error;
-        }
-      }
-    }
+    await cleanupCollection(session, createdCollectionId, testInfo);
   }
+}
+
+async function expectCollectionStatusDelete(
+  session: AgencySession,
+  type: CollectionType,
+  testInfo: TestInfo,
+): Promise<void> {
+  let createdCollectionId: string | undefined;
+
+  try {
+    createdCollectionId = await createCollection(session, type);
+    const deleteRes = await deleteCollection(session, createdCollectionId);
+    await expectDeletedCollection(deleteRes, createdCollectionId);
+    createdCollectionId = undefined;
+  } finally {
+    await cleanupCollection(session, createdCollectionId, testInfo);
+  }
+}
+
+function addCollectionSpecDrift(testInfo: TestInfo, manualCase: string, liveRoute: string): void {
+  testInfo.annotations.push({
+    type: 'spec-drift',
+    description: `Manual case ${manualCase} documents ${liveRoute.replace('/help-center', '')}, while requested live smoke coverage targets ${liveRoute}.`,
+  });
+}
+
+function addCollectionMutationObservation(testInfo: TestInfo, type: CollectionType, action: string): void {
+  testInfo.annotations.push({
+    type: 'observed',
+    description: `This destructive smoke test ${action} one ${type} collection.`,
+  });
 }
 
 test.describe.configure({ mode: 'serial' });
@@ -312,10 +361,7 @@ test.describe('Help Center - Collection smoke tests', () => {
   for (const type of COLLECTION_TYPES) {
     test(`BP-TC-04891: GET /help-center/collection returns ${type} collections for an agency token @smoke @functional`, async ({ }, testInfo) => {
       skipWhenMissingAgencyAuth();
-      testInfo.annotations.push({
-        type: 'spec-drift',
-        description: 'Manual case BP-TC-04891 documents GET /collection, while requested live smoke coverage targets GET /help-center/collection.',
-      });
+      addCollectionSpecDrift(testInfo, 'BP-TC-04891', 'GET /help-center/collection');
 
       const session = await newAgencySession();
 
@@ -328,21 +374,31 @@ test.describe('Help Center - Collection smoke tests', () => {
   }
 
   for (const type of COLLECTION_TYPES) {
-    test(`BP-TC-04755/BP-TC-04824: POST then DELETE ${type} help-center collection @smoke @functional @destructive`, async ({ }, testInfo) => {
+    test(`BP-TC-04755: POST /help-center/collection creates ${type} collection @smoke @functional @destructive`, async ({ }, testInfo) => {
       skipWhenMissingAgencyAuth();
-      testInfo.annotations.push({
-        type: 'spec-drift',
-        description: 'Manual cases document POST /collection and PUT /collection/status/{id}, while requested live smoke coverage targets /help-center/collection routes.',
-      });
-      testInfo.annotations.push({
-        type: 'observed',
-        description: `This destructive smoke test creates one ${type} collection and deletes that same collection with status=DELETED.`,
-      });
+      addCollectionSpecDrift(testInfo, 'BP-TC-04755', 'POST /help-center/collection');
+      addCollectionMutationObservation(testInfo, type, 'creates');
 
       const session = await newAgencySession();
 
       try {
-        await createAndDeleteCollection(session, type, testInfo);
+        await expectCollectionCreate(session, type, testInfo);
+      } finally {
+        await session.ctx.dispose();
+      }
+    });
+  }
+
+  for (const type of COLLECTION_TYPES) {
+    test(`BP-TC-04824: PUT /help-center/collection/status/{id} deletes ${type} collection @smoke @functional @destructive`, async ({ }, testInfo) => {
+      skipWhenMissingAgencyAuth();
+      addCollectionSpecDrift(testInfo, 'BP-TC-04824', 'PUT /help-center/collection/status/{id}');
+      addCollectionMutationObservation(testInfo, type, 'sets status=DELETED on');
+
+      const session = await newAgencySession();
+
+      try {
+        await expectCollectionStatusDelete(session, type, testInfo);
       } finally {
         await session.ctx.dispose();
       }
