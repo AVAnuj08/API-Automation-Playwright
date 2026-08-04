@@ -31,6 +31,42 @@ smoke-tests:
 
       cp "$API_ENV" .env
       chmod 600 .env
+
+      if [ -z "$PLAYWRIGHT_RETRIES" ]; then
+        echo "PLAYWRIGHT_RETRIES CI/CD variable is required for Playwright API tests."
+        exit 1
+      fi
+
+      if [ -z "$PLAYWRIGHT_WORKERS" ]; then
+        echo "PLAYWRIGHT_WORKERS CI/CD variable is required for Playwright API tests."
+        exit 1
+      fi
+
+      case "$PLAYWRIGHT_RETRIES" in
+        ''|*[!0-9]*)
+          echo "PLAYWRIGHT_RETRIES must be a non-negative integer."
+          exit 1
+          ;;
+      esac
+
+      case "$PLAYWRIGHT_WORKERS" in
+        ''|*[!0-9]*)
+          echo "PLAYWRIGHT_WORKERS must be a positive integer."
+          exit 1
+          ;;
+      esac
+
+      if [ "$PLAYWRIGHT_WORKERS" -lt 1 ]; then
+        echo "PLAYWRIGHT_WORKERS must be a positive integer."
+        exit 1
+      fi
+
+      {
+        printf '\nPLAYWRIGHT_RETRIES=%s\n' "$PLAYWRIGHT_RETRIES"
+        printf 'PLAYWRIGHT_WORKERS=%s\n' "$PLAYWRIGHT_WORKERS"
+      } >> .env
+
+      export API_ENV="$PWD/.env"
       echo "Loaded Playwright environment from API_ENV file variable."
     - npm ci
 
