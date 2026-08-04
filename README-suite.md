@@ -38,8 +38,6 @@ Its file content should use the same `KEY=value` format as local `.env`, for exa
 
 ```bash
 E2_BASE_URL=https://e2-api.botpenguin.com
-PLAYWRIGHT_RETRIES=1
-PLAYWRIGHT_WORKERS=4
 QA_EMAIL=...
 QA_PASSWORD=...
 QA_AGENCY_EMAIL=...
@@ -47,8 +45,15 @@ QA_AGENCY_PASSWORD=...
 QA_AGENCY_ID=...
 ```
 
+The pipeline also expects these GitLab CI/CD variables:
+
+```bash
+PLAYWRIGHT_RETRIES=1
+PLAYWRIGHT_WORKERS=4
+```
+
 During the CI job, `.gitlab-ci.yml` copies that temporary file to `.env` before Playwright starts.
-`playwright.config.ts` also loads `API_ENV` directly when the variable is present. The pipeline also defines default `PLAYWRIGHT_RETRIES` and `PLAYWRIGHT_WORKERS` CI/CD variables, which can be overridden per run or moved into the `API_ENV` file variable.
+It then reads `PLAYWRIGHT_RETRIES` and `PLAYWRIGHT_WORKERS` from GitLab CI/CD variables and appends them to the generated `.env`. The YAML does not hardcode those runtime values.
 
 ---
 

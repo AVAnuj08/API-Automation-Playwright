@@ -20,6 +20,16 @@ interface SummaryCounts {
   unexpectedPassed: number;
 }
 
+interface TestCaseLabel {
+  id: string;
+  description: string;
+}
+
+interface ApiEndpointInfo {
+  method?: string;
+  path: string;
+}
+
 /**
  * - Author: Anuj
  * - Date: 15 July 2026
@@ -39,6 +49,7 @@ class ApiPipelineReporter implements Reporter {
   private suite?: Suite;
   private startedAt = Date.now();
   private readonly recentApiLogs = new Map<TestResult, string[]>();
+  private readonly apiFailureLogs = new Map<TestResult, string[]>();
 
   /**
    * - Author: Anuj
@@ -79,9 +90,8 @@ class ApiPipelineReporter implements Reporter {
     console.log('');
   }
 
-  onTestBegin(test: TestCase, result: TestResult): void {
-    const retry = result.retry > 0 ? ` | retry=${result.retry}` : '';
-    console.log(`[RUN ] ${this.testTitle(test)}${retry}`);
+  onTestBegin(): void {
+    // Keep terminal output centered on the final per-test result block.
   }
 
   /**
@@ -92,7 +102,7 @@ class ApiPipelineReporter implements Reporter {
    *
    * - Description:
    * - This hook forwards normal stdout to the terminal and stores the last five
-   * - framework API/AUTH log lines for each running test result.
+   * - framework API/AUTH log lines plus failed API response lines for each result.
    *
    * - Usage:
    * - Invoked by Playwright whenever a test writes to stdout.
@@ -100,21 +110,36 @@ class ApiPipelineReporter implements Reporter {
    */
   onStdOut(chunk: string | Buffer, test?: TestCase, result?: TestResult): void {
     const text = chunk.toString();
-    process.stdout.write(text);
 
     if (!test || !result) {
+      process.stdout.write(text);
       return;
     }
 
+    const passthroughLines: string[] = [];
     for (const line of text.split(/\r?\n/)) {
       const trimmed = line.trim();
-      if (!/^\[(API|AUTH)\]/.test(trimmed)) {
+      if (/^\[(API|AUTH)\]\s+/.test(trimmed)) {
+        const logs = this.recentApiLogs.get(result) ?? [];
+        logs.push(trimmed);
+        this.recentApiLogs.set(result, logs.slice(-5));
         continue;
       }
 
-      const logs = this.recentApiLogs.get(result) ?? [];
-      logs.push(trimmed);
-      this.recentApiLogs.set(result, logs.slice(-5));
+      if (/^\[FAIL\]\s*:\s*API Endpoint\s*:/.test(trimmed)) {
+        const logs = this.apiFailureLogs.get(result) ?? [];
+        logs.push(trimmed);
+        this.apiFailureLogs.set(result, logs.slice(-5));
+        continue;
+      }
+
+      if (trimmed) {
+        passthroughLines.push(line);
+      }
+    }
+
+    if (passthroughLines.length) {
+      process.stdout.write(`${passthroughLines.join('\n')}\n`);
     }
   }
 
@@ -137,18 +162,7 @@ class ApiPipelineReporter implements Reporter {
    * - Keeps failure context close to the failing test in CI output.
    */
   onTestEnd(test: TestCase, result: TestResult): void {
-    const label = this.statusLabel(test, result);
-    const retry = result.retry > 0 ? ` | retry=${result.retry}` : '';
-    console.log(`[${label}] ${this.testTitle(test)} | ${formatDuration(result.duration)}${retry}`);
-
-    if (result.status === 'skipped') {
-      this.printSkipReason(test, result);
-    }
-
-    if (this.shouldPrintFailureDetails(test, result)) {
-      this.printFailure(test, result);
-    }
-
+    this.printResultBlock(test, result);
     console.log('');
   }
 
@@ -206,69 +220,174 @@ class ApiPipelineReporter implements Reporter {
     }
   }
 
-  private testTitle(test: TestCase): string {
-    return test.title;
+  private printResultBlock(test: TestCase, result: TestResult): void {
+    const testCase = this.parseTestCaseLabel(test);
+    const endpoint = this.resolveEndpoint(test, result);
+    const failureLine = this.latestApiFailure(result);
+
+    console.log(`[Test Case] : ${testCase.id} | ${testCase.description}`);
+    console.log(`[API Endpoint] : ${this.formatEndpoint(endpoint)}`);
+    console.log(`[API Controller] : ${this.controllerName(endpoint.path)}`);
+    console.log(this.formatResultLine(test, result, testCase.id, endpoint.path, failureLine));
   }
 
-  private printSkipReason(test: TestCase, result: TestResult): void {
+  private skipReason(test: TestCase, result: TestResult): string {
     const skip = [...result.annotations, ...test.annotations].find((annotation) => annotation.type === 'skip');
-    if (skip?.description) {
-      console.log(`Reason: ${skip.description}`);
-    }
+    return skip?.description || 'N/A';
   }
 
-  private shouldPrintFailureDetails(test: TestCase, result: TestResult): boolean {
+  private formatResultLine(
+    test: TestCase,
+    result: TestResult,
+    testCaseId: string,
+    endpointPath: string,
+    failureLine?: string,
+  ): string {
+    if (result.status === 'skipped') {
+      return `[SKIP] : ${testCaseId} - Skipped | Reason : ${this.skipReason(test, result)}`;
+    }
+
+    if (result.status === 'passed') {
+      return `[PASS] : ${testCaseId} - Passed`;
+    }
+
     if (test.expectedStatus === 'failed' && result.status === 'failed') {
-      return false;
+      return `[PASS] : ${testCaseId} - Passed`;
     }
 
-    return result.status === 'failed' || result.status === 'timedOut' || result.status === 'interrupted';
+    if (failureLine) {
+      return failureLine;
+    }
+
+    const message = this.cleanErrorMessage(result.error?.message ?? result.error?.value ?? result.status);
+    return `[FAIL] : API Endpoint : ${endpointPath} | Error Message : ${message || result.status}`;
   }
 
-  /**
-   * - Author: Anuj
-   * - Date: 15 July 2026
-   *
-   * - Summary: Print concise failure diagnostics for a failed test result.
-   *
-   * - Description:
-   * - This helper removes noisy stack frames from the error message, prints the test
-   * - file location, and appends recent API/auth call metadata captured from stdout.
-   *
-   * - Usage:
-   * - Called by onTestEnd for failed, timed-out, or interrupted tests.
-   * - Keeps tokens and passwords out of the log by relying on sanitized API logs.
-   */
-  private printFailure(test: TestCase, result: TestResult): void {
-    const message = result.error?.message ?? result.error?.value;
+  private parseTestCaseLabel(test: TestCase): TestCaseLabel {
+    const title = test.title.replace(/\s+@\S+/g, '').trim();
+    const match = title.match(/^([A-Z]+(?:-[A-Z0-9]+)+):\s*(.*)$/i);
 
-    if (message) {
-      console.log('');
-      console.log('Reason:');
-      console.log(this.cleanErrorMessage(message));
+    if (!match) {
+      return {
+        id: 'N/A',
+        description: title || test.title,
+      };
     }
 
-    console.log('');
-    console.log('Location:');
-    console.log(`${test.location.file}:${test.location.line}`);
+    return {
+      id: match[1],
+      description: match[2].trim() || title,
+    };
+  }
 
-    const logs = this.recentApiLogs.get(result);
-    if (logs?.length) {
-      console.log('');
-      console.log('Recent API calls:');
-      for (const log of logs) {
-        console.log(log.replace(/^\[(API|AUTH)\]\s*/, ''));
+  private resolveEndpoint(test: TestCase, result: TestResult): ApiEndpointInfo {
+    const failurePath = this.latestApiFailurePath(result);
+    const matchingFailureCall = failurePath ? this.latestApiCall(result, failurePath) : undefined;
+    if (matchingFailureCall) {
+      return matchingFailureCall;
+    }
+
+    const latestApiCall = this.latestApiCall(result);
+    if (latestApiCall) {
+      return latestApiCall;
+    }
+
+    if (failurePath) {
+      return { path: failurePath };
+    }
+
+    const titleEndpoint = this.endpointFromTitle(test.title);
+    if (titleEndpoint) {
+      return titleEndpoint;
+    }
+
+    return { path: 'N/A' };
+  }
+
+  private latestApiCall(result: TestResult, path?: string): ApiEndpointInfo | undefined {
+    const logs = this.recentApiLogs.get(result) ?? [];
+    for (const log of [...logs].reverse()) {
+      const match = log.match(/^\[API\]\s+([A-Z]+)\s+(.+?)\s+->/);
+      if (!match) {
+        continue;
       }
+
+      if (path && match[2] !== path) {
+        continue;
+      }
+
+      return {
+        method: match[1],
+        path: match[2],
+      };
     }
+
+    return undefined;
+  }
+
+  private endpointFromTitle(title: string): ApiEndpointInfo | undefined {
+    const match = title.match(/\b(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+(\/[^\s,|)]+)/i);
+    if (!match) {
+      return undefined;
+    }
+
+    return {
+      method: match[1].toUpperCase(),
+      path: match[2],
+    };
+  }
+
+  private latestApiFailure(result: TestResult): string | undefined {
+    const logs = this.apiFailureLogs.get(result) ?? [];
+    return logs[logs.length - 1];
+  }
+
+  private latestApiFailurePath(result: TestResult): string | undefined {
+    const failure = this.latestApiFailure(result);
+    return failure?.match(/^\[FAIL\]\s*:\s*API Endpoint\s*:\s*(.+?)\s*\|\s*Error Message\s*:/)?.[1];
+  }
+
+  private formatEndpoint(endpoint: ApiEndpointInfo): string {
+    if (endpoint.path === 'N/A') {
+      return 'N/A';
+    }
+
+    return endpoint.method ? `${endpoint.method} ${endpoint.path}` : endpoint.path;
+  }
+
+  private controllerName(path: string): string {
+    if (!path || path === 'N/A') {
+      return 'N/A';
+    }
+
+    const pathname = this.pathWithoutQuery(path);
+    return pathname.split('/').filter(Boolean)[0] || 'N/A';
+  }
+
+  private pathWithoutQuery(path: string): string {
+    try {
+      if (/^https?:\/\//i.test(path)) {
+        return new URL(path).pathname;
+      }
+    } catch {
+      return path;
+    }
+
+    return path.split('?')[0];
   }
 
   private cleanErrorMessage(message: string): string {
-    return message
+    const cleaned = message
       .replace(/\u001b\[[0-9;]*m/g, '')
       .split(/\r?\n/)
       .filter((line) => !line.trim().startsWith('at '))
+      .filter((line) => !/^Error:\s*expect\(/i.test(line.trim()))
       .join('\n')
       .trim();
+
+    return cleaned
+      .replace(/^Error:\s*/, '')
+      .trim() || cleaned;
   }
 
   /**

@@ -1,6 +1,6 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 import type { AuthTokenProvider } from '../auth/auth-helper';
-import { logApiCall, shouldLogApiDebug } from './api-logger';
+import { logApiCall, logApiFailure, shouldLogApiDebug } from './api-logger';
 
 /** Standard BotPenguin API response envelope */
 export interface Envelope<T = unknown> {
@@ -23,6 +23,10 @@ export interface RequestOptions {
 }
 
 type TokenSource = string | AuthTokenProvider;
+
+function isFailureEnvelope(status: number, body: Envelope<unknown>): boolean {
+  return status >= 400 || body.success === false || body.code >= 400;
+}
 
 /**
  * - Author: Anuj
@@ -118,6 +122,12 @@ export class BotPenguinClient {
       success: body.success,
       durationMs,
     });
+    if (isFailureEnvelope(response.status(), body)) {
+      logApiFailure({
+        path,
+        response: body,
+      });
+    }
     this.debugResponse(`${method.toUpperCase()} ${path} response:`, body);
     return body;
   }
