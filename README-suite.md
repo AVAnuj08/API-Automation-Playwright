@@ -12,7 +12,7 @@
 # 1. Install dependencies (no browser binaries — API-only)
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install
 
-# 2. Ensure .env is present with E2_BASE_URL, QA_EMAIL, QA_PASSWORD, QA_AGENCY_ID, and QA_AGENCY_TOKEN (never commit this file)
+# 2. Ensure .env is present with E2_BASE_URL, PLAYWRIGHT_RETRIES, PLAYWRIGHT_WORKERS, QA_EMAIL, QA_PASSWORD, QA_AGENCY_ID, and QA_AGENCY_TOKEN (never commit this file)
 
 # 3. Run all tests
 npm test
@@ -38,6 +38,8 @@ Its file content should use the same `KEY=value` format as local `.env`, for exa
 
 ```bash
 E2_BASE_URL=https://e2-api.botpenguin.com
+PLAYWRIGHT_RETRIES=1
+PLAYWRIGHT_WORKERS=4
 QA_EMAIL=...
 QA_PASSWORD=...
 QA_AGENCY_EMAIL=...
@@ -46,7 +48,7 @@ QA_AGENCY_ID=...
 ```
 
 During the CI job, `.gitlab-ci.yml` copies that temporary file to `.env` before Playwright starts.
-`playwright.config.ts` also loads `API_ENV` directly when the variable is present.
+`playwright.config.ts` also loads `API_ENV` directly when the variable is present. The pipeline also defines default `PLAYWRIGHT_RETRIES` and `PLAYWRIGHT_WORKERS` CI/CD variables, which can be overridden per run or moved into the `API_ENV` file variable.
 
 ---
 
@@ -72,7 +74,7 @@ tests/
 
 playwright.config.ts  Projects, reporters, timeouts
 tsconfig.json         TypeScript configuration
-.env                  E2_BASE_URL + QA_EMAIL + QA_PASSWORD + QA_AGENCY_ID + QA_AGENCY_TOKEN (never committed; CI uses masked vars)
+.env                  E2_BASE_URL + Playwright runtime settings + QA credentials (never committed; CI uses masked vars)
 ```
 
 ---
@@ -213,7 +215,7 @@ value over decoding `_parent` from the JWT.  This resolves the fragile JWT-decod
 
 ### 3. Rate limiting on E2 unknown
 
-The workers setting is 4.  If E2 starts returning 429s, reduce `workers` in `playwright.config.ts`.
+The default workers setting is 4.  If E2 starts returning 429s, reduce `PLAYWRIGHT_WORKERS` in `.env` or in the GitLab CI/CD variables.
 
 ---
 

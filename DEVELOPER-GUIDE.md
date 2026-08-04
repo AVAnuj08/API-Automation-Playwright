@@ -181,8 +181,8 @@ Controls how Playwright runs all tests.
 Key settings:
 - **Base URL:** `https://e2-api.botpenguin.com` (reads `E2_BASE_URL` from `.env`)
 - **Timeout:** 30 seconds per test
-- **Retries:** 1 (retries once on failure to reduce flakiness from network issues)
-- **Workers:** 4 (runs 4 test files in parallel)
+- **Retries:** reads `PLAYWRIGHT_RETRIES` from `.env`, defaulting to 1
+- **Workers:** reads `PLAYWRIGHT_WORKERS` from `.env`, defaulting to 4
 - **Projects:** `functional`, `e2e`, and `service-structure` are defined in config, but the maintained suite currently lives under `tests/functional/`
 - **Reporters:** Generates an HTML report and a JUnit XML file
 
@@ -353,11 +353,11 @@ Here is what happens step-by-step when you run `npm test`:
    └── PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test
 
 2. Playwright reads playwright.config.ts
-   ├── Loads .env (base URL, tokens)
-   ├── Sets timeout = 30s, retries = 1, workers = 4
+   ├── Loads .env (base URL, tokens, retries, workers)
+   ├── Sets timeout = 30s and reads retries/workers from env
    └── Discovers all *.spec.ts files in tests/functional/
 
-3. Playwright starts up to 4 workers (parallel processes)
+3. Playwright starts up to the configured worker count
 
 4. Each worker picks a test file and runs it:
    a. Playwright loads src/core/fixtures.ts (imports it automatically)
