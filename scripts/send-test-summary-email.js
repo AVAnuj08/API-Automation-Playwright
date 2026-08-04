@@ -254,12 +254,13 @@ function collectTestRows(report, serviceName) {
         const retryCount = Math.max(0, ...results.map((result) => Number(result.retry) || 0), results.length - 1);
         const flaky = isFlakyTest(test, results);
         const status = classifyStatus(test, lastResult, flaky);
-        const errorMessage = findErrorMessage(results);
+        const testCaseName = [...parentTitles, spec.title].filter(Boolean).join(' › ');
+        const errorMessage = findResultMessage(test, testCaseName, status, results);
 
         rows.push({
           serviceName,
           testSuite: deriveSuiteName(fileName, parentTitles),
-          testCaseName: [...parentTitles, spec.title].filter(Boolean).join(' › '),
+          testCaseName,
           status,
           durationMs: sumDurations(results),
           retryCount,
@@ -390,34 +391,118 @@ function classifyStatus(test, lastResult, flaky) {
   return 'failed';
 }
 
-function findErrorMessage(results) {
+function findResultMessage(test, testCaseName, status, results) {
+  const testCaseId = extractTcId(testCaseName) || 'N/A';
+
+  if (status === 'skipped') {
+    return `[SKIP] : ${testCaseId} - Skipped | Reason : ${findSkipReason(test, results)}`;
+  }
+
+  if (!isFailureStatus(status)) {
+    return '';
+  }
+
+  return findErrorMessage(results, testCaseName);
+}
+
+function findErrorMessage(results, testCaseName) {
   for (const result of [...results].reverse()) {
+    const apiFailureMessage = findApiFailureMessage(result);
+    if (apiFailureMessage) {
+      return apiFailureMessage;
+    }
+
+    const endpointPath = findApiEndpointPath(result) || findApiEndpointPathFromTitle(testCaseName) || 'N/A';
+
     if (Array.isArray(result.errors) && result.errors.length) {
       const messages = result.errors
         .map((error) => error.message || error.value)
         .filter(Boolean)
         .map(cleanErrorMessage);
       if (messages.length) {
-        return messages.join(' | ');
+        return formatFailureMessage(endpointPath, messages.join(' | '));
       }
     }
 
     if (result.error?.message || result.error?.value) {
-      return cleanErrorMessage(result.error.message || result.error.value);
+      return formatFailureMessage(endpointPath, cleanErrorMessage(result.error.message || result.error.value));
     }
   }
 
   return '';
 }
 
+function findSkipReason(test, results) {
+  const annotations = [
+    ...(Array.isArray(test.annotations) ? test.annotations : []),
+    ...results.flatMap((result) => Array.isArray(result.annotations) ? result.annotations : []),
+  ];
+  const skip = annotations.find((annotation) => annotation.type === 'skip');
+  return skip?.description || 'N/A';
+}
+
+function findApiFailureMessage(result) {
+  const output = [...stdoutTextEntries(result.stdout), ...stdoutTextEntries(result.stderr)].join('\n');
+  const failureLines = output
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => /^\[FAIL\]\s*:\s*API Endpoint\s*:/.test(line));
+
+  return failureLines[failureLines.length - 1] || '';
+}
+
+function findApiEndpointPath(result) {
+  const output = [...stdoutTextEntries(result.stdout), ...stdoutTextEntries(result.stderr)].join('\n');
+  const apiLines = output
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => /^\[API\]\s+[A-Z]+\s+.+?\s+->/.test(line));
+  const latestApiLine = apiLines[apiLines.length - 1] || '';
+
+  return latestApiLine.match(/^\[API\]\s+[A-Z]+\s+(.+?)\s+->/)?.[1] || '';
+}
+
+function findApiEndpointPathFromTitle(title) {
+  return String(title || '').match(/\b(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+(\/[^\s,|)]+)/i)?.[1] || '';
+}
+
+function formatFailureMessage(endpointPath, message) {
+  return `[FAIL] : API Endpoint : ${endpointPath || 'N/A'} | Error Message : ${message || 'N/A'}`;
+}
+
+function stdoutTextEntries(entries) {
+  if (!Array.isArray(entries)) {
+    return [];
+  }
+
+  return entries
+    .map((entry) => {
+      if (typeof entry === 'string') {
+        return entry;
+      }
+
+      if (entry && typeof entry.text === 'string') {
+        return entry.text;
+      }
+
+      return '';
+    })
+    .filter(Boolean);
+}
+
 function cleanErrorMessage(message) {
-  return String(message)
+  const cleaned = String(message)
     .replace(/\u001b\[[0-9;]*m/g, '')
     .split(/\r?\n/)
     .filter((line) => !line.trim().startsWith('at '))
+    .filter((line) => !/^Error:\s*expect\(/i.test(line.trim()))
     .join(' ')
     .replace(/\s+/g, ' ')
     .trim();
+
+  return cleaned
+    .replace(/^Error:\s*/, '')
+    .trim() || cleaned;
 }
 
 function sumDurations(results) {
@@ -891,13 +976,13 @@ function toTitleWords(value) {
 }
 
 function extractTcId(value) {
-  return String(value || '').match(/\bTC-[A-Z]+-\d+\b/)?.[0]
+  return String(value || '').match(/\b[A-Z]+(?:-[A-Z0-9]+)+\b/)?.[0]
     || String(value || '').match(/\bBP-TC-\d+\b/)?.[0]
     || '';
 }
 
 function removeTcId(value) {
-  return String(value || '').replace(/\b(TC-[A-Z]+-\d+|BP-TC-\d+):?\s*/g, '').trim();
+  return String(value || '').replace(/\b([A-Z]+(?:-[A-Z0-9]+)+|BP-TC-\d+):?\s*/g, '').trim();
 }
 
 function truncateText(value, maxLength) {
