@@ -10,6 +10,13 @@ export interface ApiCallLog {
   durationMs: number;
 }
 
+export interface ApiFailureLog {
+  path: string;
+  response: unknown;
+}
+
+const SENSITIVE_FIELD_PATTERN = /(authorization|cookie|password|secret|token|otp|api[-_]?key)/i;
+
 /**
  * - Author: Anuj
  * - Date: 15 July 2026
@@ -64,6 +71,39 @@ export function formatDuration(durationMs: number): string {
   return `${(durationMs / 1000).toFixed(1)}s`;
 }
 
+function redactSensitiveFields(value: unknown, seen = new WeakSet<object>()): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => redactSensitiveFields(item, seen));
+  }
+
+  if (!value || typeof value !== 'object') {
+    return value;
+  }
+
+  if (seen.has(value)) {
+    return '[Circular]';
+  }
+
+  seen.add(value);
+
+  return Object.fromEntries(
+    Object.entries(value as Record<string, unknown>).map(([key, item]) => [
+      key,
+      SENSITIVE_FIELD_PATTERN.test(key) ? '[REDACTED]' : redactSensitiveFields(item, seen),
+    ])
+  );
+}
+
+function formatFailureResponse(response: unknown): string {
+  const redactedResponse = redactSensitiveFields(response);
+
+  if (typeof redactedResponse === 'string') {
+    return redactedResponse;
+  }
+
+  return JSON.stringify(redactedResponse);
+}
+
 /**
  * - Author: Anuj
  * - Date: 15 July 2026
@@ -92,4 +132,27 @@ export function logApiCall(log: ApiCallLog): void {
   ].filter((value): value is string => Boolean(value));
 
   console.log(`[${kind}] ${log.method.toUpperCase()} ${log.path} -> ${details.join(' | ')}`);
+}
+
+/**
+ * - Author: Anuj
+ * - Date: 04 August 2026
+ *
+ * - Summary: Print the failed API response body in a compact terminal line.
+ *
+ * - Description:
+ * - This function logs the actual response envelope for failed API calls so local
+ * - terminal runs and CI pipelines show the service error beside the endpoint.
+ * - Obvious secret-shaped fields are redacted before printing.
+ *
+ * - Usage:
+ * - Called from BotPenguinClient after envelope parsing detects HTTP, code, or
+ * - success=false failure signals.
+ */
+export function logApiFailure(log: ApiFailureLog): void {
+  if (!shouldLogApiSummary()) {
+    return;
+  }
+
+  console.log(`[FAIL] : API Endpoint : ${log.path} | Error Message : ${formatFailureResponse(log.response)}`);
 }
