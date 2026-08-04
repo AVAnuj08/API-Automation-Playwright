@@ -431,8 +431,9 @@ function sumDurations(results) {
  * - Summary: Calculate high-level email summary counts for a service.
  *
  * - Description:
- * - This function counts passed, failed, flaky, and skipped tests, computes total
- * - duration, resolves pipeline status, and attaches artifact-health metadata.
+ * - This function counts passed, failed, flaky, and skipped tests, computes the
+ * - non-skipped total and total duration, resolves pipeline status, and attaches
+ * - artifact-health metadata.
  *
  * - Usage:
  * - Used by main before rendering HTML, CSV, and the email subject.
@@ -440,10 +441,11 @@ function sumDurations(results) {
  */
 function summarizeRows(rows, serviceName, report) {
   const failedRows = rows.filter(isRealFailureRow);
+  const executableRows = rows.filter((row) => !isSkippedRow(row));
   const artifactHealth = report.artifactHealth;
   const summary = {
     serviceName,
-    totalTests: rows.length,
+    totalTests: executableRows.length,
     passedCount: rows.filter((row) => row.status === 'passed').length,
     failedCount: failedRows.length,
     flakyCount: rows.filter((row) => row.flaky).length,
@@ -685,14 +687,18 @@ function buildModuleRows(rows) {
       durationMs: 0,
     };
 
-    current.total++;
     current.durationMs += row.durationMs;
     if (row.flaky) {
+      current.total++;
       current.flaky++;
     } else if (row.status === 'passed') {
+      current.total++;
       current.passed++;
     } else if (isRealFailureRow(row)) {
+      current.total++;
       current.failed++;
+    } else if (!isSkippedRow(row)) {
+      current.total++;
     }
 
     bySuite.set(row.testSuite, current);
@@ -901,6 +907,10 @@ function truncateText(value, maxLength) {
 
 function isFailureStatus(status) {
   return ['failed', 'timedOut', 'interrupted'].includes(status);
+}
+
+function isSkippedRow(row) {
+  return row.status === 'skipped';
 }
 
 function isSetAsideFailureRow(row) {
