@@ -12,7 +12,7 @@
 # 1. Install dependencies (no browser binaries — API-only)
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install
 
-# 2. Ensure .env is present with E2_BASE_URL, QA_EMAIL, QA_PASSWORD, QA_AGENCY_ID, and QA_AGENCY_TOKEN (never commit this file)
+# 2. Ensure .env is present with E2_BASE_URL, PLAYWRIGHT_RETRIES, PLAYWRIGHT_WORKERS, QA_EMAIL, QA_PASSWORD, QA_AGENCY_ID, and QA_AGENCY_TOKEN (never commit this file)
 
 # 3. Run all tests
 npm test
@@ -45,8 +45,15 @@ QA_AGENCY_PASSWORD=...
 QA_AGENCY_ID=...
 ```
 
+The pipeline also expects these GitLab CI/CD variables:
+
+```bash
+PLAYWRIGHT_RETRIES=1
+PLAYWRIGHT_WORKERS=4
+```
+
 During the CI job, `.gitlab-ci.yml` copies that temporary file to `.env` before Playwright starts.
-`playwright.config.ts` also loads `API_ENV` directly when the variable is present.
+It then reads `PLAYWRIGHT_RETRIES` and `PLAYWRIGHT_WORKERS` from GitLab CI/CD variables and appends them to the generated `.env`. The YAML does not hardcode those runtime values.
 
 ---
 
@@ -72,7 +79,7 @@ tests/
 
 playwright.config.ts  Projects, reporters, timeouts
 tsconfig.json         TypeScript configuration
-.env                  E2_BASE_URL + QA_EMAIL + QA_PASSWORD + QA_AGENCY_ID + QA_AGENCY_TOKEN (never committed; CI uses masked vars)
+.env                  E2_BASE_URL + Playwright runtime settings + QA credentials (never committed; CI uses masked vars)
 ```
 
 ---
@@ -213,7 +220,7 @@ value over decoding `_parent` from the JWT.  This resolves the fragile JWT-decod
 
 ### 3. Rate limiting on E2 unknown
 
-The workers setting is 4.  If E2 starts returning 429s, reduce `workers` in `playwright.config.ts`.
+The default workers setting is 4.  If E2 starts returning 429s, reduce `PLAYWRIGHT_WORKERS` in `.env` or in the GitLab CI/CD variables.
 
 ---
 
