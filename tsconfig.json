@@ -8,9 +8,7 @@
     "skipLibCheck": true,
     "outDir": "dist",
     "rootDir": ".",
-    "resolveJsonModule": true,
-    "baseUrl": ".",
-    "ignoreDeprecations" : "6.0"
+    "resolveJsonModule": true
   },
   "include": ["src/**/*", "tests/**/*", "playwright.config.ts"],
   "exclude": ["node_modules", "dist"]
