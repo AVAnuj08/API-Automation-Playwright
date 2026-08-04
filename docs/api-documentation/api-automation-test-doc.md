@@ -17,9 +17,10 @@
 | Messaging | 2 | 2 |
 | Messaging Automation | 19 | 19 |
 | Subscription V2 | 37 | 38 |
+| Telegram Automation | 14 | 15 |
 | Upload | 3 | 3 |
 | User | 58 | 63 |
-| Total | 210 | 222 |
+| Total | 224 | 237 |
 
 ## AI Agents Automation
 
@@ -226,6 +227,26 @@
 | BP-TC-15554 | GET /v2/subscription/subscription returns 200 with subscription data | @smoke @functional | /v2/subscription/subscription |
 | BP-TC-15725 | POST /v2/subscription/addon creates a new addon and archives it | @smoke @functional @destructive | /v2/subscription/addon |
 | BP-TC-15760 | POST /v2/subscription/subscription/addon/direct creates direct addon subscription flow | @smoke @functional @destructive | /v2/subscription/subscription/addon/direct |
+
+## Telegram Automation
+
+| Test Case ID | Test Case Description/Title | Tag | API Endpoint |
+| --- | --- | --- | --- |
+| BP-TC-16652 | GET /telegram-automation returns connected bots for the social-bot user | @smoke @functional | /telegram-automation |
+| BP-TC-16687 | GET /telegram-automation/bot/{id} returns the seeded social-bot telegram bot | @smoke @functional | /telegram-automation/bot/{id} |
+| BP-TC-16757 | DELETE /telegram-automation/broadcasts removes the created broadcast | @smoke @functional @destructive | /telegram-automation/broadcasts |
+| BP-TC-16790 | POST /telegram-automation/broadcasts creates a broadcast | @smoke @functional @destructive | /telegram-automation/broadcasts |
+| BP-TC-16895 | DELETE /telegram-automation/drips removes the created drip campaign | @smoke @functional @destructive | /telegram-automation/drips |
+| BP-TC-16928 | POST /telegram-automation/drips creates a NEW_SUBSCRIBER drip campaign | @smoke @functional @destructive | /telegram-automation/drips |
+| BP-TC-16928 | POST /telegram-automation/drips creates a SEGMENT drip campaign | @smoke @functional @destructive | /telegram-automation/drips |
+| BP-TC-16962 | GET /telegram-automation/drips/{botId} returns drip campaigns for the social-bot user | @smoke @functional @destructive | /telegram-automation/drips/{botId} |
+| BP-TC-16997 | GET /telegram-automation/flows/bot/{id} returns bot flows for the social-bot user | @smoke @functional | /telegram-automation/flows/bot/{id} |
+| TC-TG-FLOWS-CREATE | POST /telegram-automation/flows/flow creates a flow | @smoke @functional @destructive | /telegram-automation/flows/flow |
+| TC-TG-FLOWS-DELETE | DELETE /telegram-automation/flows/flow/{flowId} removes a created flow | @smoke @functional @destructive | /telegram-automation/flows/flow/{flowId} |
+| TC-TG-FLOWS-LIST | GET /telegram-automation/flows/bot/{botId} returns flows for the social-bot user | @smoke @functional | /telegram-automation/flows/bot/{botId} |
+| TC-TG-FLOWS-UPDATE-NAME | PUT /telegram-automation/flows/update-flowname updates a created flow name | @smoke @functional @destructive | /telegram-automation/flows/update-flowname |
+| TC-TG-SMOKE-BOTS-CREATE | POST /telegram-automation/v2/create-telegram-bot creates a bot and cleanup deletes it | @smoke @functional @destructive | /telegram-automation/v2/create-telegram-bot |
+| TC-TG-SMOKE-BOTS-DELETE | DELETE /telegram-automation/bot/{id} removes a created telegram bot | @smoke @functional @destructive | /telegram-automation/bot/{id} |
 
 ## Upload
 
