@@ -1,93 +1,183 @@
-# API Automation Playwright 
+# BotPenguin API Automation Framework
 
+API test automation framework for BotPenguin's backend microservices, built with **Playwright Test** and **TypeScript**.
 
+> Tests run against REST APIs only — no browser, no UI.
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Table of Contents
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- [What This Does](#what-this-does)
+- [Tech Stack](#tech-stack)
+- [Prerequisites](#prerequisites)
+- [Setup](#setup)
+- [Running Tests](#running-tests)
+- [Project Structure](#project-structure)
+- [Environment Variables](#environment-variables)
+- [Writing Tests](#writing-tests)
+- [Reports](#reports)
 
-## Add your files
+---
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## What This Does
+
+| Goal | Description |
+|------|-------------|
+| Functional testing | Verify API endpoints accept valid inputs and reject invalid ones |
+| Security testing | Ensure one user cannot read or modify another user's data |
+| Regression safety | Catch regressions when backend code changes |
+| Spec validation | Confirm the live API matches its OpenAPI documentation |
+
+**Target environment:** E2 staging — `https://e2-api.botpenguin.com`
+
+---
+
+## Tech Stack
+
+| Tool | Purpose |
+|------|---------|
+| [Playwright Test](https://playwright.dev/docs/api-testing) | Test runner and HTTP client |
+| TypeScript | Language (strict mode, ES2020) |
+| Node.js | Runtime |
+
+---
+
+## Prerequisites
+
+- Node.js v18+
+- npm v8+
+- Access to `.env` file with valid credentials (ask the team)
+
+---
+
+## Setup
+
+```bash
+# Clone the repo
+git clone https://gitlab.relinns.in/botpenguin/qa/api-automation-playwright.git
+cd api-automation-playwright
+
+# Install dependencies
+npm install
+
+# Create your .env file (copy from the team and fill in your values)
+cp .env.example .env
+```
+
+---
+
+## Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run only smoke tests
+npm run test:smoke
+
+# Run functional tests only
+npm run test:functional
+
+# Run E2E tests only
+npm run test:e2e
+
+# Run a single file
+npx playwright test tests/functional/user-service/auth.spec.ts
+
+# Run tests matching a tag
+npx playwright test --grep @smoke
+npx playwright test --grep @destructive
+```
+
+---
+
+## Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.relinns.in/botpenguin/qa/api-automation-playwright.git
-git branch -M master
-git push -uf origin master
+api-automation-playwright/
+│
+├── playwright.config.ts        ← Global config (base URL, retries, workers, reporters)
+├── package.json                ← npm scripts and dependencies
+├── tsconfig.json               ← TypeScript settings
+├── .env                        ← Secrets — never commit this file
+│
+├── src/                        ← Shared utilities used by all tests
+│   ├── auth/
+│   │   └── auth-helper.ts      ← Login and token lifecycle management
+│   ├── core/
+│   │   ├── client.ts           ← BotPenguinClient — typed HTTP wrapper
+│   │   └── fixtures.ts         ← Playwright fixtures: api, userFactory, testUser
+│   └── helpers/
+│       ├── agent-helpers.ts    ← Reusable helpers for AI Agent service
+│       ├── bot-helpers.ts      ← Reusable helpers for Bot Builder service
+│       └── inbox-helpers.ts    ← Reusable helpers for Inbox service
+│
+├── tests/
+│   ├── functional/             ← Feature-level API tests (organised by microservice)
+│   │   ├── user-service/       ← Auth, profiles, roles, business hours, etc.
+│   │   ├── bot-builder-service/← Bot CRUD, flows, analytics, security
+│   │   ├── ai-agent-automation-service/ ← Agent CRUD, training, messaging
+│   │   └── inbox-service/      ← Tags, segments, attributes
+│   └── e2e/                    ← Cross-service end-to-end flows
+│
+└── reports/                    ← Generated after each test run
+    ├── html/                   ← Open index.html for a visual report
+    └── junit.xml               ← For CI/CD integration
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.relinns.in/botpenguin/qa/api-automation-playwright/-/settings/integrations)
+## Environment Variables
 
-## Collaborate with your team
+Create a `.env` file at the project root with:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+```env
+E2_BASE_URL=https://e2-api.botpenguin.com
+QA_EMAIL=<email for the shared QA account>
+QA_PASSWORD=<password>
+QA_AGENCY_TOKEN=<root-agency-bearer-jwt>
+QA_AGENCY_ID=<root-agency-mongo-id>
+```
 
-## Test and Deploy
+> **Never commit `.env` to git.** It is in `.gitignore`.
 
-Use the built-in continuous integration in GitLab.
+---
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## Writing Tests
 
-***
+See [DEVELOPER-GUIDE.md](DEVELOPER-GUIDE.md) for a full walkthrough including:
+- How to pick the right fixture (`api` vs `testUser` vs `userFactory`)
+- Test file naming and TC numbering conventions (`TC-<SERVICE>-<NUMBER>`)
+- Tagging rules (`@smoke`, `@functional`, `@destructive`, `@e2e`, `@contract`)
+- 4 ready-to-paste code templates (happy path, read-only, negative, cross-tenant security)
 
-# Editing this README
+**Quick example — a minimal functional test:**
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```typescript
+import { test, expect } from '../../../src/core/fixtures';
 
-## Suggestions for a good README
+test('TC-XX-001 should return user profile @smoke @functional', async ({ testUser }) => {
+  const res = await testUser.client.get<{ data: { email: string } }>('/user/profile');
+  testUser.client.assertOk(res);
+  expect(res.data.data.email).toBe(testUser.email);
+});
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+---
 
-## Name
-Choose a self-explaining name for your project.
+## Reports
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+After any test run, open the HTML report:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```bash
+npx playwright show-report reports/html
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+For CI/CD pipelines, consume `reports/junit.xml`.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## Need Help?
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Read [DEVELOPER-GUIDE.md](DEVELOPER-GUIDE.md) — it covers everything from project architecture to best practices.

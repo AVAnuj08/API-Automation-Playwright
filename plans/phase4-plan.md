@@ -1,14 +1,14 @@
 # Phase 4 Plan — bot-builder-service (functional + woven-in cross-tenant authz)
 
 **Author:** Fable orchestrator, 2026-06-11. Models per DECISIONS.md #10 (fable designs/reviews, sonnet implements, haiku docs).
-**Goal:** Cover bot-builder-service: 7 definitions, 88 endpoints (57 mutating). E2 base `https://e2-api.botpenguin.com`, NO path prefix (verified: GET /bots/list → 200). Auth: Bearer; Suraj1 CUSTOMER token (`api`) already owns bots to read.
+**Goal:** Cover bot-builder-service: 7 definitions, 88 endpoints (57 mutating). E2 base `https://e2-api.botpenguin.com`, NO path prefix (verified: GET /bots/list → 200). Auth: Bearer; shared QA seed CUSTOMER token (`api`) already owns bots to read.
 
 ## Standing requirements (carried from Phase 2/3)
 - **Cross-tenant authz by default**: every mutating endpoint taking a resource id OR a caller-supplied owner id (`_user`, `_bot`, `botId`, `_agency`, `_customer`) gets an explicit cross-tenant case — two disposable tenants (userFactory), A acts on B's resource/id, step-2 verifies victim state actually changed. Record-as-`security-finding` + pass; flip to enforce-403 once fixed. 2xx WITHOUT confirmed victim mutation → softer `observed`/bypass finding (do NOT label confirmed).
 - **Orchestrator re-verifies every confirmed finding** before it enters the dev report (Phase-3 lesson: 2 of 5 agent "confirmeds" failed independent repro).
 - Specs under-specify required fields — probe the 400 message and adjust (precedent: custom-user needed password/roleName/picture; phone uses `prefix` not `code`).
 - Conventions: copy tests/functional/user-service/role.spec.ts & custom-user.spec.ts (case-ID titles + @tags; annotations observed/spec-drift/security-finding; test.fail() expected-fail; test.skip(true,reason); record-don't-throw; bounded per-request timeouts + try/catch for slow endpoints — bot-builder had 5xx/hangs in the contract sweep, e.g. GET /bots/heartbeat 500).
-- Safety: never mutate Suraj1's primary data destructively beyond what we recreate; prefer disposable users' bots for destructive cases; never touch Root Agency; destructive authz probes target synthetic non-existent ids; no /internal calls (different auth) EXCEPT as auth-rejection probes where flagged; never log tokens.
+- Safety: never mutate shared QA seed data destructively beyond what we recreate; prefer disposable users' bots for destructive cases; never touch Root Agency; destructive authz probes target synthetic non-existent ids; no /internal calls (different auth) EXCEPT as auth-rejection probes where flagged; never log tokens.
 
 ## Slices (each: fable design → orchestrator review → sonnet implement)
 

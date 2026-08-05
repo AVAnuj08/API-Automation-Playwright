@@ -102,6 +102,6 @@ Test file: `tests/functional/ai-agent-automation-service/misc.spec.ts`
 - Bounded timeouts (20s) + try/catch for slow/fragile endpoints
 - Two-step victim verification for all confirmed findings (attack → step-2 reads from victim's token)
 - `security-finding` annotation fires only when victim-side impact confirmed
-- Never touch Suraj1 seed user or Root Agency
+- Never touch the shared QA seed account or Root Agency
 - Internal endpoints: auth-rejection probes only (expect 401/403 with CUSTOMER token)
 - `test.skip()` for prerequisite failures with inline reason
