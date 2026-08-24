@@ -17,9 +17,7 @@ export interface ApiFailureLog {
 
 const SENSITIVE_FIELD_PATTERN = /(authorization|cookie|password|secret|token|otp|api[-_]?key)/i;
 
-/**
- * - Author: Anuj
- * - Date: 15 July 2026
+/** * - Date: 15 July 2026
  *
  * - Summary: Resolve the configured API log level for test output.
  *
@@ -49,9 +47,7 @@ export function shouldLogApiDebug(): boolean {
   return resolveApiLogLevel() === 'debug';
 }
 
-/**
- * - Author: Anuj
- * - Date: 15 July 2026
+/** * - Date: 15 July 2026
  *
  * - Summary: Format request or test durations for readable terminal output.
  *
@@ -104,9 +100,7 @@ function formatFailureResponse(response: unknown): string {
   return JSON.stringify(redactedResponse);
 }
 
-/**
- * - Author: Anuj
- * - Date: 15 July 2026
+/** * - Date: 15 July 2026
  *
  * - Summary: Print safe API/auth request metadata.
  *
@@ -115,7 +109,7 @@ function formatFailureResponse(response: unknown): string {
  * - duration without printing bearer tokens, passwords, or request bodies.
  *
  * - Usage:
- * - Called from BotPenguinClient and AuthHelper after API calls complete.
+ * - Called from ApiClient and AuthHelper after API calls complete.
  * - Use for framework-level request visibility while preserving credential safety.
  */
 export function logApiCall(log: ApiCallLog): void {
@@ -134,9 +128,7 @@ export function logApiCall(log: ApiCallLog): void {
   console.log(`[${kind}] ${log.method.toUpperCase()} ${log.path} -> ${details.join(' | ')}`);
 }
 
-/**
- * - Author: Anuj
- * - Date: 04 August 2026
+/** * - Date: 04 August 2026
  *
  * - Summary: Print the failed API response body in a compact terminal line.
  *
@@ -146,7 +138,7 @@ export function logApiCall(log: ApiCallLog): void {
  * - Obvious secret-shaped fields are redacted before printing.
  *
  * - Usage:
- * - Called from BotPenguinClient after envelope parsing detects HTTP, code, or
+ * - Called from ApiClient after envelope parsing detects HTTP, code, or
  * - success=false failure signals.
  */
 export function logApiFailure(log: ApiFailureLog): void {

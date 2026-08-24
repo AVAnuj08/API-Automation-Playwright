@@ -6,9 +6,7 @@ export interface PasswordState {
   currentPassword: string;
 }
 
-/**
- * - Author: Anuj
- * - Date: 03 July 2026
+/** * - Date: 03 July 2026
  *
  * - Summary: Validate the persisted password-state JSON structure.
  *
@@ -44,9 +42,7 @@ function validatePasswordState(value: unknown, filePath: string): PasswordState 
   };
 }
 
-/**
- * - Author: Anuj
- * - Date: 03 July 2026
+/** * - Date: 03 July 2026
  *
  * - Summary: Manage local password state for change-password test flows.
  *
@@ -66,9 +62,7 @@ export class PasswordStateManager {
     return this.stateFilePath;
   }
 
-  /**
-   * - Author: Anuj
-   * - Date: 03 July 2026
+  /**   * - Date: 03 July 2026
    *
    * - Summary: Load and validate the current password state from disk.
    *
@@ -101,9 +95,7 @@ export class PasswordStateManager {
     }
   }
 
-  /**
-   * - Author: Anuj
-   * - Date: 03 July 2026
+  /**   * - Date: 03 July 2026
    *
    * - Summary: Persist a newly confirmed password to the state file.
    *
@@ -136,9 +128,7 @@ export class PasswordStateManager {
   }
 }
 
-/**
- * - Author: Anuj
- * - Date: 03 July 2026
+/** * - Date: 03 July 2026
  *
  * - Summary: Resolve the configured PasswordStateManager instance.
  *

@@ -1,7 +1,7 @@
 {
-  "name": "api-testing",
+  "name": "api-automation-playwright-starter",
   "version": "1.0.0",
-  "description": "",
+  "description": "Generic Playwright API automation starter framework with sample tests.",
   "main": "index.js",
   "directories": {
     "doc": "docs"
@@ -11,16 +11,15 @@
     "lint": "npm run typecheck",
     "check": "npm run typecheck && npm run test:list",
     "test:list": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --list",
-    "generate:api-automation-test-doc": "node scripts/generate-api-automation-test-doc.js",
-    "send:test-summary-email": "node scripts/send-test-summary-email.js",
-    "test": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test",
-    "test:smoke": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --grep @smoke",
-    "test:smoke:service": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=smoke",
-    "test:functional": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=functional",
-    "test:e2e": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=e2e",
-    "test:service-structure": "node scripts/generate-api-automation-test-doc.js && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=service-structure"
+    "test": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test",
+    "test:smoke": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=smoke",
+    "test:functional": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright test --project=functional"
   },
-  "keywords": [],
+  "keywords": [
+    "playwright",
+    "api-testing",
+    "typescript"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {

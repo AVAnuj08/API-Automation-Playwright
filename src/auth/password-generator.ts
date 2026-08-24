@@ -17,11 +17,9 @@ function shuffle(values: string[]): string[] {
   return values;
 }
 
-/**
- * - Author: Anuj
- * - Date: 03 July 2026
+/** * - Date: 03 July 2026
  *
- * - Summary: Generate a password that satisfies the BotPenguin password policy.
+ * - Summary: Generate a password that satisfies the Generic API password policy.
  *
  * - Description:
  * - This function guarantees at least one lowercase letter, uppercase letter, digit,

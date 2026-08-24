@@ -30,9 +30,7 @@ interface ApiEndpointInfo {
   path: string;
 }
 
-/**
- * - Author: Anuj
- * - Date: 15 July 2026
+/** * - Date: 15 July 2026
  *
  * - Summary: Custom Playwright reporter for compact API pipeline logs.
  *
@@ -51,9 +49,7 @@ class ApiPipelineReporter implements Reporter {
   private readonly recentApiLogs = new Map<TestResult, string[]>();
   private readonly apiFailureLogs = new Map<TestResult, string[]>();
 
-  /**
-   * - Author: Anuj
-   * - Date: 15 July 2026
+  /**   * - Date: 15 July 2026
    *
    * - Summary: Print run metadata when Playwright starts.
    *
@@ -81,7 +77,7 @@ class ApiPipelineReporter implements Reporter {
     )];
     const retries = [...new Set(activeProjects.map((project) => project.retries))].join(', ');
 
-    console.log('=== BotPenguin API Test Run ===');
+    console.log('=== API Test Run ===');
     console.log(`Project: ${projectNames}`);
     console.log(`Base URL: ${baseURLs.join(', ') || 'not configured'}`);
     console.log(`Workers: ${String(config.workers)}`);
@@ -94,9 +90,7 @@ class ApiPipelineReporter implements Reporter {
     // Keep terminal output centered on the final per-test result block.
   }
 
-  /**
-   * - Author: Anuj
-   * - Date: 15 July 2026
+  /**   * - Date: 15 July 2026
    *
    * - Summary: Mirror stdout and retain recent API/auth log lines per test result.
    *
@@ -147,9 +141,7 @@ class ApiPipelineReporter implements Reporter {
     process.stderr.write(chunk);
   }
 
-  /**
-   * - Author: Anuj
-   * - Date: 15 July 2026
+  /**   * - Date: 15 July 2026
    *
    * - Summary: Print the final status line and diagnostics for one test.
    *
@@ -166,9 +158,7 @@ class ApiPipelineReporter implements Reporter {
     console.log('');
   }
 
-  /**
-   * - Author: Anuj
-   * - Date: 15 July 2026
+  /**   * - Date: 15 July 2026
    *
    * - Summary: Print aggregate test-run counts and artifact locations.
    *
@@ -390,9 +380,7 @@ class ApiPipelineReporter implements Reporter {
       .trim() || cleaned;
   }
 
-  /**
-   * - Author: Anuj
-   * - Date: 15 July 2026
+  /**   * - Date: 15 July 2026
    *
    * - Summary: Calculate final status counts from the Playwright suite.
    *

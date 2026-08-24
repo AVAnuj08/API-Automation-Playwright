@@ -18,9 +18,7 @@ export interface PutLikeClient {
   put(path: string, opts?: { data?: unknown }): Promise<ChangePasswordEnvelope>;
 }
 
-/**
- * - Author: Anuj
- * - Date: 03 July 2026
+/** * - Date: 03 July 2026
  *
  * - Summary: Build the request body for the change-password endpoint.
  *
@@ -44,9 +42,7 @@ export function changePasswordBody(
   };
 }
 
-/**
- * - Author: Anuj
- * - Date: 03 July 2026
+/** * - Date: 03 July 2026
  *
  * - Summary: Send a change-password request through a PUT-compatible API client.
  *
@@ -55,7 +51,7 @@ export function changePasswordBody(
  * - /auth/change-password so tests do not duplicate endpoint strings.
  *
  * - Usage:
- * - Use with BotPenguinClient or any test double that implements PutLikeClient.
+ * - Use with ApiClient or any test double that implements PutLikeClient.
  * - Keep state-file updates separate so failed password changes do not corrupt state.
  */
 export async function changePassword(
